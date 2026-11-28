@@ -144,7 +144,7 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
     addLine(`→ 🍺 Fogd meg a söröm!`,"m mvp",false,{t:"bravur",side:"us",p:"Kapus Kálmán",skill:"clutch_wall"});
     addLine(`70'  ZICCER! Kettesben a kapussal… Kapus kifut és hárít!`,"m ev",false,{t:"bravur",side:"us",p:"Kapus Kálmán",alt:"ziccer"});
     /* Torghelle: a kemény belépő sora maga az esemény */
-    addLine(`72'  🦵 Szerelő beleszáll — Torghelle Sanyitól tanultam tisztán szerelni`,"m ev",false,{t:"szereles",side:"us",p:"Szerelő Szilárd",skill:"df_torghelle"});
+    addLine(`72'  🦵 Szerelő beleszáll — Thor Gellért Sanyitól tanultam tisztán szerelni`,"m ev",false,{t:"szereles",side:"us",p:"Szerelő Szilárd",skill:"df_torghelle"});
     addLine(`74'  🦵 Más becsúszik — Labda vót spori!`,"m ev",false,{t:"szereles",side:"us",p:"Más Máté",skill:"df_clean"});
     const L2=mevLista();
     const g2=L2.filter(e=>e.t==="gol").slice(3).map(e=>[e.p,e.skill||null,e.skillP||null]);
@@ -277,7 +277,7 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
   ok(JSON.stringify(sk.g[1])===JSON.stringify(["gol","Klose Miró","sp_flank","Arjen Robben"]),"sebesség-skill: a gólpasszadó a gazdája",sk.g[1]);
   ok(JSON.stringify(sk.g[2])===JSON.stringify(["gol","Juni Pernambuco","mf_fk","Juni Pernambuco"]),"szabadrúgásgól: a skill a gól sorából",sk.g[2]);
   ok(sk.g[3]&&sk.g[3][0]==="golKapott"&&sk.g[3][2]===null,"az ellenfél gólja nem kap skillt",sk.g[3]);
-  ok(sk.jelenet.length===33&&sk.jelenet.every(j=>j.ok&&/!$/.test(j.cim)&&j.kulon!==false),"mind a 33 skill-jelenet (3.9.327: + Csukafejes · 1.0.6.1.00: + az öt akció · 1.0.6.4.00: + a szinergia) kirajzolódik és lefut, a saját feliratával (a gólpasszadó skillesek a saját figurájukkal)",sk.jelenet.filter(j=>!(j.ok&&/!$/.test(j.cim)&&j.kulon!==false)).map(j=>j.id+":"+(j.cim||j.hiba)+(j.kulon===false?"(!kulon)":"")+(j.ok?"":"(!ok)")));
+  ok(sk.jelenet.length===35&&sk.jelenet.every(j=>j.ok&&/!$/.test(j.cim)&&j.kulon!==false),"mind a 35 skill-jelenet (3.9.327: + Csukafejes · 1.0.6.1.00: + az öt akció · 1.0.6.4.00: + a szinergia · 1.0.12.19.00: + Szóló, Tekeredik a kígyó) kirajzolódik és lefut, a saját feliratával (a gólpasszadó skillesek a saját figurájukkal)",sk.jelenet.filter(j=>!(j.ok&&/!$/.test(j.cim)&&j.kulon!==false)).map(j=>j.id+":"+(j.cim||j.hiba)+(j.kulon===false?"(!kulon)":"")+(j.ok?"":"(!ok)")));
   ok(JSON.stringify(sk.g2)===JSON.stringify([["Hős Huba","clutch_hero","Hős Huba"],["Csatár Csaba","mf_surgeon","Sebész Sebő"],["Gól Gábor",null,null]]),"3.9.279: a hős felülír, a jelenet nélküli skill nem foglal, a Sebészi passz a gólpasszadóé",sk.g2);
   ok(JSON.stringify(sk.bravur)===JSON.stringify([["Kapus Kálmán","clutch_wall","ziccer"]]),"„Fogd meg a söröm!”: egy bravúr-esemény, a védés sora ráolvad",sk.bravur);
   ok(JSON.stringify(sk.szer)===JSON.stringify([["Szerelő Szilárd","df_torghelle","skTorghelle"],["Más Máté","df_clean",null]]),"Torghelle: a becsúszás névvel, a saját jelenetével (a többi szerelés sima)",sk.szer);
