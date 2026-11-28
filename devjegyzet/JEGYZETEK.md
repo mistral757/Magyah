@@ -1,7 +1,31 @@
 # 🐞 Fejlesztői jegyzetek
 
-76 jegyzet · a legújabb elöl.
+78 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx0fzklpkqr8 — Új tartalom: képesség, kupa, stílus, kihívás · normál
+
+- **Mikor:** 2026-11-28T13:24:41.101Z · v1.0.12.18.01
+- **Hol:** Pálya + Meccs › 31. forduló — a meccs mérlege
+- **Állapot:** 1. idény, 30. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim · ablakok: mstatModal („31. forduló — a meccs mérlege”)
+
+> 2. Tekeredik a kígyó: középpályás és csatár kaphatja. Lövős képesség, ami a szögletrúgásra és beadásra is hatással van. Gólesély relatív +15%, objektív +5%, saját animáció, szogletrugo és szabadrúgás rugó csapatszerepben extra illeszkedést kap. 
+> + A Usain Bolt képesség nevét változtassuk: Júszéjn Bót + "Torghelle Sanyitol tanultam..." Képesség helyett "Thor Gellért Sanyitól tanultam..." Csak a jogtisztaság miatt
+
+---
+
+## jmx0fvizidtys — Új tartalom: képesség, kupa, stílus, kihívás · normál
+
+- **Mikor:** 2026-11-28T13:21:32.382Z · v1.0.12.18.01
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 30. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Új skillek: 
+> 1. Szóló: első olyan skill, amit el is lehet utasítani: nem kérem. A játékos, aki megkapja, önzővé válik. Gólpassz esély: -50% kidolgozottság függvényében eleinte -75%, relatív gólesély +25%, objektív gólesély: formafüggő módon -15-+25% között. Közepesnél rosszabb formában csökken az átlagoshoz képest is, közepesnél jobban, viszont jelentős többletet kap. Saját animáció, amiben 2-7 ellenfél játékost cselez le a szólója során. A csillagozással minden adat jelentősen javulhat. + Itt is mint a gyorsasági és lövőerő képességnél kap a játékos egy statisztikát, milyen volt az eddigi leghosszabb szólója (kicselezett játékosok száma)
 
 ---
 
