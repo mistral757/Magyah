@@ -78,7 +78,9 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
   const r1=await p.evaluate(()=>{
     const sk=SKILLS.find(s=>s.id==="fw_header");
     const gw=s=>s.type==="goalw"?s.val:(s.combo||[]).filter(c=>c.type==="goalw").map(c=>c.val)[0];
-    const csatar=SKILLS.filter(s=>(s.cat==="CSATAR"||s.cat2==="CSATAR")&&s.id!=="fw_header"&&gw(s)>1).map(s=>[s.id,gw(s)]);
+    /* 🐍 1.0.12.19.00 — a Tekeredik a kígyó KIMONDOTT +15%-a (🐞 jmx0fzklpkqr8) enyhébb, de ő elsősorban középpályás, és az
+       ereje a szögletben és a csapat-szorzóban van — az összevetés a csatár-gólképességeké */
+    const csatar=SKILLS.filter(s=>(s.cat==="CSATAR"||s.cat2==="CSATAR")&&s.id!=="fw_header"&&s.id!=="mf_kigyo"&&gw(s)>1).map(s=>[s.id,gw(s)]);
     return {van:!!sk,cat:sk&&sk.cat,tip:sk&&sk.type,val:sk&&sk.val,min:Math.min(...csatar.map(x=>x[1])),csatar,
       porget:MAIN_SKILLS.some(s=>s.id==="fw_header")};});
   ok(r1.van&&r1.cat==="CSATAR"&&r1.tip==="goalw"&&r1.val===1.4,"csatár-skill, goalw ×1,4",r1);

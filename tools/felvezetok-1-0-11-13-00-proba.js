@@ -90,7 +90,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     const sk0={passz:"kapufa",csel:"skElastico",beadas:"skBeadas",beadasSarok:"skCsuka",tizi:"tizenegyes",szabad:"szabadrugas",egyedul:"bravur",kiugratas:"skSebesz",
       tavoli:"skAgyu",sortuz:"skSortuz",egyensuly:"skEgyens",szinergia:"skSzin",tank:"skTank",phalanx:"skPhalanx",szaguld:"skSzaguld",tiki:"skTiki",egyketto:"skKemia",letamadas:"evPresGol",letamadasKozep:"letamadas",kontra:"skKontra",
       nagylabda:"skNagylabda",katapult:"skKatapult",vagta:"skBolt",szoglet:"szoglet",bedobas:"bedobas",busz:"evBusz",csere:"evCsere",szabalytalan:"lap",
-      utkozes:"serules",var:"var",kidolgozas:"kidolgozas",vedekezes:"blokk"};
+      utkozes:"serules",var:"var",kidolgozas:"kidolgozas",vedekezes:"blokk",
+      szolo:"skSzolo"};   /* 🎭 1.0.12.19.00 — a Szóló felvezetése */
     const nincs=archs.filter(a=>!sk0[a]);
     for(const a of archs){if(!sk0[a])continue;
       const ev={t:"gol",side:"us",p:slots[9].player.n,min:30,seq:3,alt:a==="egyedul"?"ziccer":undefined};const c=evaKontextus(ev);   /* a Jéghideg 1.0.11.14.00 óta tizenegyes; az „egyedül" a ziccer-bravúré */
