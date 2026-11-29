@@ -7,7 +7,8 @@
      1. a 8. forduló utáni ablak megnyitásakor a piac-lecke magától indul (Kezdő úton, először);
      2. a lecke végigjárható a valódi elemekre koppintva, és sorra mutat: az időszak, Vásárlás,
         Klub-szemle, Átigazolási esemény, Felfedezett játékosok, majd egy tartalék adatlapján az
-        „Eladás most" és a „Piacra bocsátás" gomb, végül a lezárás — mindegyik célja látható és keretezett;
+        „Eladás most" és a „Piacra bocsátás" gomb, 1.0.12.19.03-tól: a Vásárlásban egy próba-igazolás (poszt → jelölt → ajánlat → tárgyalás), és a lezáráshoz NEM
+        visz — mindegyik célja látható és keretezett;
      3. nincs oldalhiba. */
 "use strict";
 const http=require("http"),fs=require("fs"),path=require("path");
@@ -67,15 +68,22 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
       return {i:_kutL.i,t:st.t,pill:box.classList.contains("var"),v:!!v,lat:!!(el&&kutLeckeLathato(el)),dim:!!(d&&!d.classList.contains("hide")),
         nincs:!!document.querySelector("#kutLecke .kutLNincs"),c:(document.querySelector("#kutLecke .kutLCim")||{}).textContent||""};});
     if(a.vege)break;
+    /* 🎓 1.0.12.19.03 — a piacra bocsátás megerősítése: igen (ahogy a játékos tenné) */
+    if(await p.evaluate(()=>{const m=$("hubTacticConfirmModal");if(m&&!m.classList.contains("hide")){$("hubTacticConfirmYes").click();return true;}return false;}))continue;
     const sor=a.i+":"+a.c;if(sor===elozo)ism++;else{ism=0;nyom.push(a.c.trim());}elozo=sor;
     if(a.t!=="osszeg")keret[a.c.trim()]=a.lat&&a.dim&&!a.nincs;
     if(ism>=6){elakadt++;await p.evaluate(()=>{const t=document.querySelector('#kutLecke [data-kl="tovabb"]');if(t)t.click();else kutLeckeTovabb();});ism=0;continue;}
-    if(a.t==="katt"&&a.v&&!a.pill)await p.evaluate(()=>{const v=document.querySelector(".kutCelVillog");v.scrollIntoView({block:"center"});v.click();});
+    if(a.t==="katt"&&a.v&&!a.pill)await p.evaluate(()=>{const v=document.querySelector(".kutCelVillog");if(!v)return;v.scrollIntoView({block:"center"});v.click();});
     else if(!a.pill)await p.evaluate(()=>{const t=document.querySelector('#kutLecke [data-kl="tovabb"]');if(t)t.click();});}
-  const kell=["Az átigazolási időszak","Vásárlás","Klub-szemle","Átigazolási esemény","Felfedezett játékosok","És az eladás?","Eladás most","Piacra bocsátás","Lezárás"];
+  /* 🎓 1.0.12.19.03 — KIMONDOTT KÉRÉS (🐞 jegyzet jmx2carhx8925): „Be kéne vigyen az egyes átigazolási típusok mögé,
+     kipróbálni egy licitet […] És végül az átigazolási időszak lezárására nem kell odavigyen." — a próba-vásárlás
+     lépései jöttek be, a „Lezárás" lépés kikerült (és nem is szabad, hogy jöjjön) */
+  const kell=["Az átigazolási időszak","Vásárlás","Melyik posztra","A jelöltek","Felmérés és ajánlat","Az ár és a tárgyalás","Mi lett volna?",
+    "Klub-szemle","Átigazolási esemény","Felfedezett játékosok","És az eladás?","Eladás most","piacra bocsátás"];
   const hiany=kell.filter(c=>!nyom.some(x=>x.indexOf(c)>=0));
+  if(nyom.some(x=>/Lezárás/.test(x)))hiany.push("(nem kell, mégis jött: Lezárás)");
   const rossz=Object.entries(keret).filter(([c,v])=>!v&&kell.some(k=>c.indexOf(k)>=0)).map(([c])=>c);
-  ok(!elakadt&&!hiany.length&&!rossz.length,"2. a lecke sorra mutat minden lehetőségre és az eladás két útjára, látható, keretezett célokkal",{elakadt,hiany,rossz,nyom});
+  ok(!elakadt&&!hiany.length&&!rossz.length,"2. a lecke sorra mutat minden lehetőségre, végigvisz egy próba-igazoláson és az eladás két útján, látható, keretezett célokkal — a lezáráshoz nem visz",{elakadt,hiany,rossz,nyom});
   ok(!errs.length,"3. nincs oldalhiba",errs.slice(0,5));
   console.log(hiba?`✗ ${hiba} hiba`:"✓ minden rendben");
   await b.close();srv.close();process.exit(hiba?1:0);})().catch(e=>{console.log("HIBA",e);process.exit(1);});

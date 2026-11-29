@@ -103,7 +103,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
       if(opt.belep&&opt.belep(a)){await p.evaluate(sel=>{const e=document.querySelector(sel);if(e)e.click();},opt.belepSel);opt.belep=null;jel.belepett=a.c;continue;}
       if(a.hubra){jel.hubra++;await p.evaluate(()=>document.querySelector('#kutLecke [data-kl="hubra"]').click());continue;}
       if(a.pill)continue;   /* a lecke máshol fut (panel, adatlap) — megvárjuk */
-      if(a.t==="katt"&&a.v){await p.evaluate(()=>{const v=document.querySelector(".kutCelVillog");v.scrollIntoView({block:"center"});
+      if(a.t==="katt"&&a.v){await p.evaluate(()=>{const v=document.querySelector(".kutCelVillog");if(!v)return;v.scrollIntoView({block:"center"});   /* 1.0.12.19.03 — két lekérdezés között eltűnhet */
         const rg=v.tagName==="INPUT"&&v.type==="range"?v:v.querySelector&&v.querySelector('input[type=range]');
         if(rg){const v2=rg;v2.value=String(Math.min(+v2.max||100,(+v2.value||0)+(+v2.step||1)*5));v2.dispatchEvent(new Event("input",{bubbles:true}));v2.dispatchEvent(new Event("change",{bubbles:true}));}
         else if(v.tagName==="INPUT"&&v.type==="range"){v.value=String(Math.min(+v.max||100,(+v.value||0)+10));v.dispatchEvent(new Event("input",{bubbles:true}));v.dispatchEvent(new Event("change",{bubbles:true}));}
@@ -143,7 +143,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   await p.waitForTimeout(2000);
   await p.evaluate(()=>{if(!_kutL||_kutL.id!=="piac")kutLeckeIndit("piac");});
   const piac=await vegigjar("piac",{belep:a=>/Vásárlás/.test(a.c)&&!a.pill,belepSel:"#hubBuyBtn"});
-  ok(piac.belepett&&piac.hubra>=1&&!rossz(piac),"2. a piac-lecke: a Vásárlásba belépve a lecke visszahoz (↩), és végigmegy",piac);
+  /* 🎓 1.0.12.19.03 (🐞 jmx2carhx8925) — a lecke maga visz be a Vásárlásba (próba-igazolás) és hoz ki onnan: a ↩ sávgomb nem kell */
+  ok(piac.belepett&&!rossz(piac),"2. a piac-lecke: bevisz a Vásárlásba (próba-igazolás), kihoz onnan, és végigmegy",piac);
   await p.evaluate(()=>{try{twCloseWindow&&twCloseWindow();}catch(e){}});
 
   /* 3. minden feladat „Hol?"-ja — a tempó és az öltöző a meccsképernyőn át */

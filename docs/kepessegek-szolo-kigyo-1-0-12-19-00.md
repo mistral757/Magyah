@@ -125,3 +125,52 @@ Mérve: húzás közben és elengedéskor is ≤ 1 px.
 
 **Próba:** `tools/jegyzetek-1-0-12-19-01-proba.js` (7/7). A `felvezetok-1-0-11-13-00` próba a `kapusCsel` felvezetést
 is méri.
+
+---
+
+## 1.0.12.19.03 — három jegyzet: kötelező lecke-feladatok, átigazolási lecke próbával, olcsóbb scout és ügynökség
+
+### 🧭 A lecke nem lép tovább, amíg a kötelező feladat nincs kész
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx28m5wzzux): „Továbblépett a tanítás anélkül, hogy minden feltétel teljesült volna benne
+> (3. Leckénél még nem teljesült, hogy érjem el a az első rövid átigazolási időszakot, de továbblépett."
+
+Az ok: „A csapat lelke” szakaszhoz 6 feladatból 5 kellett, így az első átigazolási időszak kihagyható volt (a jegyzet a
+6. fordulóból jött). Mostantól a szakaszt szándékosan elnyújtó feladatok **kötelezők** (`kot:1`): a gólok („Rúgj még 3
+gólt”), a 3 gólpassz, az első átigazolási időszak és a talizmán (🐞 jmwxxrkr0fzxi). Az „N a M-ből” szabály csak a
+megnézős feladatokra szól (`kutSzKesz`). A kártyán a kötelező feladat mellett „· kötelező” áll. Az edző tartalék-
+továbblépése (a szakasz határfordulója) változatlan.
+
+### 🎓 Az átigazolási lecke: be a típusok mögé, ingyenes próbával
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx2carhx8925): „Átigazolási időszakos tanítás. Nem jó. Be kéne vigyen az egyes átigazolási
+> típusok mögé, kipróbálni egy licitet, stb. (ingyenesen, a próbálkozások elhasználása nélkül). Majd pedig amikor az
+> eladást ecseteli, akkor a példa játékosnál ne engedje a gyors eladást, hanem lehessen piacra, eladásra kínálni a példa
+> játékost, függetlenul a percek számától, jelezve, hogy más játékos esetében kelleni fog az 500p. És végül az
+> átigazolási időszak lezárására nem kell odavigyen. Az ember azt magától is megtalálja majd. Így viszont jelenleg arra
+> késztet, hogy zárd le, mielőtt bármit csináltál volna..."
+
+- **Próba-üzemmód** (`kutPiacProba`): amíg a lecke fut, a vásárlás próba. A poszt-választás nem kérdez és nem költ
+  felderítést; az ajánlatnál **🎓 Próba-tárgyalás** áll (`twProbaTargyalas`). Ugyanazokkal az esélyekkel dönt, mint
+  élesben, de nem fogyaszt kísérletet, kihívás-zsetont, pénzt, és nem igazol. A végén megmondja, mi lett volna, és mind
+  a négy kimenetel esélyét a mostani scouttal. Minden próba-képernyőn van „Vissza a HUB-ba”.
+- **A lecke menete:** menü → 🛒 Vásárlás (poszt → jelölt → 👁/📝 → ár → próba-tárgyalás → eredmény → vissza) →
+  🔍 Klub-szemle (belülről) → 🎯 Képesség-keresés (belülről, ha elérhető) → a többi út a menüben (esemény, felfedezett,
+  sztár piac, stáb, eladási ajánlatok) → eladás a példa játékoson → összegzés.
+- **Eladás:** a lecke alatt a gyors eladás zárva („· a leckében zárva”). A példa játékos a lejátszott percektől
+  függetlenül piacra tehető, és a gomb alatt ott a szabály: máskor 500 lejátszott perc kell. A lecke a piacra bocsátást
+  ki is próbáltatja, utána megmutatja a levétel útját.
+- **A lezárás gombjához a lecke nem visz.** Az összegzés csak annyit mond: ha végeztél, az időszakot te zárod le.
+
+### 💰 Olcsóbb scout- és ügynökség-fejlesztés, főleg az első két idényben
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx2cyijq1dq8): „Scout és ügynökség fejlesztés aránytalanul drágább minden másnál.
+> Jelentősen megvehetőbbé kell tenni őket főleg 1-2. szezonban"
+
+MÉRVE (1. idény, büdzsé 6080): a scout fél csillagja 2500 volt (a büdzsé 41%-a), az ügynökségé 3000 (49%). Most:
+- az alapszorzó 1,15 → 0,86 (−25%);
+- az ügynökség a scout-ár 2× helyett **1,5×**-e;
+- a stadionhoz hasonló **idényszorzó**: 1. idény 0,4 · 2. idény 0,5 · 3. idény 0,75 · utána 1. Ez a kezdő kedvezmény
+  (−50% / −33%) mellé jön.
+
+Mérve az 1. idényben: a scout 500–900, az ügynökség 600–900 (a büdzsé ~10–15%-a).
+
+**Próba:** `tools/jegyzetek-1-0-12-19-03-proba.js` (8/8). Igazítva: `fejlesztes-arak` (az új árszabály),
+`piac-lecke-1-0-12-2-01` és `lecke-vegig-1-0-12-15-00` (az új lecke-menet).
