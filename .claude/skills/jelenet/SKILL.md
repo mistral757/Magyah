@@ -12,6 +12,10 @@ következő fázisok: `docs/kozvetites-unneples-terv.md`. A már megépített f�
 
 Előbb mindig olvasd el a `CLAUDE.md`-t és a `docs/VERZIOZAS.md`-t (verziószám minden commit előtt).
 
+> **⚠️ 1.0.12.19.02-től: CSAK 3D.** KIMONDOTT KÉRÉS: „2d animációkat ezen túl nem kell fejleszteni."
+> Új vagy javított jelenet csak a 3D-s részben (`KAM_FORGATO`, `kamKimenetel`, kamerák) készül. A 2D-s
+> `EVA_SABLON` jeleneteket ne bővítsd és ne írd át. Az alábbi 1–2. pont csak a meglévő 2D-s kód megértéséhez kell.
+
 ## 1. A színpad
 - **Méret:** `<svg viewBox="0 0 120 120">` (`.evaSzinpad`), STILIZÁLT kép, nem valódi 3D.
 - **Kapu-nézet** (`evaPalya("kapu")`): a kapu belseje x 32–88, y 22–40. Ez szélesebb a valósnál, mert a
