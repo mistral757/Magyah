@@ -79,3 +79,49 @@
 7. 12 valódi meccs Szóló/Kígyó gólokkal (2–7 csel, a csúcs a legnagyobb);
 8. jelenetek (2D és 3D);
 9. nincs oldalhiba.
+
+---
+
+## 1.0.12.19.01 — négy jegyzet: csúszka, edző-lecke, gólvonal-jelenet, tétlen buborékok
+
+### 🎚️ A hangsúly-csúszkák nem csúsznak el az ujj alól
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx1vl0j14tix): „Hangsúly csúszkás felület elcsúszik lefelé, amint elkezdek húzni egy
+> csúszká ezért elcsúszik az ujjam alól. Idegesítő, béna."
+
+A húzás közbeni élő frissítés (és az elengedéskori újrarajzolás) a csúszka fölötti sorok magasságát változtatta, ezért
+a csúszka 38–275 px-t ugrott. Most minden frissítés **horgonyt tart** (`horgonyTart`): a frissítés előtt megjegyzi a
+megfogott csúszka helyét, utána a görgethető szülőt (`gorgetoSzulo`) pont annyival görgeti vissza, amennyit elmozdult.
+Mérve: húzás közben és elengedéskor is ≤ 1 px.
+
+### 👔 Az edző-tanítás az első leckében
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx1vjpwqa0kb): „Az edzőről szóló tanítást vegyük be az első leckébe. Már onnantól kezdve
+> legyen nyitva. Plusz a tanításban van egy hiba. Miután megnézzük az edző elemzését, és bezárjuk az elemzés ablakát,
+> utána még az edző ablakát is be kéne zárni, mielőtt a következő tanításra lépnénk."
+
+- Az edző lépései (menü → Edző → elemzés → az elemzés bezárása) a „Meccs számai" leckéből az „Első tizenegy" leckébe
+  kerültek; az edző menüpont a Kezdő úton kezdettől nyitva (`kutNyitva("edzo")`).
+- Új lépés az elemzés után: „Most az edző ablakát is zárd be" — a lecke csak az edző-ablak bezárása után lép tovább.
+
+### 🛡️ Gólvonal-mentés: kicselezett kapus, mentés az utolsó pillanatban
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx1qcfqw52eq): „Gólvonalról ment animációja inkább legyen az, hogy a játékos kicselezi a
+> kapust, rálövi és az utolsó pillanatban odaér a védő és kifejeli, kiblokkolja."
+
+- **3D** — új felvezetés: `KAM_FORGATO.kapusCsel`. A csatár egyedül tör kapura, a kapus kijön (≈ 47 m-ig) és a lábára
+  veti magát; a csatár oldalra húzza a labdát, megkerüli — a kapus a földön marad (a kimenetel nem vetteti újra). A
+  védő hátulról sprintel vissza, és pont a labdával együtt ér a vonalra, fejjel/testtel kivágja.
+- **2D** — a `blokk` sablon gólvonal-ága újraírva: a kapus figura is a képen, ugyanez a történet; a csel oldala az
+  esemény magjából (`evaGvOldal`), a jelenet 2900 ms (a sablon új `durF` mezője: hossz a kontextusból).
+
+### 💬 Tétlen buborékok: félig átlátszók, kisebbek, a fej mellett
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx1iz4dc6uyu): „Amikor megkérdezi a játékosunk, hogy akarjuk-e, hogy kicsit eltűnjenek,
+> akkor azért szoktam rányomni, mert annak a karakternek a szövegbuborékja sokkal nagyobb teret foglal. 1. A
+> szövegbuborékok legyenek minden esetben félig transzparensek. 2. Legyenek kisebbek, és amikor egyedül van a játékos,
+> akkor legyen a szövegbuborékja a játékos feje mellett, ne fölötte."
+
+- Minden tétlen buborék (és a farka) 66%-os átlátszatlanságú, enyhe elmosással; 11,5 px-es betű, legfeljebb 220 px széles.
+- Az egyedül álló játékosnál (a kérdés és az egyéni jelenet) a buborék a fej MELLÉ kerül (`oeBuborekOldal`): a figura
+  valódi helyéből számolva, a fej magasságában; dekázásnál balra (a labda jobbra pattog), egyébként ahol hely van; a
+  farka oldalról mutat a fejre. A páros jelenet és a benéző figura buboréka marad a fej fölött / alatt.
+
+**Próba:** `tools/jegyzetek-1-0-12-19-01-proba.js` (7/7). A `felvezetok-1-0-11-13-00` próba a `kapusCsel` felvezetést
+is méri.
