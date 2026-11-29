@@ -1,7 +1,29 @@
 # 🐞 Fejlesztői jegyzetek
 
-80 jegyzet · a legújabb elöl.
+82 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx1vl0j14tix — Felület: elcsúszik, egymásra lóg, kilóg a képből, takar · normál
+
+- **Mikor:** 2026-11-29T13:29:01.933Z · v1.0.12.19.00
+- **Hol:** Pálya + HUB › ☰ Menü › 🎚 Hangsúly-csúszkák
+- **Állapot:** 1. idény, 5. forduló · Kezdő út: lelek
+- **Nézet:** 375×834 · téma: pixel · képernyők: scPitch, scHub · ablakok: hubDialPicker („🎚 Hangsúly-csúszkák”)
+
+> Hangsúly csúszkás felület elcsúszik lefelé, amint elkezdek húzni egy csúszká ezért elcsúszik az ujjam alól. Idegesítő, béna.
+
+---
+
+## jmx1vjpwqa0kb — Tanítás: rossz helyre visz / nem nyitja ki, amit kéne (menü, csoport, lap) · normál
+
+- **Mikor:** 2026-11-29T13:28:01.514Z · v1.0.12.19.00
+- **Hol:** Pálya + HUB › ☰ Menü › 👆 Hangsúly-csúszkák
+- **Állapot:** 1. idény, 5. forduló · Kezdő út: lelek · lecke: fejlodes 11. lépés
+- **Nézet:** 375×834 · téma: pixel · képernyők: scPitch, scHub · ablakok:  („👆 Hangsúly-csúszkák”)
+
+> Az edzőről szóló tanítást vegyük be az első leckébe. Már onnantól kezdve legyen nyitva. Plusz a tanításban van egy hiba. Miután megnézzük az edző elemzését, és bezárjuk az elemzés ablakát, utána még az edző ablakát is be kéne zárni, mielőtt a következő tanításra lépnénk.
 
 ---
 
