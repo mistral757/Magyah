@@ -1,7 +1,32 @@
 # 🐞 Fejlesztői jegyzetek
 
-83 jegyzet · a legújabb elöl.
+85 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx2cyijq1dq8 — Nehézség / egyensúly: túl könnyű vagy túl nehéz · normál
+
+- **Mikor:** 2026-11-29T21:35:25.286Z · v1.0.12.19.00
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 10. forduló · Kezdő út: filozofia
+- **Nézet:** 375×834 · téma: pixel · képernyők: scPitch, scSim
+
+> Scout és ügynökség fejlesztés aránytalanul drágább minden másnál. 
+> Jelentősen megvehetőbbé kell tenni őket főleg 1-2. szezonban
+
+---
+
+## jmx2carhx8925 — Tanítás: rossz helyre visz / nem nyitja ki, amit kéne (menü, csoport, lap) · normál
+
+- **Mikor:** 2026-11-29T21:16:57.141Z · v1.0.12.19.00
+- **Hol:** Pálya + HUB
+- **Állapot:** 1. idény, 8. forduló · Kezdő út: kockazat
+- **Nézet:** 375×834 · téma: pixel · képernyők: scPitch, scHub
+
+> Átigazolási időszakos tanítás. 
+> Nem jó. 
+> Be kéne vigyen az egyes átigazolási típusok mögé, kipróbálni egy licitet, stb. (ingyenesen, a próbálkozások elhasználása nélkül). Majd pedig amikor az eladást ecseteli, akkor a példa játékosnál ne engedje a gyors eladást, hanem lehessen piacra, eladásra kínálni a példa játékost, függetlenul a percek számától, jelezve, hogy más játékos esetében kelleni fog az 500p. És végül az átigazolási időszak lezárására nem kell odavigyen. Az ember azt magától is megtalálja majd. Így viszont jelenleg arra késztet, hogy zárd le, mielőtt bármit csináltál volna...
 
 ---
 
