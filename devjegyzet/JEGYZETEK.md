@@ -1,7 +1,29 @@
 # 🐞 Fejlesztői jegyzetek
 
-78 jegyzet · a legújabb elöl.
+80 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx1qcfqw52eq — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-11-29T11:02:23.672Z · v1.0.12.19.00
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 2. forduló · Kezdő út: meccsek
+- **Nézet:** 375×834 · téma: pixel · képernyők: scPitch, scSim
+
+> Gólvonalról ment animációja inkább legyen az, hogy a játékos kicselezi a kapust, rálövi és az utolsó pillanatban odaér a védő és kifejeli, kiblokkolja.
+
+---
+
+## jmx1iz4dc6uyu — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-11-29T07:36:05.088Z · v1.0.12.19.00
+- **Hol:** Pálya + HUB
+- **Állapot:** 1. idény, 0. forduló · Kezdő út: meccsek
+- **Nézet:** 375×834 · téma: pixel · képernyők: scPitch, scHub
+
+> Amikor megkérdezi a játékosunk, hogy akarjuk-e, hogy kicsit eltűnjenek, akkor azért szoktam rányomni, mert annak a karakternek a szövegbuborékja sokkal nagyobb teret foglal. 1. A szövegbuborékok legyenek minden esetben félig transzparensek. 2. Legyenek kisebbek, és amikor egyedül van a játékos, akkor legyen a szövegbuborék a játékos feje mellett, ne fölötte.
 
 ---
 
