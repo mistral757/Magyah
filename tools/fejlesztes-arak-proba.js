@@ -73,13 +73,14 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
       S.formationChangesThisSeason=1;
       const o={form:formationChangeCost(),stab3:coachSlotPrice(3),stab5:coachSlotPrice(5),
         scout:scoutUpgradePrice(3.5),agency:agencyUpgradePrice(),pos:posLearnCost(ent),
-        agencyVart:Math.round(scoutUpgradePrice(agencyStars())*2/500)*500,
+        agencyVart:(()=>{const v=scoutUpgradePrice(agencyStars())*AGENCY_SCOUT_ARANY,l=v>=10000?500:v>=2000?100:10;return Math.round(v/l)*l;})(),   /* 💰 1.0.12.19.03 — 2× → 1,5× */
         roster:rosterExpandPrice(30)};
       S.formationChangesThisSeason=0;o.formIngyen=formationChangeCost();
       return o;};
     /* régi (fix) árak a referenciánál */
     const regiScout=(()=>{const st=3.5,bb=Math.log(20)/8,a=5000/Math.exp(bb);
-      return Math.round(a*Math.exp(bb*st)*(1+0.28*Math.exp(-Math.pow((st-4.5)/2.4,2)))*SCOUT_PRICE_MULT/500)*500;})();
+      /* 💰 1.0.12.19.03 (🐞 jmx2cyijq1dq8) — a 3. idényben a scout-ár idényszorzója 0,75 */
+      return Math.round(a*Math.exp(bb*st)*(1+0.28*Math.exp(-Math.pow((st-4.5)/2.4,2)))*SCOUT_PRICE_MULT*SCOUT_IDENY_SZORZO[2]/100)*100;})();   /* 50 000 alatt 100-ra kerekít */
     ki.regi={form:FORMATION_CHANGE_COST,stab3:10000,stab5:Math.round(10000*1.75*1.75),scout:regiScout,
       roster:Math.round((20000+10000)*ROSTER_EXPAND_PRICE_MULT/500)*500};
     S.seasonNumber=3;
@@ -112,7 +113,7 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
   console.log("\n— 1. A REFERENCIÁN A RÉGI ÁR —");
   /* 1% tűrés: az új ár 500-ra kerekít (a stáb-hely régi ára kerekítetlen volt) */
   k.forEach(x=>ok(Math.abs(t.ref[x]/t.regi[x]-1)<=0.01,`${x}: 10 000-es büdzsénél, 3. idényben a régi ár (±1% kerekítés)`,{most:t.ref[x],regi:t.regi[x]}));
-  ok(t.ref.agency===t.ref.agencyVart,"az ügynökség a (saját csillagszintjén vett) scout-ár kétszerese",{a:t.ref.agency,vart:t.ref.agencyVart});
+  ok(t.ref.agency===t.ref.agencyVart,"az ügynökség a (saját csillagszintjén vett) scout-ár 1,5-szerese (1.0.12.19.03)",{a:t.ref.agency,vart:t.ref.agencyVart});
 
   /* A KEREKÍTÉS TŰRÉSE: az árak 100-ra (a stáb és a scout 500-ra) kerekítenek,
      tehát egy 3000 körüli árnál a 3% alatti arány-eltérés is kijöhet pusztán
@@ -129,9 +130,12 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
   ok(t.ref.roster===t.regi.roster,"keretbővítés: a referencián és a 3. idényben a régi fix ár",{most:t.ref.roster,regi:t.regi.roster});
 
   console.log("\n— 3. A KEZDŐ KEDVEZMÉNY —");
+  /* 💰 1.0.12.19.03 (🐞 jmx2cyijq1dq8) — a scoutnál és az ügynökségnél a kezdő kedvezmény MELLÉ az idényszorzó
+     (0,4 / 0,5 / 0,75): a 3. idényhez (0,75) mérve az 1. idény 0,5×0,4/0,75, a 2. 0,67×0,5/0,75 */
+  const isz=x=>(x==="scout"||x==="agency")?[0.4/0.75,0.5/0.75]:[1,1];
   k.concat(["agency","pos"]).forEach(x=>{
-    ok(kozel(t.sz1[x],0.5*t.ref[x],0.06),`${x}: 1. idény −50%`,{sz1:t.sz1[x],teljes:t.ref[x]});
-    ok(kozel(t.sz2[x],0.67*t.ref[x],0.045),`${x}: 2. idény −33%`,{sz2:t.sz2[x],teljes:t.ref[x]});});
+    ok(kozel(t.sz1[x],0.5*isz(x)[0]*t.ref[x],0.06),`${x}: 1. idény −50%${isz(x)[0]<1?" × az idényszorzó":""}`,{sz1:t.sz1[x],teljes:t.ref[x]});
+    ok(kozel(t.sz2[x],0.67*isz(x)[1]*t.ref[x],0.045),`${x}: 2. idény −33%${isz(x)[1]<1?" × az idényszorzó":""}`,{sz2:t.sz2[x],teljes:t.ref[x]});});
 
   console.log("\n— 4-5. INGYENES VÁLTÁS, KÉPERNYŐK —");
   ok(t.sz1.formIngyen===0&&t.ref.formIngyen===0,"az idei első felállásváltás ingyenes marad",{sz1:t.sz1.formIngyen,sz3:t.ref.formIngyen});

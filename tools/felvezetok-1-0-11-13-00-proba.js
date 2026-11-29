@@ -91,10 +91,10 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
       tavoli:"skAgyu",sortuz:"skSortuz",egyensuly:"skEgyens",szinergia:"skSzin",tank:"skTank",phalanx:"skPhalanx",szaguld:"skSzaguld",tiki:"skTiki",egyketto:"skKemia",letamadas:"evPresGol",letamadasKozep:"letamadas",kontra:"skKontra",
       nagylabda:"skNagylabda",katapult:"skKatapult",vagta:"skBolt",szoglet:"szoglet",bedobas:"bedobas",busz:"evBusz",csere:"evCsere",szabalytalan:"lap",
       utkozes:"serules",var:"var",kidolgozas:"kidolgozas",vedekezes:"blokk",
-      szolo:"skSzolo"};   /* 🎭 1.0.12.19.00 — a Szóló felvezetése */
+      szolo:"skSzolo",kapusCsel:"blokk"};   /* 🎭 1.0.12.19.00 — a Szóló felvezetése · 🛡️ 1.0.12.19.01 — a gólvonal-mentés kapus-csele */
     const nincs=archs.filter(a=>!sk0[a]);
     for(const a of archs){if(!sk0[a])continue;
-      const ev={t:"gol",side:"us",p:slots[9].player.n,min:30,seq:3,alt:a==="egyedul"?"ziccer":undefined};const c=evaKontextus(ev);   /* a Jéghideg 1.0.11.14.00 óta tizenegyes; az „egyedül" a ziccer-bravúré */
+      const ev={t:a==="kapusCsel"?"golvonal":"gol",side:"us",p:slots[9].player.n,min:30,seq:3,alt:a==="egyedul"?"ziccer":undefined};const c=evaKontextus(ev);   /* a Jéghideg 1.0.11.14.00 óta tizenegyes; az „egyedül" a ziccer-bravúré */
       if(kamArchetipus(sk0[a],ev,c)!==a&&a!=="passz"){nincs.push(a+"?");continue;}
       await new Promise(r=>kamFelvetel(cv,c,ev,"elo",r,{sk:sk0[a]}));}
     evaIdoSzorzo=1;const M=window.__kamMer;window.__kamMer=null;el.classList.add("hide");

@@ -79,3 +79,98 @@
 7. 12 valódi meccs Szóló/Kígyó gólokkal (2–7 csel, a csúcs a legnagyobb);
 8. jelenetek (2D és 3D);
 9. nincs oldalhiba.
+
+---
+
+## 1.0.12.19.01 — négy jegyzet: csúszka, edző-lecke, gólvonal-jelenet, tétlen buborékok
+
+### 🎚️ A hangsúly-csúszkák nem csúsznak el az ujj alól
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx1vl0j14tix): „Hangsúly csúszkás felület elcsúszik lefelé, amint elkezdek húzni egy
+> csúszká ezért elcsúszik az ujjam alól. Idegesítő, béna."
+
+A húzás közbeni élő frissítés (és az elengedéskori újrarajzolás) a csúszka fölötti sorok magasságát változtatta, ezért
+a csúszka 38–275 px-t ugrott. Most minden frissítés **horgonyt tart** (`horgonyTart`): a frissítés előtt megjegyzi a
+megfogott csúszka helyét, utána a görgethető szülőt (`gorgetoSzulo`) pont annyival görgeti vissza, amennyit elmozdult.
+Mérve: húzás közben és elengedéskor is ≤ 1 px.
+
+### 👔 Az edző-tanítás az első leckében
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx1vjpwqa0kb): „Az edzőről szóló tanítást vegyük be az első leckébe. Már onnantól kezdve
+> legyen nyitva. Plusz a tanításban van egy hiba. Miután megnézzük az edző elemzését, és bezárjuk az elemzés ablakát,
+> utána még az edző ablakát is be kéne zárni, mielőtt a következő tanításra lépnénk."
+
+- Az edző lépései (menü → Edző → elemzés → az elemzés bezárása) a „Meccs számai" leckéből az „Első tizenegy" leckébe
+  kerültek; az edző menüpont a Kezdő úton kezdettől nyitva (`kutNyitva("edzo")`).
+- Új lépés az elemzés után: „Most az edző ablakát is zárd be" — a lecke csak az edző-ablak bezárása után lép tovább.
+
+### 🛡️ Gólvonal-mentés: kicselezett kapus, mentés az utolsó pillanatban
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx1qcfqw52eq): „Gólvonalról ment animációja inkább legyen az, hogy a játékos kicselezi a
+> kapust, rálövi és az utolsó pillanatban odaér a védő és kifejeli, kiblokkolja."
+
+- **3D** — új felvezetés: `KAM_FORGATO.kapusCsel`. A csatár egyedül tör kapura, a kapus kijön (≈ 47 m-ig) és a lábára
+  veti magát; a csatár oldalra húzza a labdát, megkerüli — a kapus a földön marad (a kimenetel nem vetteti újra). A
+  védő hátulról sprintel vissza, és pont a labdával együtt ér a vonalra, fejjel/testtel kivágja.
+- **2D** — a `blokk` sablon gólvonal-ága újraírva: a kapus figura is a képen, ugyanez a történet; a csel oldala az
+  esemény magjából (`evaGvOldal`), a jelenet 2900 ms (a sablon új `durF` mezője: hossz a kontextusból).
+
+### 💬 Tétlen buborékok: félig átlátszók, kisebbek, a fej mellett
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx1iz4dc6uyu): „Amikor megkérdezi a játékosunk, hogy akarjuk-e, hogy kicsit eltűnjenek,
+> akkor azért szoktam rányomni, mert annak a karakternek a szövegbuborékja sokkal nagyobb teret foglal. 1. A
+> szövegbuborékok legyenek minden esetben félig transzparensek. 2. Legyenek kisebbek, és amikor egyedül van a játékos,
+> akkor legyen a szövegbuborékja a játékos feje mellett, ne fölötte."
+
+- Minden tétlen buborék (és a farka) 66%-os átlátszatlanságú, enyhe elmosással; 11,5 px-es betű, legfeljebb 220 px széles.
+- Az egyedül álló játékosnál (a kérdés és az egyéni jelenet) a buborék a fej MELLÉ kerül (`oeBuborekOldal`): a figura
+  valódi helyéből számolva, a fej magasságában; dekázásnál balra (a labda jobbra pattog), egyébként ahol hely van; a
+  farka oldalról mutat a fejre. A páros jelenet és a benéző figura buboréka marad a fej fölött / alatt.
+
+**Próba:** `tools/jegyzetek-1-0-12-19-01-proba.js` (7/7). A `felvezetok-1-0-11-13-00` próba a `kapusCsel` felvezetést
+is méri.
+
+---
+
+## 1.0.12.19.03 — három jegyzet: kötelező lecke-feladatok, átigazolási lecke próbával, olcsóbb scout és ügynökség
+
+### 🧭 A lecke nem lép tovább, amíg a kötelező feladat nincs kész
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx28m5wzzux): „Továbblépett a tanítás anélkül, hogy minden feltétel teljesült volna benne
+> (3. Leckénél még nem teljesült, hogy érjem el a az első rövid átigazolási időszakot, de továbblépett."
+
+Az ok: „A csapat lelke” szakaszhoz 6 feladatból 5 kellett, így az első átigazolási időszak kihagyható volt (a jegyzet a
+6. fordulóból jött). Mostantól a szakaszt szándékosan elnyújtó feladatok **kötelezők** (`kot:1`): a gólok („Rúgj még 3
+gólt”), a 3 gólpassz, az első átigazolási időszak és a talizmán (🐞 jmwxxrkr0fzxi). Az „N a M-ből” szabály csak a
+megnézős feladatokra szól (`kutSzKesz`). A kártyán a kötelező feladat mellett „· kötelező” áll. Az edző tartalék-
+továbblépése (a szakasz határfordulója) változatlan.
+
+### 🎓 Az átigazolási lecke: be a típusok mögé, ingyenes próbával
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx2carhx8925): „Átigazolási időszakos tanítás. Nem jó. Be kéne vigyen az egyes átigazolási
+> típusok mögé, kipróbálni egy licitet, stb. (ingyenesen, a próbálkozások elhasználása nélkül). Majd pedig amikor az
+> eladást ecseteli, akkor a példa játékosnál ne engedje a gyors eladást, hanem lehessen piacra, eladásra kínálni a példa
+> játékost, függetlenul a percek számától, jelezve, hogy más játékos esetében kelleni fog az 500p. És végül az
+> átigazolási időszak lezárására nem kell odavigyen. Az ember azt magától is megtalálja majd. Így viszont jelenleg arra
+> késztet, hogy zárd le, mielőtt bármit csináltál volna..."
+
+- **Próba-üzemmód** (`kutPiacProba`): amíg a lecke fut, a vásárlás próba. A poszt-választás nem kérdez és nem költ
+  felderítést; az ajánlatnál **🎓 Próba-tárgyalás** áll (`twProbaTargyalas`). Ugyanazokkal az esélyekkel dönt, mint
+  élesben, de nem fogyaszt kísérletet, kihívás-zsetont, pénzt, és nem igazol. A végén megmondja, mi lett volna, és mind
+  a négy kimenetel esélyét a mostani scouttal. Minden próba-képernyőn van „Vissza a HUB-ba”.
+- **A lecke menete:** menü → 🛒 Vásárlás (poszt → jelölt → 👁/📝 → ár → próba-tárgyalás → eredmény → vissza) →
+  🔍 Klub-szemle (belülről) → 🎯 Képesség-keresés (belülről, ha elérhető) → a többi út a menüben (esemény, felfedezett,
+  sztár piac, stáb, eladási ajánlatok) → eladás a példa játékoson → összegzés.
+- **Eladás:** a lecke alatt a gyors eladás zárva („· a leckében zárva”). A példa játékos a lejátszott percektől
+  függetlenül piacra tehető, és a gomb alatt ott a szabály: máskor 500 lejátszott perc kell. A lecke a piacra bocsátást
+  ki is próbáltatja, utána megmutatja a levétel útját.
+- **A lezárás gombjához a lecke nem visz.** Az összegzés csak annyit mond: ha végeztél, az időszakot te zárod le.
+
+### 💰 Olcsóbb scout- és ügynökség-fejlesztés, főleg az első két idényben
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx2cyijq1dq8): „Scout és ügynökség fejlesztés aránytalanul drágább minden másnál.
+> Jelentősen megvehetőbbé kell tenni őket főleg 1-2. szezonban"
+
+MÉRVE (1. idény, büdzsé 6080): a scout fél csillagja 2500 volt (a büdzsé 41%-a), az ügynökségé 3000 (49%). Most:
+- az alapszorzó 1,15 → 0,86 (−25%);
+- az ügynökség a scout-ár 2× helyett **1,5×**-e;
+- a stadionhoz hasonló **idényszorzó**: 1. idény 0,4 · 2. idény 0,5 · 3. idény 0,75 · utána 1. Ez a kezdő kedvezmény
+  (−50% / −33%) mellé jön.
+
+Mérve az 1. idényben: a scout 500–900, az ügynökség 600–900 (a büdzsé ~10–15%-a).
+
+**Próba:** `tools/jegyzetek-1-0-12-19-03-proba.js` (8/8). Igazítva: `fejlesztes-arak` (az új árszabály),
+`piac-lecke-1-0-12-2-01` és `lecke-vegig-1-0-12-15-00` (az új lecke-menet).
