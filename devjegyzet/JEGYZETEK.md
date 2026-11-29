@@ -1,7 +1,18 @@
 # 🐞 Fejlesztői jegyzetek
 
-82 jegyzet · a legújabb elöl.
+83 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx28m5wzzux — Tanítás: elakad, ismétlődik, nem lép tovább · normál
+
+- **Mikor:** 2026-11-29T19:33:50.580Z · v1.0.12.19.00
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 6. forduló · Kezdő út: kockazat
+- **Nézet:** 375×834 · téma: pixel · képernyők: scPitch, scSim
+
+> Továbblépett a tanítás anélkül, hogy minden feltétel teljesült volna benne (3. Leckénél még nem teljesült, hogy érjem el a az első rövid átigazolási időszakot, de továbblépett.
 
 ---
 
