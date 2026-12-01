@@ -1,7 +1,29 @@
 # 🐞 Fejlesztői jegyzetek
 
-87 jegyzet · a legújabb elöl.
+89 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx4zke831l91 — Nehézség / egyensúly: túl könnyű vagy túl nehéz · normál
+
+- **Mikor:** 2026-12-01T17:43:50.019Z · v1.0.12.19.03
+- **Hol:** Pálya + HUB
+- **Állapot:** 1. idény, 7. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> PvPben csak a felső két tanítási szintet lehessen választani. Ne legyen ellenfél erősség visszatartás, mert nincsenek fokozatosan kinyíló funckiok.
+
+---
+
+## jmx4yuykj29sj — Új animáció / jelenet / ünneplés · normál
+
+- **Mikor:** 2026-12-01T17:24:03.331Z · v1.0.12.19.03
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 4. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Nincs külön csukafejes animáció
 
 ---
 
