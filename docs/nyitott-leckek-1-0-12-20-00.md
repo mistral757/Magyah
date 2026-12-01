@@ -68,3 +68,26 @@ verzió jön). A telepített appban a böngésző saját húzós frissítése ne
 `tools/nyitott-leckek-1-0-12-20-00-proba.js` (10/10): a tudásszintek, a PvP, a rész-tábla, a menüpontok (egyszer),
 a nem-menü pillanatok, az átigazolás a próbával, az eseményes leckék, a kapcsoló, a frissítés-gomb. Külön végigjárva
 a 20 menüpont-rész a végigkattintós robottal: elakadás nélkül.
+
+---
+
+## 1.0.12.20.01 — két jegyzet
+
+### 🤝 PvP-ben csak a felső két szint, és nincs visszafogás
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx4zke831l91): „PvPben csak a felső két tanítási szintet lehessen választani. Ne legyen
+> ellenfél erősség visszatartás, mert nincsenek fokozatosan kinyíló funckiok."
+
+- A közös karrier beállítójában („Mennyire ismered a játékot?”) a „🌱 Most kezdem” rejtve és tiltva; ha az volt
+  elmentve, a választó a „⚽ Játszottam már”-t mutatja (`kutPvpBeallit`). Az egyjátékos beállítás érintetlen marad.
+- Közös karrierben az első idényi ellenfél-visszafogás (1.0.12.17.00, `kutFekK`) kifejezetten 0 — eddig is csak a
+  Kezdő úthoz kötődött, most a PvP külön is ki van zárva.
+
+### 🐟 Saját csukafejes-jelenet (3D)
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx4yuykj29sj): „Nincs külön csukafejes animáció"
+
+A Csukafejes skill gólja a 3D-ben saját mozdulatot kapott (`kamKimenetel`, `sk==="skCsuka"`): a csatár nekifut,
+vízszintesen előrevetődik (≈ 85°, 0,75 m magasan), a mellmagasságban (≈ 1 m) érkező labdát a levegőben fekve fejeli,
+aztán hasra érkezik és a földön csúszik; a labda alacsonyan megy be. A vágás a vetődés előtt oldalnézetre vált, és a
+csatárt meg a labdát követi. A sima fejes (beadás, szöglet) a régi.
+
+**Próba:** `tools/jegyzetek-1-0-12-20-01-proba.js` (5/5).
