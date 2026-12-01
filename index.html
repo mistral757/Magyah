@@ -5342,6 +5342,11 @@ body.stadium #tNudgeWhy .tnBox,body.hubLand #tNudgeWhy .tnBox,body.landPage #tNu
   padding:6px 2px;border-bottom:1px solid transparent}
 .heMini button:hover{border-bottom-color:var(--gold)}
 .heMini .heSep{width:1px;height:13px;background:var(--line)}
+/* 🔄 1.0.12.20.00 — a kezdőlap lehúzós frissítése (🐞 jmx4kd50qb9ft) */
+#hePtr{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top,0px));z-index:9998;transform:translate(-50%,-70px);
+  padding:7px 14px;border-radius:999px;background:var(--panel2);color:var(--ink);border:1px solid var(--gold);
+  font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .15s,opacity .15s;opacity:0;pointer-events:none}
+#hePtr.on{opacity:1}
 .heStartMsg{margin:14px auto 0;max-width:26em;font-size:12px;line-height:1.55;
   color:var(--gold);border:1px solid var(--gold-dim);border-radius:6px;padding:10px 12px}
 /* ---- SZAKASZOK ---- */
@@ -7419,6 +7424,10 @@ html.fxLive[data-theme="reflektor"] .heTitle{animation:refTitle 1.15s cubic-bezi
         <button id="mpDuelBtn">Gyere 1v1!</button>
         <span class="heSep" id="heMiniSep" aria-hidden="true"></span>
         <button id="heResumeBtn">Mentett meccs folytatása</button>
+        <!-- 🔄 1.0.12.20.00 — KIMONDOTT KÉRÉS (🐞 jegyzet jmx4kd50qb9ft): „Kezdőlapon jelenleg nem lehet frissíteni. Nem reagál a fentről lefelé
+     csúsztató frissítő gesztusra és nincs gomb amit meg lehetne nyomni a frissítéshez" -->
+        <span class="heSep" aria-hidden="true"></span>
+        <button id="heFrissitBtn" type="button" title="Frissítés: a legújabb verzió betöltése">🔄 Frissítés</button>
       </div>
       <!-- Ha mind a három karrierhely foglalt, ide írjuk ki — nem írunk felül
            semmit némán. -->
@@ -9819,7 +9828,7 @@ html.fxLive[data-theme="reflektor"] .heTitle{animation:refTitle 1.15s cubic-bezi
    Forma: 1.0.MAJOR.MINOR.PATCH, a PATCH kétjegyű (00, 01 …). Az „1" az első
    kiadás, a „0", hogy még a kiadás előtt járunk. A régi sorozat (3.9.368-ig)
    a 1.0.4.8.02-nek felel meg (lásd ott a megfeleltetést). */
-const APP_VERSION="1.0.12.19.03";
+const APP_VERSION="1.0.12.20.00";
 /* ================= 🔊 HANG ÉS ZENE (3.9.163) =================
    KIMONDOTT KÉRÉS: „Nagyon tetszik a hangmintánk. Mindent csinálj, amit a
    folytatásnak írtál, és írj még kis apróságokat a meccseseményekhez is. És az
@@ -44043,6 +44052,9 @@ function kutAktiv(){
     if(S&&S.kut&&S.kut.v===1&&S.kut.kesz_ut&&!S.kut.bov129&&!S.kut.mind&&(S.kut.sz|0)<KUT_SZAKASZ.length&&((S.seasonNumber||1)<=3)){
       S.kut.bov129=1;S.kut.kesz_ut=0;}
     if(gameMode!=="career"||!S||!S.kut||S.kut.v!==1||S.kut.mind||S.kut.kesz_ut)return false;
+    /* 📖 1.0.12.20.00 — a nyitott mód (PvP, „Játszottam már") nem kapuz: egy régi „Játszottam már" karrier is átáll */
+    if(S.kut.tudas==="halado"&&!S.kut.nyitott)S.kut.nyitott=1;
+    if(S.kut.nyitott)return false;
     if(typeof MP!=="undefined"&&MP&&MP.active)return false;
     if(typeof h2hRoomActive==="function"&&h2hRoomActive())return false;
     return true;}catch(e){return false;}}
@@ -44058,9 +44070,100 @@ function kutNyitva(f){
 function kutUj(){
   try{
     if(gameMode!=="career")return null;
-    if(typeof MP!=="undefined"&&MP&&MP.active)return null;
-    const t=kutTudas();if(t==="profi")return null;
+    const t=kutTudas();
+    /* 📖 1.0.12.20.00 — a közös karrier (PvP) és a „Játszottam már" szint: NYITOTT mód (kutNyitott) */
+    if(typeof MP!=="undefined"&&MP&&MP.active)return kutUjNyitott("pvp");
+    if(t==="halado")return kutUjNyitott(t);
+    if(t==="profi")return null;
     return {v:1,tudas:t,sz:0,kesz:{},nyit:{menedzsment:1},uj:[],zs:0,vt:0,mutatott:{}};}catch(e){return null;}}
+function kutUjNyitott(t){return {v:1,tudas:t,nyitott:1,sz:0,kesz:{},nyit:{},uj:[],lecke:{},mutatott:{}};}
+/* ================= 📖 1.0.12.20.00 — A NYITOTT MÓD: MINDEN NYITVA, A TANÍTÁS A PILLANATHOZ KÖTVE =================
+   KIMONDOTT KÉRÉS: „csináld meg azt, hogy PvPben és a már játszottam a játékkal módban ne legyen az a tanítás
+   kinyitós elv, mint a single player még nem ismerem a játékot módjában, viszont a tanítás részeit ugyanúgy leadja,
+   amint rámész az érintett menüpontra, funkcióra, kapsz skillt, talizmánt, stb. Azaz hogy amikor valami promptolja
+   a tanítás lefuttatását, akkor megtanítjuk, de közben minden nyitva van és mindent úgy csinálsz ahogy akarsz.
+   Minden létező tanításunkra keresd meg, mi lehet prompt rá és készítsd el"
+   HOGYAN:
+   · S.kut.nyitott — a közös karrierben (PvP) és a „⚽ Játszottam már" szinten (egy régi ilyen karrier is átáll).
+     A kapu (kutNyitva) minden funkciót nyitva hagy, nincs Kezdő út-kártya és feladat (kutAktiv: hamis).
+   · A TANÍTÁS INDÍTÓJA (kutTanit): ugyanazok a leckék, de egy-egy pillanat hívja elő őket, egyszer:
+       – egy MENÜPONT első megnyitása → a lecke AHHOZ a menüponthoz tartozó része (kutTemaTabla: a nagy leckék
+         „☰ Menü → gomb → …" szakaszai, a következő menü-lépésig) — pl. Felállás, Taktika, Edző, Arculat, Edzésterv,
+         Összhang, Kapitány, Meccserő, Csúszkák, Szerepek, Talizmán, Láda, Menedzsment, Boost, Stadion, Scout,
+         Keretbővítés, Akadémia, Vásárlás, Klub-szemle, Képesség-keresés;
+       – az első adatlap bezárása → a keret alapjai (posztok, csere, megbízás);
+       – a büdzsé-sáv → a pénz és az erőmérleg; a ⚖️ mérő → a csapategyensúly; a Run szint / a kupa → a kupák;
+       – az első átigazolási időszak → a piac áttekintése; az ablakban az első adatlap → az eladás két útja;
+       – az első szezonzárás után a HUB → a szezon vége;
+       – a talizmán-húzás, a kihívás-ajánlat, a korai stílus-ajánlat, a stílus döntése, a jutalom-képernyők
+         (skill, kémia, fejlesztés …) és a scout-felfedezés → a saját leckéjük (mint a Kezdő úton).
+   · A lecke bármikor bezárható („Kihagyom a leckét"); a ☰ Menü → 🧭 Vezetés alatt kikapcsolható és újranézhető. */
+function kutNyitott(){
+  try{
+    if(gameMode!=="career"||!S)return false;
+    if(!S.kut&&typeof MP!=="undefined"&&MP&&MP.active)S.kut=kutUjNyitott("pvp");   /* régi közös karrier */
+    if(S.kut&&S.kut.v===1&&S.kut.tudas==="halado"&&!S.kut.nyitott)S.kut.nyitott=1;
+    return !!(S.kut&&S.kut.v===1&&S.kut.nyitott&&!S.kut.mind);}catch(e){return false;}}
+function kutTanit(){return kutAktiv()||kutNyitott();}
+/* a nagy leckék menüpontonkénti részei (a menü-lépéstől a következőig) + a néhány nem-menü indító */
+let _kutTema=null;
+function kutTemaTabla(){
+  if(_kutTema)return _kutTema;
+  const T={};
+  const tesz=(kulcs,lecke,cim,l)=>{if(!l.length)return;T[kulcs]={id:lecke+"#"+kulcs,lecke,L:{cim:KUT_LECKE[lecke].cim+" — "+cim,vezetett:true,l,ny:1}};};
+  const kov=(L,i)=>{let j=i;while(j<L.length&&!(L[j]&&L[j].menuMarad))j++;return j;};
+  ["elso11","meccsek","fejlodes","lelek","kockazat","merleg","hosszu","piac"].forEach(id=>{
+    const L=KUT_LECKE[id]&&KUT_LECKE[id].l;if(!L)return;
+    L.forEach((st,i)=>{
+      if(!(st&&st.csoport&&st.el)||st.ha||T[st.el])return;   /* a feltételes (pl. csak nehéz fokozaton) lépést kihagyjuk */
+      tesz(st.el,id,kutLeckeSzov(st.c)||st.el,L.slice(i+1,kov(L,i+1)));});});
+  try{
+    const E=KUT_LECKE.elso11.l;tesz("keret","elso11","A kereted",E.slice(0,kov(E,0)));
+    const M=KUT_LECKE.merleg.l,bi=M.findIndex(x=>x&&x.el==="hubBudgetChip");
+    if(bi>=0)tesz("budzse","merleg","A pénzed",[{t:"osszeg",c:"A pénzed",x:()=>"Ez a <b>halmozott</b> egyenleged: a büdzsé idényenként érkezik, a bér idényenként visz — ami megmarad, jövőre a tiéd."+kutPenzPelda()}]
+      .concat(M.slice(bi+1,kov(M,bi+1))));
+    const P=KUT_LECKE.piac.l;
+    const ti=P.findIndex(x=>x&&x.menuMarad&&/többi út/.test(kutLeckeSzov(x.c)));
+    const ei=P.findIndex(x=>x&&/És az eladás/.test(kutLeckeSzov(x.c)));
+    if(ti>=0&&ei>ti)tesz("ablak","piac","Az átigazolási időszak",P.slice(0,2).concat(P.slice(ti,ei)));
+    if(ei>=0)tesz("eladas","piac","Az eladás",P.slice(ei+1));
+  }catch(e){}
+  Object.keys(T).forEach(k=>{KUT_LECKE[T[k].id]=T[k].L;});
+  return (_kutTema=T);}
+/* egy rész (vagy egy egész lecke) indítása — egyszer; „var": megvárja a közbejövő ablakokat és a HUB-ot */
+function kutTemaIndit(kulcs,o){
+  o=o||{};
+  try{
+    if(!kutNyitott())return false;
+    let id=kulcs,alap=kulcs;
+    if(!o.egesz){const T=kutTemaTabla()[kulcs];if(!T)return false;id=T.id;alap=T.lecke;}
+    else if(!KUT_LECKE[kulcs])return false;
+    const LK=S.kut.lecke=S.kut.lecke||{};
+    if(LK[id]||(id!==alap&&LK[alap]))return false;   /* a részt, vagy az egész leckét már látta */
+    const pro=(n)=>setTimeout(()=>{try{
+      if(!kutNyitott()||LK[id])return;
+      const hub=!$("scHub").classList.contains("hide");
+      if(_kutL||(o.var&&(kutMasAblak()||(o.hub&&!hub)))){if(n<40)pro(n+1);return;}
+      if(typeof o.ha==="function"&&!o.ha())return;
+      kutLeckeIndit(id);}catch(e){}},n?1500:(o.keses!=null?o.keses:650));
+    pro(0);return true;}catch(e){return false;}}
+/* a menüpontok és a HUB elemei — egyetlen figyelő (a kezelőkhöz nem kell nyúlni) */
+document.addEventListener("click",ev=>{
+  try{
+    if(!kutNyitott()||_kutL)return;
+    const t=ev.target&&ev.target.closest?ev.target.closest("[id]"):null;if(!t)return;
+    const id=t.id;
+    if(kutTemaTabla()[id]&&!["keret","budzse","ablak","eladas"].includes(id)){kutTemaIndit(id);return;}
+    if(id==="hubBudgetChip"){kutTemaIndit("budzse",{keses:500});return;}
+    if(id==="specBalanceBlock"){kutTemaIndit("egyensuly",{egesz:1,var:1,hub:1});return;}
+    if(id==="hubRunMeter"||id==="hubEuroBtn"){kutTemaIndit("kupa",{egesz:1,var:1});return;}
+  }catch(e){}},true);
+/* a HUB-on: a szezon vége (az első zárás után) és az átigazolási időszak */
+function kutNyitottHub(){
+  try{
+    if(!kutNyitott())return;
+    if((S.seasonNumber||1)>=2)kutTemaIndit("zaras",{egesz:1,var:1,hub:1,keses:1500});
+    if(twWindowOpen())kutTemaIndit("ablak",{var:1,hub:1,keses:1200});}catch(e){}}
 function kutPipal(sz,f){
   const k=sz.id+":"+f.id;if(S.kut.kesz[k])return false;
   S.kut.kesz[k]=1;
@@ -44390,6 +44493,7 @@ function kutHub(){
   try{mgmtHubElso();}catch(e){}   /* 📋 1.0.11.21.00 — a célkitűzések az első HUB-on */
   try{if(kutAktiv())kutErtekel();}catch(e){}
   try{kutKartyaRajz();}catch(e){}
+  setTimeout(()=>{try{kutNyitottHub();}catch(e){}},700);   /* 📖 1.0.12.20.00 — a nyitott mód indítói */
   setTimeout(()=>{try{kutCeremonia();}catch(e){}},350);
   setTimeout(()=>{try{kutElsoLeckeAuto();}catch(e){}},600);   /* 🧭 1.0.11.21.00 */
   /* 🧭 1.0.12.2.01 — nyitott átigazolási ablakban a piac-lecke (ha még nem volt; a nyitás-ablak után) */
@@ -44622,7 +44726,7 @@ function kutTw(){return kutLathato("scWindow")&&kutLathato("twPanel");}
    A PRÓBA-ÜZEMMÓD: amíg az átigazolási lecke (KUT_LECKE.piac) fut, a vásárlás próba — a felderítés és a tárgyalás
    nem fogy, pénz nem megy el, igazolás nem jön létre (twProbaTargyalas); az eladásnál a gyors eladás zárva, a
    piacra bocsátás pedig a lejátszott percektől függetlenül nyitva (a gomb alatt a szabály: máskor 500 perc kell). */
-function kutPiacProba(){try{return !!(_kutL&&_kutL.id==="piac");}catch(e){return false;}}
+function kutPiacProba(){try{return !!(_kutL&&(_kutL.id==="piac"||_kutL.id.indexOf("piac#")===0));}catch(e){return false;}}
 function kutTwKat(){try{return kutTw()&&!!document.querySelector("#twBody .palGrid .palBtn:not([disabled])");}catch(e){return false;}}
 function kutTwJelolt(){try{return kutTw()&&!!document.querySelector("#twBody .candHead");}catch(e){return false;}}
 function kutTwAjanlat(){try{return kutTw()&&!!document.querySelector("#twActions [data-proba-targy]");}catch(e){return false;}}
@@ -44718,7 +44822,7 @@ function kutTalLapPelda(){
     return t?`<br><b>Például az első lap:</b> ${esc(t)}.`:"";}catch(e){return "";}}
 function kutTalHuzasIndit(){
   try{
-    if(!S||!S.kut||!kutAktiv())return;
+    if(!S||!S.kut||!kutTanit())return;   /* 📖 1.0.12.20.00 — a nyitott módban is */
     if(S.kut.lecke&&S.kut.lecke.talhuzas)return;
     if(_kutL)return;   /* egy futó leckét nem szakítunk félbe — a következő húzásnál jön */
     setTimeout(()=>{try{if(kutTalLathato())kutLeckeIndit("talhuzas");}catch(e){}},900);
@@ -44950,7 +45054,7 @@ function kutJutFigyelo(){
     const t=$("skillTitle");if(!t||t._kutJut)return;t._kutJut=true;
     new MutationObserver(()=>{setTimeout(()=>{
       try{
-        if(!kutJutLathato()||!S||!S.kut||!kutAktiv()||_kutL)return;
+        if(!kutJutLathato()||!S||!S.kut||!kutTanit()||_kutL)return;
         const cim=t.textContent||"";
         const kind=Object.keys(KUT_JUT).find(k=>KUT_JUT[k].minta.test(cim));
         if(!kind)return;
@@ -45482,6 +45586,7 @@ const KUT_LECKE_SOR=["elso11","kihivas","korai","egyensuly","meccsek","piac","fe
 function kutLeckeElerheto(id){
   if(!S||!S.kut||!KUT_LECKE[id])return false;
   if(id==="elso11"||S.kut.mind||S.kut.kesz_ut)return true;
+  if(S.kut.nyitott&&!/#/.test(id)&&["korai","stilus","filozofia"].indexOf(id)<0)return true;   /* 📖 1.0.12.20.00 */
   if(id==="piac")return !!S.kut.nyit.piac;
   if(id==="talhuzas")return !!(S.kut.lecke&&S.kut.lecke.talhuzas);
   if(id==="kihivas")return !!(S.kut.lecke&&S.kut.lecke.kihivas);
@@ -45551,6 +45656,8 @@ function kutLeckeIndit(id){
   try{if(S&&S.kut){S.kut.lecke=S.kut.lecke||{};S.kut.lecke[id]=1;}}catch(e){}
   kutLeckeRajz();
   _kutL.t=setInterval(kutLeckeFigyel,300);
+  /* 🎓 1.0.12.20.00 — a piac-lecke (vagy része) a próba-üzemmódot kapcsolja: a nyitott adatlap ezt mutassa is */
+  try{if(/^piac/.test(id)&&plSheetOpen()&&_plSheetLoc)plSheetRender(_plSheetLoc);}catch(e){}
   return true;}
 function kutLeckeZar(){
   const volt=!!_kutL;
@@ -45709,11 +45816,18 @@ function kutLeckeListaMutat(){
 /* a ☰ Menü → 🧭 Vezetés blokkja: a Kezdő út be/ki és a leckék újranézése (roadmap 10. fejezet) */
 function kutPanelHtml(){
   if(gameMode!=="career")return "";
+  try{kutNyitott();}catch(e){}   /* 📖 1.0.12.20.00 — egy régi közös karrierben itt születik a nyitott mód */
   const K=S&&S.kut;
   let h=`<div id="kutPanel" style="margin-bottom:10px;padding:9px 10px;border-radius:10px;border:1px solid rgba(80,200,120,.45);background:rgba(80,200,120,.07)">`
-    +`<div style="font-size:13px;font-weight:800">🧭 Kezdő út</div>`;
+    +`<div style="font-size:13px;font-weight:800">${K&&K.nyitott?"📖 Leckék":"🧭 Kezdő út"}</div>`;
   if(!K)return h+`<div style="font-size:11.5px;color:var(--dim);line-height:1.5;margin-top:3px">Ebben a karrierben nincs Kezdő út — minden funkció nyitva. Új karriernél a „Mennyire ismered a játékot?” kérdés dönti el.</div></div>`;
-  if(K.kesz_ut)h+=`<div style="font-size:11.5px;color:var(--grass);line-height:1.5;margin-top:3px">✅ Végigjártad — minden funkció nyitva.</div>`;
+  if(K.nyitott){   /* 📖 1.0.12.20.00 — a nyitott mód: minden nyitva, a leckék a pillanathoz kötve */
+    const be=!K.mind;
+    h+=`<button type="button" id="kutBeKi" class="fkRow${be?" on":""}" aria-pressed="${be}" style="margin:6px 0 2px">`
+      +`<span class="fkSw" aria-hidden="true"></span><span class="fkTx"><b>${be?"Be — a leckék a helyükön jönnek":"Ki — nincsenek leckék"}</b>`
+      +`<small>${be?"Minden nyitva. Egy menüpont első megnyitásakor (és egy-egy új helyzetben: talizmán, skill, kihívás, átigazolás) egyszer elmagyarázzuk, mi ez — bármikor bezárhatod."
+        :"Visszakapcsolva a még nem látott menüpontoknál újra jönnek a leckék."}</small></span></button>`;}
+  else if(K.kesz_ut)h+=`<div style="font-size:11.5px;color:var(--grass);line-height:1.5;margin-top:3px">✅ Végigjártad — minden funkció nyitva.</div>`;
   else{const be=!K.mind;
     h+=`<button type="button" id="kutBeKi" class="fkRow${be?" on":""}" aria-pressed="${be}" style="margin:6px 0 2px">`
       +`<span class="fkSw" aria-hidden="true"></span><span class="fkTx"><b>${be?"Be — a funkciók fokozatosan nyílnak":"Ki — minden funkció nyitva"}</b>`
@@ -45725,8 +45839,9 @@ function kutPanelHtml(){
 function kutPanelKot(box){
   const b=$("kutBeKi");
   if(b)b.onclick=()=>{const K=S&&S.kut;if(!K)return;
-    if(K.mind){delete K.mind;try{addLine("🧭 Kezdő út visszakapcsolva.","m ev");}catch(e){}}
-    else{K.mind=1;try{kutLeckeZar();}catch(e){}try{addLine("🧭 Kezdő út kikapcsolva — minden funkció nyitva.","m ev");}catch(e){}}
+    const nyt=!!K.nyitott;   /* 📖 1.0.12.20.00 */
+    if(K.mind){delete K.mind;try{addLine(nyt?"📖 A leckék visszakapcsolva.":"🧭 Kezdő út visszakapcsolva.","m ev");}catch(e){}}
+    else{K.mind=1;try{kutLeckeZar();}catch(e){}try{addLine(nyt?"📖 A leckék kikapcsolva.":"🧭 Kezdő út kikapcsolva — minden funkció nyitva.","m ev");}catch(e){}}
     try{saveGame();}catch(e){}try{renderHub();}catch(e){}};
   if(box)box.querySelectorAll("[data-kutlecke]").forEach(x=>x.onclick=()=>kutLeckeIndit(x.dataset.kutlecke));}
 /* a jelek a meglévő gombokból (egyetlen figyelő, a kezelőkhöz nem kell nyúlni) */
@@ -47377,7 +47492,7 @@ function showCareerUnlockReveal(newP,reason,resumeCb,listara){
   $("scUnlock").scrollIntoView({behavior:"smooth"});
   /* 🧭 1.0.12.2.00 — „Itt sem kaptunk értesítést arról, hogy mi ez a scout által talált játékos
      dolog" — az első felfedezésnél vezetett lecke */
-  try{if(kutAktiv()&&!_kutL&&!(S.kut.lecke&&S.kut.lecke.jut_felfedez))setTimeout(()=>{try{if(kutLathato("scUnlock")&&!_kutL)kutLeckeIndit("jut_felfedez");}catch(e){}},500);}catch(e){}}
+  try{if(kutTanit()&&!_kutL&&!(S.kut.lecke&&S.kut.lecke.jut_felfedez))setTimeout(()=>{try{if(kutLathato("scUnlock")&&!_kutL)kutLeckeIndit("jut_felfedez");}catch(e){}},500);}catch(e){}}
 /* A FELFEDEZÉS-KÉPERNYŐ keret-kapuja. A két kiút (elengedés vagy keretbővítés)
    ugyanaz, mint az igazolásoknál — a rosterFullChoice szolgálja ki mindkettőt,
    csak itt a felfedezés-panel elemeibe rajzol. */
@@ -64889,7 +65004,7 @@ function showChallengeOffers(scope,count,resumeCb,opening,opts){
   $("scWindow").scrollIntoView({behavior:"smooth"});
   /* 🐞 1.0.12.13.00 — KIMONDOTT KÉRÉS (🐞 jegyzet jmwxqg09o8736): „Kétféle tanítás van a kihívásokról. Nem kell a
      régi is az újra." — a Kezdő úton a kihívás-lecke (KUT_LECKE.kihivas) tanít; a régi buborék csak azon kívül jön. */
-  let _kutKih=false;try{_kutKih=kutAktiv()||!!(S.kut&&S.kut.lecke&&S.kut.lecke.kihivas);}catch(e){}
+  let _kutKih=false;try{_kutKih=kutTanit()||!!(S.kut&&S.kut.lecke&&S.kut.lecke.kihivas);}catch(e){}   /* 📖 1.0.12.20.00 — a nyitott módban is a lecke tanít */
   if(_kutKih){try{(S.guideSeen=S.guideSeen||{})["challenge:first"]=1;}catch(e){}}
   else guideFire("challenge:first");}
 /* A SZABÁLY-DOBOZ CÍMKÉJE. Bejelentett félreértés: a „Mi számít bele" fejléc
@@ -65010,7 +65125,7 @@ function renderChallengeOffers(scope,resumeCb,opening){
     if(resumeCb)resumeCb();else csReturnToHub();};
   $("twActions").appendChild(done);
   /* 🐞 1.0.12.5.00 — az első kihívás-ajánlatnál a Kezdő úton vezetett lecke */
-  try{if(kutAktiv()&&!(S.kut.lecke&&S.kut.lecke.kihivas)&&!_kutL)setTimeout(()=>{try{if(kutKihLathato()&&!_kutL){kutLeckeIndit("kihivas");kihDontesTipp();}}catch(e){}},600);}catch(e){}}
+  try{if(kutTanit()&&!(S.kut.lecke&&S.kut.lecke.kihivas)&&!_kutL)setTimeout(()=>{try{if(kutKihLathato()&&!_kutL){kutLeckeIndit("kihivas");kihDontesTipp();}}catch(e){}},600);}catch(e){}}
 /* 🐞 1.0.12.7.00 — KIMONDOTT KÉRÉS (🐞 jegyzet jmwvupnn3jf9e): „+ 3mp gondolkodás után itt mutassa meg, hogy ha
    nem tudom eldönteni, érdemes e vállalni, ugorhatok a menübe és megnézhetem azt, amire szükség lehet hozzá, és
    vissza tudok jönni a kihívás vállaláshoz". A lecke vége után 3 mp-cel (fókusz nélkül) a lista alján egy
@@ -112987,6 +113102,8 @@ function plSheetRender(loc){
      fedNyit({n:p.n,nat:(e&&e.nat)||p.nat||"",age:(e&&e.age!=null)?e.age:p.age},{kit:plSheetKit(loc)});};}
   box.classList.remove("hide");
   document.body.classList.add("plSheetNyitva");
+  /* 📖 1.0.12.20.00 — nyitott mód: átigazolási időszakban az első adatlapon az eladás két útja */
+  try{if(kutNyitott()&&twWindowOpen()&&gameMode==="career")kutTemaIndit("eladas",{keses:500});}catch(e){}
   /* 👆 3.9.333 — betekintésben a lapozás a keretre: a lap marad betekintő */
   if(box.classList.contains("plPeek")&&!body.querySelector(".plPeekNote"))
     body.insertAdjacentHTML("afterbegin",`<div class="plPeekNote">👁 Betekintés — a döntés alattad vár, a bezárás után ott folytatod. A műveletek a HUB-ban érhetők el.</div>`);
@@ -112994,6 +113111,8 @@ function plSheetRender(loc){
 /* bezárás: a nyitott lap jelölése is törlődik — a következő renderHub nem
    nyitja újra */
 function plSheetClose(){
+  /* 📖 1.0.12.20.00 — nyitott mód: az első adatlap után a keret alapjai (átigazolási időszakon kívül) */
+  try{if(plSheetOpen()&&kutNyitott()&&!twWindowOpen())kutTemaIndit("keret",{var:1,hub:1,keses:500});}catch(e){}
   const box=$("plSheet");
   if(box){box.classList.add("hide");box.removeAttribute("data-key");box.classList.remove("plPeek");}
   document.body.classList.remove("plSheetNyitva");
@@ -123988,7 +124107,7 @@ function openStylePickFromReport(){
     const h=$("hubStyleBtn");
     if(h&&h.scrollIntoView)h.scrollIntoView({behavior:"smooth",block:"start"});},80);
   /* 🎯 1.0.11.19.00 — a Kezdő úton a döntés előtt a stílus leckéje (egyszer) */
-  try{if(kutAktiv()&&!(S.kut.lecke&&S.kut.lecke.stilus))setTimeout(()=>{try{kutLeckeIndit("stilus");}catch(e){}},700);}catch(e){}}
+  try{if(kutTanit()&&!(S.kut.lecke&&S.kut.lecke.stilus))setTimeout(()=>{try{kutLeckeIndit("stilus");}catch(e){}},700);}catch(e){}}
 function setHubNextSeasonBtn(){
   const b=$("hubNextSeasonBtn");if(!b)return;
   /* MINDEN gombállítás előtt megnézzük, nem ragadt-e ott egy nyárzáró fázis
@@ -133871,7 +133990,7 @@ function korAjanlatMutat(){
   const k=korAjanlatEl();if(k==="vl0")vl0AskBox(true);else if(k==="pz0")pz0AskBox(true);}
 function korLeckeAuto(n){
   try{
-    if(!kutAktiv()||(S.kut.lecke&&S.kut.lecke.korai))return;
+    if(!kutTanit()||(S.kut.lecke&&S.kut.lecke.korai))return;
     if(_kutL){const k=(n||0)+1;if(k<=20)setTimeout(()=>korLeckeAuto(k),1500);return;}
     setTimeout(()=>{try{if(korAjanlatNyitva()&&!_kutL)kutLeckeIndit("korai");}catch(e){}},500);
   }catch(e){}}
@@ -134219,7 +134338,7 @@ function chooseStyle(key,starName){
   try{masteryStartGrant(key);}catch(e){}   /* 🎓 3.9.195 — Hozott tudás */
   /* 🎯 1.0.11.19.00 — a Kezdő út: feladat + a képességfa leckéje (egyszer) */
   try{setTimeout(guideHalasztottVissza,4000);}catch(e){}
-  try{kutJel("set:style");if(kutAktiv()&&!(S.kut.lecke&&S.kut.lecke.filozofia))setTimeout(()=>{try{kutLeckeIndit("filozofia");}catch(e){}},700);}catch(e){}
+  try{kutJel("set:style");if(kutTanit()&&!(S.kut.lecke&&S.kut.lecke.filozofia))setTimeout(()=>{try{kutLeckeIndit("filozofia");}catch(e){}},700);}catch(e){}
   return {ok:true};}
 /* A sztár-jelölt lista: a keret, effektív Rating szerint rendezve. A választás
    végleges, ezért a lista a lehető legtöbb támpontot adja. */
@@ -151222,6 +151341,39 @@ function ujVerzioFrissit(){
   try{saveGameNow();}catch(e){}
   try{location.reload();}catch(e){}
   return true;}
+/* 🔄 1.0.12.20.00 — KIMONDOTT KÉRÉS (🐞 jegyzet jmx4kd50qb9ft): „Kezdőlapon jelenleg nem lehet frissíteni. Nem reagál a fentről lefelé
+     csúsztató frissítő gesztusra és nincs gomb amit meg lehetne nyomni a frissítéshez"
+   A kezdőlapon (#mpViewHome) egy „🔄 Frissítés" gomb és a lehúzós gesztus: a lap tetején lefelé húzva megjelenik a
+   „Engedd el a frissítéshez" jelző, elengedve a játék ment és újratölt (a hálózat-első HTML a friss verziót hozza;
+   a service worker frissítését is kéri). A telepített appban (PWA) a böngésző saját gesztusa nem él — ez pótolja. */
+function heFrissit(){
+  const b=document.getElementById("heFrissitBtn");if(b)b.textContent="🔄 Frissítés…";
+  try{saveGameFlush();}catch(e){}try{saveGameNow();}catch(e){}
+  const tolt=()=>{try{location.reload();}catch(e){}};
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+      navigator.serviceWorker.getRegistration().then(r=>{try{if(r)r.update();}catch(e){}}).catch(()=>{}).finally(()=>setTimeout(tolt,250));return;}}catch(e){}
+  tolt();}
+(function(){
+  try{
+    const b=document.getElementById("heFrissitBtn");if(b)b.onclick=heFrissit;
+    const home=document.getElementById("mpViewHome");if(!home)return;
+    let y0=null,dy=0;const KUSZOB=90;
+    const jel=()=>{let e=document.getElementById("hePtr");if(!e){e=document.createElement("div");e.id="hePtr";e.setAttribute("aria-hidden","true");document.body.appendChild(e);}return e;};
+    const tetejen=()=>(window.scrollY||0)<=0&&(home.scrollTop||0)<=0;
+    home.addEventListener("touchstart",ev=>{
+      if(!home.classList.contains("on")||!tetejen()||ev.touches.length!==1){y0=null;return;}
+      y0=ev.touches[0].clientY;dy=0;},{passive:true});
+    home.addEventListener("touchmove",ev=>{
+      if(y0==null)return;dy=ev.touches[0].clientY-y0;
+      const e=jel();if(dy<=8){e.classList.remove("on");return;}
+      e.classList.add("on");e.style.transform=`translate(-50%,${Math.min(40,dy/2.5)-10}px)`;
+      e.textContent=dy>=KUSZOB?"🔄 Engedd el a frissítéshez":"⬇ Húzd lejjebb a frissítéshez";},{passive:true});
+    home.addEventListener("touchend",()=>{
+      if(y0==null)return;const e=document.getElementById("hePtr");y0=null;
+      if(dy>=KUSZOB){if(e)e.textContent="🔄 Frissítés…";heFrissit();}
+      else if(e){e.classList.remove("on");e.style.transform="";}
+      dy=0;},{passive:true});
+  }catch(e){}})();
 (function(){
   try{
     setTimeout(()=>ujVerzioNez(true),15000);
