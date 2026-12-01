@@ -1,7 +1,18 @@
 # 🐞 Fejlesztői jegyzetek
 
-89 jegyzet · a legújabb elöl.
+90 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx54biyi2l4p — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-01T19:56:54.330Z · v1.0.12.19.03
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 8. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> PvP párharcban a régi 2ds jelenetek futottak valamiért
 
 ---
 
