@@ -91,3 +91,15 @@ aztán hasra érkezik és a földön csúszik; a labda alacsonyan megy be. A vá
 csatárt meg a labdát követi. A sima fejes (beadás, szöglet) a régi.
 
 **Próba:** `tools/jegyzetek-1-0-12-20-01-proba.js` (5/5).
+
+---
+
+## 1.0.12.20.02 — a párharc is 3D-ben
+> KIMONDOTT KÉRÉS (🐞 jegyzet jmx54biyi2l4p): „PvP párharcban a régi 2ds jelenetek futottak valamiért"
+
+Az ok: a kamera-kapcsoló (`kamAktiv`) a párharcot 1.0.11.12.00 óta szándékosan kizárta, mert ott az óra nem áll meg a
+jelenetre. Mostantól a párharcban is a 3D jelenet fut, de rövid változatban: csak a teljes jelenet (felvezetés +
+kimenetel), a gól utáni lelátó-vágás és a 2D ismétlés elmarad (`kamParharc`). Mérve egy gól: párharcban ~5,0 mp
+(egyjátékosban, „Mindkettő” módban 9,3 mp). A párharc sora változatlan: egyszerre legfeljebb egy jelenet vár.
+
+**Próba:** `tools/jegyzetek-1-0-12-20-02-proba.js` (4/4); a `kamerak-1-0-11-12-00` próba 1. pontja az új szabályt méri.

@@ -64,7 +64,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     kamAllit(false);o.ki=kamAktiv(g);kamAllit(true);
     return o;});
   /* 1.0.11.13.00 óta minden jelenetnek van felvezetése (a lapnak is) */
-  ok(r1.gol&&r1.bravur&&r1.lap&&!r1.duel&&!r1.ki,"1. alapból BE minden jelenetnél (a lapnál is); párharcban és kikapcsolva nincs",r1);
+  /* 🤝 1.0.12.20.02 (🐞 jmx54biyi2l4p: „PvP párharcban a régi 2ds jelenetek futottak") — párharcban is 3D (rövid változat) */
+  ok(r1.gol&&r1.bravur&&r1.lap&&r1.duel&&!r1.ki,"1. alapból BE minden jelenetnél (a lapnál is, párharcban is); kikapcsolva nincs",r1);
   /* 2–4. egy gól végig */
   await p.evaluate(()=>{window._kamT=[];evaIdoSzorzo=1;mevKezd({});_mev.keret=8;_mev.anim=true;_kamNaplo.length=0;
     const ev={t:"gol",side:"us",p:slots[9].player.n,min:31,seq:5,sor:"31'  GÓL! X (Y)  1:0"};window._kamEv=ev;_mev.lista.push(ev);evaKer(ev);
