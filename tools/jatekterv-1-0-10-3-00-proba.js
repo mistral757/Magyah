@@ -68,7 +68,7 @@ const KEP=process.env.KEP||"",REGI=!!process.env.REGI;
     S.tactics.active=null;S.tactics.dials={};tdMemoClear();openHubMidSeason();openHubDialPanel(true);
     ki.nincsAktiv=!document.getElementById("tdTervBox");
     const k="kontra";S.tactics.active=k;S.tactics.levels[k]=55;tdMemoClear();renderHubDialPanel();
-    ki.alacsony=!document.getElementById("tdTervBox");
+    ki.alacsony=!!document.getElementById("tdTervBox");   /* 1.0.13.0.00 — KIMONDOTT KÉRÉS (🐞 jegyzet jmx4oirv16hu1): „Fix 3, 100-tól 4”: 60 alatt is 3 csúszka, van terv */
     /* 2. 92-es ismertség + egy filozófia saját csúszkákkal */
     S.tactics.levels[k]=92;
     S.style={key:"bombazok",chosenSeason:1,traits:{},ms:{done:{},seen:{},t:{}},star:null,dials:{lotav:10,ritmus:-10}};
@@ -120,7 +120,7 @@ const KEP=process.env.KEP||"",REGI=!!process.env.REGI;
     ki.tul=[...document.querySelectorAll("#hubDialPicker *")].filter(e=>e.offsetParent&&e.getBoundingClientRect().right>window.innerWidth+1).length;
     talMeccsCsat=_t;
     return ki;});
-  ok(r.nincsAktiv&&r.alacsony,"1. aktív taktika nélkül és 60 alatt nincs játékterv-blokk");
+  ok(r.nincsAktiv&&r.alacsony,"1. aktív taktika nélkül nincs játékterv-blokk; 55-ös ismertségen már van (1.0.13.0.00: fix 3 csúszka)");
   ok(r.gombok.join()==="tamad,ved,edzo","2. három szándék-gomb",r.gombok);
   console.log("     a három terv (súlyozott ln saját, ln ellenfél):",JSON.stringify(r.E));
   console.log("     állások:",JSON.stringify(r.allasok));
@@ -129,7 +129,7 @@ const KEP=process.env.KEP||"",REGI=!!process.env.REGI;
   ok(r.keret&&!r.nemMentett,"4. a darabszám-keret nem sérül, és minden terv ment",r.nemMentett);
   ok(r.stilus&&r.forma==="active,dials,levels|true","4. a filozófia csúszkái érintetlenek, a mentett forma a régi",r.forma);
   ok(/beállította:/.test(r.uzenet_edzo),"4. az edző megmondja, mit állított be",r.uzenet_edzo);
-  ok(r.alacsonyDb<=1&&r.alacsonyUz.length>20,"5. alacsony ismertségen legfeljebb egy csúszka, szöveges indoklással",[r.alacsonyDb,r.alacsonyUz]);
+  ok(r.alacsonyDb<=3&&r.alacsonyUz.length>20,"5. alacsony ismertségen legfeljebb három csúszka (1.0.13.0.00), szöveges indoklással",[r.alacsonyDb,r.alacsonyUz]);
   ok(r.vanVissza&&r.vissza&&r.visszaGombEltunt,"6. „Vissza az előző állásra” betűre visszaállít");
   ok(/A legutóbbi meccsen \(2:1\)/.test(r.utolso)&&/\+0,21/.test(r.utolso)&&/−0,34/.test(r.utolso)&&/\+0,55/.test(r.utolso)&&/\+1,5 ⚡/.test(r.utolso),"7. a legutóbbi meccs sora az elemzés csúszka-tényezőjéből",r.utolso);
   ok(r.utolsoNincs&&r.utolsoDuel,"7. csúszka-tényező nélkül és párharc után nincs sor");

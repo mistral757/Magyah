@@ -114,11 +114,15 @@ const KEP=process.env.KEP||"";
     const v=$q("[data-tdterv='vissza']");ki.visszaGomb=!!v;
     if(v){v.click();await varj(30);}
     ki.visszaJo=nz(S.tactics.dials[k])===nz(JSON.parse(elotte.td))&&nz(S.style.dials)===nz(JSON.parse(elotte.st));
-    /* 4a. kisebb ismertség: egy csúszka fér → a legerősebb (8-as) */
+    /* 4a. kisebb ismertség: 1.0.13.0.00 — KIMONDOTT KÉRÉS (🐞 jegyzet jmx4oirv16hu1): „Fix 3, 100-tól 4”. A 100-on mentett négy csúszkából 61-en
+       három fér → a három legerősebb (8 · −6 · 5) kerül vissza, a 2-es kimarad */
+    const _td=S.dialMentes[0].td;S.dialMentes[0].td={[D[0]]:2,[D[1]]:8,[D[2]]:5,[D[4]]:-6};
     S.tactics.levels[k]=61;S.tactics.dials[k]={};tdMemoClear();renderHubDialPanel();
     ki.max61=tdMaxFor(tacticLevel(k),k);
     $q("[data-tdmtolt]").click();await varj(30);
-    ki.kicsi=nz(S.tactics.dials[k]);ki.kicsiVart=nz(ERO);ki.kicsiUz=(($q("#tdTervBox .tdTervU")||{}).innerText)||"";
+    const so=o=>JSON.stringify(Object.entries(JSON.parse(nz(o))).sort());
+    ki.kicsi=so(S.tactics.dials[k]);ki.kicsiVart=so({[D[1]]:8,[D[2]]:5,[D[4]]:-6});ki.kicsiUz=(($q("#tdTervBox .tdTervU")||{}).innerText)||"";
+    S.dialMentes[0].td=_td;
     /* 4b. más taktika */
     S.tactics.levels[k]=92;const k2=Object.keys(TACTICS).find(x=>x!==k);
     S.tactics.active=k2;S.tactics.levels[k2]=92;S.tactics.dials[k2]={};tdMemoClear();renderHubDialPanel();
@@ -147,7 +151,7 @@ const KEP=process.env.KEP||"";
   ok(r.felulir&&r.plafon===20&&r.kiszorult,"2. azonos név felülír; 20 a plafon (a legrégebbi esik ki)",{plafon:r.plafon});
   ok(r.toltve&&/Visszatöltve/.test(r.uzenet),"3. visszatöltés: a taktika és a filozófia csúszkái pontosan a mentett állásra",r.uzenet);
   ok(r.visszaGomb&&r.visszaJo,"3. a ↺ visszavonás mindkettőt visszaadja");
-  ok(r.max61===1&&r.kicsi===r.kicsiVart&&/Kimaradt/.test(r.kicsiUz),"4. kevesebb csúszka fér: a legerősebb kerül vissza, a többit kimondja",{max:r.max61,lett:r.kicsi,uz:r.kicsiUz});
+  ok(r.max61===3&&r.kicsi===r.kicsiVart&&/Kimaradt/.test(r.kicsiUz),"4. kevesebb csúszka fér: a legerősebb kerül vissza, a többit kimondja",{max:r.max61,lett:r.kicsi,uz:r.kicsiUz});
   ok(r.masTakt&&/másik|taktikánál készült/.test(r.masTaktUz),"4. más taktikánál is visszatölthető, és kimondja",r.masTaktUz);
   ok(r.masStil&&/filozófia/.test(r.masStilUz),"4. más filozófiánál a stílus-csúszkák kimaradnak, és kimondja",r.masStilUz);
   ok(r.megerosit&&r.torolve,"5. törlés megerősítéssel");

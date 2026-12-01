@@ -87,21 +87,20 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
   console.log("\n— 3. a taktika csúszkái a plafonig —");
   const t3=await p.evaluate(()=>{
     const o={},k=S.tactics.active;
-    o.k99=[0,1,2,3,4].map(i=>tdKuszob(i,k));
-    o.max=[59,60,69,70,79,80,88,89,98,99].map(L=>tdMaxFor(L,k));
+    /* 1.0.13.0.00 — KIMONDOTT KÉRÉS (🐞 jegyzet jmx4oirv16hu1): „Fix 3, 100-tól 4”: a régi 60·70·80·89·99-es létra megszűnt */
+    o.max=[40,59,60,69,70,79,80,88,89,98,99,100,120].map(L=>tdMaxFor(L,k));
     S.tactics.levels[k]=99;tdMemoClear();o.lv99=tdMemo().lv;o.max99=tdMemo().max;
     /* kitolt plafon (Guardiola/Mourinho): arányosan */
     const _c=tacticCeil;tacticCeil=()=>125;
-    o.k125=[0,1,2,3,4].map(i=>tdKuszob(i,k));
     S.tactics.levels[k]=99;tdMemoClear();o.max99g=tdMemo().max;o.lv99g=tdMemo().lv;
     tacticCeil=_c;
     S.tactics.levels[k]=82;tdMemoClear();
-    o.html=tdSectionHtml().replace(/<[^>]+>/g," ");
+    o.html=tdSectionHtml().replace(/<[^>]+>/g," ").replace(/\s+/g," ");
     return o;});
-  ok(t3.k99.join()==="60,70,80,89,99"&&t3.max.join()==="0,1,1,2,2,3,3,4,4,5","99-es plafonnál 60 · 70 · 80 · 89 · 99 nyit egy-egy csúszkát",t3);
-  ok(t3.max99===5&&Math.abs(t3.lv99-20)<1e-9,"a 99-es ismertségen mind az öt csúszka és a teljes hatás (20. fok)",{max:t3.max99,lv:t3.lv99});
-  ok(t3.k125.join()==="60,76,93,109,125"&&t3.max99g===3&&t3.lv99g<20,"125-ös plafonnál a skála arányosan nyúlik (60 · 76 · 93 · 109 · 125)",t3);
-  ok(/60 → 1, 70 → 2, 80 → 3, 89 → 4, 99 → 5/.test(t3.html)&&!/150/.test(t3.html)&&/a következő 89-nél/.test(t3.html),"a panel az új küszöböket írja (82-n: 3/5, a következő 89-nél)",t3.html.slice(0,400));
+  ok(t3.max.join()==="3,3,3,3,3,3,3,3,3,3,3,4,4","1.0.13.0.00: egyszerre 3 csúszka mozdítható, 100-as ismertségtől 4",t3.max);
+  ok(t3.max99===3&&Math.abs(t3.lv99-20)<1e-9,"a 99-es ismertségen 3 csúszka és a teljes hatás (20. fok)",{max:t3.max99,lv:t3.lv99});
+  ok(t3.max99g===3&&t3.lv99g<20,"125-ös plafonnál a hatás-skála arányosan nyúlik (99-en még nem teljes)",t3);
+  ok(/Egyszerre 3 mozdítható, 100-as ismertségtől 4/.test(t3.html)&&/3\/4/.test(t3.html),"a panel az új szabályt írja (82-n: 3/4)",t3.html.slice(0,400));
   ok(errs.length===0,"nincs oldalhiba",errs.slice(0,5));
   await b.close();srv.close();
   console.log(hiba?`✗ ${hiba} hiba`:"✓ minden rendben");

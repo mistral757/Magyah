@@ -195,7 +195,7 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
   console.log("\n— 6. a taktika csúszkái —");
   const t6=await p.evaluate(()=>{
     const o={};
-    o.keret=[59,60,69,70,79,80,98,99].map(L=>tdMaxFor(L));   /* 3.9.330: a skála a 99-es plafonig */
+    o.keret=[59,60,69,70,79,80,98,99,100].map(L=>tdMaxFor(L));   /* 1.0.13.0.00 — KIMONDOTT KÉRÉS (🐞 jegyzet jmx4oirv16hu1): „Fix 3, 100-tól 4” */
     const k=S.tactics.active||Object.keys(TACTICS)[0];S.tactics.active=k;
     const set=L=>{S.tactics.levels[k]=L;tdMemoClear();return tdMemo();};
     let M=set(60);o.p60={pro:dialProCurve(M.lv),con:dialConCurve(M.lv)};
@@ -205,8 +205,10 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
     const ef=TACTIC_DIALS[0].R.fx;
     o.pro=tdPct(ef[0],10)*100;o.con=tdPct(ef[1],10)*100;
     o.proVart=dialProCurve(20)*M.fm;o.conVart=dialConCurve(20)/M.fm;
-    /* a keret: 69-nél 1 */
+    /* a keret: 69-nél 3 (1.0.13.0.00) — a negyedik nem fér */
     S.tactics.dials={};set(69);
+    const D5=TACTIC_DIALS.map(d=>d.k);
+    tdSet(D5[2],2);tdSet(D5[3],2);
     o.elso=tdSet("vonal",5);o.masodik=tdSet("tempo",3);o.nulla=tdSet("vonal",0);o.most=tdSet("tempo",3);
     /* taktikánként külön */
     const k2=Object.keys(TACTICS).find(x=>x!==k);
@@ -222,10 +224,10 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
     o.mentHat=dialMul("own",{min:50,gf:0,ga:1});o.mentVezet=dialMul("own",{min:50,gf:1,ga:0});
     S.tactics.dials={};tdMemoClear();
     return o;});
-  ok(t6.keret.join()==="0,1,1,2,2,3,4,5","60 → 1, 70 → 2, 80 → 3, 89 → 4, 99 → 5 (3.9.330: a 99-es plafonig)",t6.keret);
+  ok(t6.keret.join()==="3,3,3,3,3,3,3,3,4","1.0.13.0.00: fix 3 csúszka, 100-tól 4",t6.keret);
   ok(Math.abs(t6.p60.pro-2.5)<0.01&&Math.abs(t6.p60.con-6)<0.01&&Math.abs(t6.p150.pro-20.55)<0.06&&Math.abs(t6.p150.con-5)<0.01,"a görbe az ismertségből: 60 → +2,5% / −6%, 99 → +20,6% / −5%",t6);
   ok(Math.abs(t6.pro-t6.proVart)<0.01&&Math.abs(t6.con-t6.conVart)<0.01,"az illeszkedés szoroz: haszon ×f, kár ÷f",{pro:t6.pro,con:t6.con,fm:t6.p150.fm,fit:t6.p150.fit});
-  ok(t6.elso&&!t6.masodik&&t6.nulla&&t6.most&&t6.kulon,"a keret (69-nél 1 csúszka), nullázás után másik mozdítható; taktikánként külön állás",t6);
+  ok(t6.elso&&!t6.masodik&&t6.nulla&&t6.most&&t6.kulon,"a keret (69-nél 3 csúszka), nullázás után másik mozdítható; taktikánként külön állás",t6);
   ok(t6.own>1.1&&t6.opp>1.02&&t6.mentHat>1.1&&Math.abs(t6.mentVezet-1)<1e-9,"a motorban hat: Magas védővonal → saját ↑, ellenfél ↑; Mindent bele csak hátrányban",t6);
 
   console.log("\n— 7. a két panel —");
@@ -278,7 +280,7 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
     await tiszta();await p.evaluate(()=>document.getElementById("hubDialPicker").scrollIntoView());
     await p.screenshot({path:path.join(kep,"taktika-csuszkak.png"),fullPage:false});}
   ok(t7.gomb&&t7.sel===4&&t7.fk&&t7.stilus,"Csapatszerepek: 4 általános szerep, a választás azonnal él, a stílus-szerepek szakasza is ott",t7);
-  ok(t7.taktGomb&&t7.tdCsuszka===5&&t7.dialSzoveg,"a Taktika alatt a Hangsúly-csúszkák alpont: az 5 taktika-csúszka",t7);
+  ok(t7.taktGomb&&t7.tdCsuszka===8&&t7.dialSzoveg,"a Taktika alatt a Hangsúly-csúszkák alpont: 5 általános + 3 saját taktika-csúszka (1.0.13.0.00)",t7);
 
   console.log("\n— 8. hibák —");
   ok(!errs.length,"nincs oldalhiba",errs.slice(0,5));
