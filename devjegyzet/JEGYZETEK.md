@@ -1,7 +1,29 @@
 # 🐞 Fejlesztői jegyzetek
 
-85 jegyzet · a legújabb elöl.
+87 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx4oirv16hu1 — Új funkció / rendszer · normál
+
+- **Mikor:** 2026-12-01T12:34:38.605Z · v1.0.12.19.03
+- **Hol:** Pálya + HUB › ☰ Menü
+- **Állapot:** 1. idény, 1. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> A hangsúly csúszkákból legyen 3mal több alap járaton, az a 3+ az taktika specifikus csúszka legyen és kevésbé legyen hatékony az elején
+
+---
+
+## jmx4kd50qb9ft — Felület: nem látszik / nem működik egy gomb, rossz helyen van · normál
+
+- **Mikor:** 2026-12-01T10:38:17.258Z · v1.0.12.19.03
+- **Hol:** ?
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: —
+
+> Kezdőlapon jelenleg nem lehet frissíteni. Nem reagál a fentről lefelé csúsztató frissítő gesztusra és nincs gomb amit meg lehetne nyomni a frissítéshez
 
 ---
 
