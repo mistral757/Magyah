@@ -1,7 +1,40 @@
 # 🐞 Fejlesztői jegyzetek
 
-90 jegyzet · a legújabb elöl.
+93 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx57wpg39dxb — Nincs értesítés, vagy késve jön (szakasz vége, nyitás, jutalom) · normál
+
+- **Mikor:** 2026-12-01T21:37:21.363Z · v1.0.13.0.00
+- **Hol:** Pálya + Meccs + Panel › 🎯 Évszak-kihívások › 👉 Mi ez?
+- **Állapot:** 1. idény, 15. forduló · lecke: kihivas 1. lépés
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim, scWindow · ablakok:  („👉 Mi ez?”)
+
+> Legyen értesítés a sikertelen kihívásról is úgy mint a sikeresról saját kis ablakban.
+
+---
+
+## jmx57scau2uws — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-01T21:33:57.702Z · v1.0.13.0.00
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 13. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Tökéletes beadásnak nincs saját animációja, csukafejesnél fordítva érkezett a játékos, így olyan volt mintha berepült volna talppal és azzal rúgott volna gólt
+
+---
+
+## jmx54kecma682 — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-01T20:03:48.262Z · v1.0.12.19.03
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 8. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> mikor az ellenfél blokkol, az az animáció továbbra is hibás. Az ellenfél játékosa nagyok furcsán terem ott a játékosunk előtt
 
 ---
 
