@@ -1,7 +1,30 @@
 # 🐞 Fejlesztői jegyzetek
 
-93 jegyzet · a legújabb elöl.
+95 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx6dyoknburc — Új animáció / jelenet / ünneplés · normál
+
+- **Mikor:** 2026-12-02T17:14:37.415Z · v1.0.13.0.00
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 17. forduló · Kezdő út: filozofia
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Új gól animáció. Szólóhoz különösen, de amúgy is jöhet. A vegsőkig ziccerig játszott gól. Vagy egy az egybe a kapussal közelről, vagy a kapust is lecselezve. 2-3 új változat. 
+> + Távoli gól olyantól is akinek nincs ilyen képessége
+
+---
+
+## jmx6dlmidkq3c — Tanítás: rossz helyre visz / nem nyitja ki, amit kéne (menü, csoport, lap) · normál
+
+- **Mikor:** 2026-12-02T17:04:28.213Z · v1.0.13.0.00
+- **Hol:** Pálya + Panel › ☰ Menü › 🔭 Megfigyelt játékosok
+- **Állapot:** 1. idény, 15. forduló
+- **Nézet:** 375×834 · téma: paper · képernyők: scPitch, scWindow
+
+> Meg volt nyitva a 15 meccs után a scout által talált játékosok oldala, de közben magyarázott nekem, hogy mire jó az átigazolási időszak, meg az események, és jött-ment föl-le a világító téglalap, hogy mit hol találok, de minden amit mutatott a megnyitott ablak alatt volt és persze nem látható :)))
 
 ---
 
