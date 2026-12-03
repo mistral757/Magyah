@@ -67,7 +67,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     /* a kontra továbbra is betör */
     let kontra=null;const SK=Object.keys(EVA_SABLON);
     for(let s=0;s<SK.length*3&&!kontra;s++){const sk=SK[s%SK.length];const ev={t:"gol",side:"us",p:slots[9].player.n,min:50+(s%40),seq:200+s};let c,F0;
-      try{c=evaKontextus(ev);F0=kamForgatokonyv(c,ev,sk);}catch(e){continue;}if(!F0||!F0.sz||!F0.sz.lo||F0.arch==="egyensuly")continue;if(F0.arch==="tavoli"||F0.arch==="tizi"||F0.arch==="szabad")continue;const lo0=kamUt(F0.sz.lo.ut,1);if(lo0[1]>=36)continue;
+      try{c=evaKontextus(ev);F0=kamForgatokonyv(c,ev,sk);}catch(e){continue;}if(!F0||!F0.sz||!F0.sz.lo||F0.arch==="egyensuly")continue;if(F0.arch==="tavoli"||F0.arch==="tavoliSolo"||F0.arch==="tizi"||F0.arch==="szabad")continue;   /* 1.0.13.1.00 — a gólpassz nélküli távoli is távoli */const lo0=kamUt(F0.sz.lo.ut,1);if(lo0[1]>=36)continue;
       let F;try{F=kamKimenetel(F0,c,ev,sk);}catch(e){continue;}if(!F.lovesT||F.kim!=="gol")continue;kontra={sk,arch:F0.arch,x:+kamUt(F.sz.lo.ut,F.lovesT)[1].toFixed(1)};}
     return {o,kontra};});
   const L=r.o.filter(x=>!x.kihagy);

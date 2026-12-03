@@ -97,6 +97,11 @@ Előbb mindig olvasd el a `CLAUDE.md`-t és a `docs/VERZIOZAS.md`-t (verziószá
   - méterben, 105×68-as pálya, a támadás mindig a +x kapu felé;
   - `kamKamera(c,t,fov,W,H)`, `kamVet`;
   - közelsík-vágás: `kamVagSokszog` / `kamVagSzakasz`; a lencse elé került figura elhalványul.
+- **Dőlés / vetődés (1.0.13.1.00):** egy útpont 4. eleme (`r`) KÉPI szög. Ha a dőlésnek világ-iránya van (vetődés a
+  kapu felé, a kapus oldalra, a blokkoló a lövő felé), a szereplőre tedd rá: `F.sz.lo.irany={ax:"x",t}` (a negatív szög
+  a kapu, +x felé dönt) vagy `{ax:"y",t}` (a pozitív a +y felé). A rajz a kamera szerint fordítja meg; enélkül a pálya
+  egyik oldaláról nézve fordított a kép (így érkezett „talppal" a csukafejes).
+- **Csak 3D-s jelenet:** `KAM_CSAK3D` (pl. a csere): rajzolt sablon nélkül, csak kamerával; „Régi” módban kimarad.
 - **A stadion az adatokból** (`kamStadionAdat`):
   - méret és nézők: `stadionKap()`, `stadionNezo()`;
   - színek: hazai/vendég `teamColors()` / `evaEllenfelKit`, a szektor a hazai-idegen szerint;

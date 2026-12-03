@@ -87,14 +87,16 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   const r3=await p.evaluate(async()=>{
     const archs=Object.keys(KAM_FORGATO);evaIdoSzorzo=.5;window.__kamMer=[];
     const el=evaElem();el.classList.remove("hide");const cv=el.querySelector(".evaKamVaszon");cv.classList.remove("hide");el.querySelector(".evaSzinpad").style.visibility="hidden";
-    const sk0={passz:"kapufa",csel:"skElastico",beadas:"skBeadas",beadasSarok:"skCsuka",tizi:"tizenegyes",szabad:"szabadrugas",egyedul:"bravur",kiugratas:"skSebesz",
+    /* 🎯🔁 1.0.13.1.00 — az új felvezetések: a Tökéletes beadásé (a sima beadás a Széleké), a gólpassz nélküli távoli lövés, a csere */
+    const sk0={passz:"kapufa",csel:"skElastico",beadas:"skSzel",tokeletes:"skBeadas",tavoliSolo:"gol",csereBe:"kamCsere",beadasSarok:"skCsuka",tizi:"tizenegyes",szabad:"szabadrugas",egyedul:"bravur",kiugratas:"skSebesz",
       tavoli:"skAgyu",sortuz:"skSortuz",egyensuly:"skEgyens",szinergia:"skSzin",tank:"skTank",phalanx:"skPhalanx",szaguld:"skSzaguld",tiki:"skTiki",egyketto:"skKemia",letamadas:"evPresGol",letamadasKozep:"letamadas",kontra:"skKontra",
       nagylabda:"skNagylabda",katapult:"skKatapult",vagta:"skBolt",szoglet:"szoglet",bedobas:"bedobas",busz:"evBusz",csere:"evCsere",szabalytalan:"lap",
       utkozes:"serules",var:"var",kidolgozas:"kidolgozas",vedekezes:"blokk",
       szolo:"skSzolo",kapusCsel:"blokk"};   /* 🎭 1.0.12.19.00 — a Szóló felvezetése · 🛡️ 1.0.12.19.01 — a gólvonal-mentés kapus-csele */
     const nincs=archs.filter(a=>!sk0[a]);
     for(const a of archs){if(!sk0[a])continue;
-      const ev={t:a==="kapusCsel"?"golvonal":"gol",side:"us",p:slots[9].player.n,min:30,seq:3,alt:a==="egyedul"?"ziccer":undefined};const c=evaKontextus(ev);   /* a Jéghideg 1.0.11.14.00 óta tizenegyes; az „egyedül" a ziccer-bravúré */
+      const ev={t:a==="kapusCsel"?"golvonal":a==="csereBe"?"csere":"gol",side:"us",p:slots[9].player.n,p2:slots[8].player.n,min:30,seq:3,alt:a==="egyedul"?"ziccer":undefined};let c=evaKontextus(ev);
+      if(a==="tavoliSolo"){for(let q=3;q<60&&kamArchetipus("gol",ev,Object.assign(c,{passz:false}))!=="tavoliSolo";q++){ev.seq=q;c=evaKontextus(ev);}c.passz=false;}   /* 1.0.13.1.00 — a mag választ */   /* a Jéghideg 1.0.11.14.00 óta tizenegyes; az „egyedül" a ziccer-bravúré */
       if(kamArchetipus(sk0[a],ev,c)!==a&&a!=="passz"){nincs.push(a+"?");continue;}
       await new Promise(r=>kamFelvetel(cv,c,ev,"elo",r,{sk:sk0[a]}));}
     evaIdoSzorzo=1;const M=window.__kamMer;window.__kamMer=null;el.classList.add("hide");
