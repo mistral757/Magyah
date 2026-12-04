@@ -1,7 +1,18 @@
 # 🐞 Fejlesztői jegyzetek
 
-97 jegyzet · a legújabb elöl.
+98 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx986qbb2t4q — Új animáció / jelenet / ünneplés · normál
+
+- **Mikor:** 2026-12-04T16:56:13.751Z · v1.0.13.1.00
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 30. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Bajnoki győzelem után hiányzik a győzelmi animáció, ugyanaz kellene kb. Mint a kupagyőztesnél.
 
 ---
 
