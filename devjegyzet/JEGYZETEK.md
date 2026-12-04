@@ -1,7 +1,29 @@
 # 🐞 Fejlesztői jegyzetek
 
-95 jegyzet · a legújabb elöl.
+97 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmx7wozyidor2 — Új animáció / jelenet / ünneplés · normál
+
+- **Mikor:** 2026-12-03T18:46:44.490Z · v1.0.13.1.00
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 22. forduló · Kezdő út: filozofia
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Az ellenfél is tudjon szabadrúgásból vagy szögletből gólt szerezni. Legyen erre animáció.
+
+---
+
+## jmx7wkml64zse — Felület: elcsúszik, egymásra lóg, kilóg a képből, takar · normál
+
+- **Mikor:** 2026-12-03T18:43:20.538Z · v1.0.13.1.00
+- **Hol:** Pálya + Meccs › A szezon menetrendje
+- **Állapot:** 1. idény, 22. forduló · Kezdő út: filozofia
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim · ablakok: scheduleModal („A szezon menetrendje”)
+
+> Menetrend és tabella megnyitásánál nincs megvsinálva, hogy amíg fent fut az animáció, addig lejjebb csússzon az ablak és utána vissza fel.
 
 ---
 
