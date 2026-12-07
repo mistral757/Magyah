@@ -156,9 +156,9 @@ const KEP=process.env.KEP||"";
   ok(cs2.esemenyKesz!==false&&cs2.kincs!==false,"5. az Esemény döntése és a Kincs nyitása lezárul",cs2);
   /* győzelem után a jutalom-választó a felületen */
   const j=await p.evaluate(()=>{portyaUjFutam({osztaly:"bombazok",mag:606,gyorsKeret:true});const F=S.futam;const N=ptyKovMeccs();if(!N||N.t==="boss")return {kihagyva:1};
-    portyaEredmeny(3,0);portyaKepernyo();const o={fazis:F.fazis,lapok:document.querySelectorAll("#portyaBody [data-ptyjut]").length};
+    portyaEredmeny(3,0);ptyExtraKihagy();portyaKepernyo();const o={fazis:F.fazis,lapok:document.querySelectorAll("#portyaBody [data-ptylada]").length};   /* 1.0.13.5.02-től ládák */
     const L=F.ajanlat.lapok,i=L.findIndex(x=>x.t==="erme");const e0=F.erme;
-    if(i>=0)document.querySelector(`#portyaBody [data-ptyjut="${i}"]`).click();else document.getElementById("ptyJutSkip").click();
+    if(i>=0){document.querySelector(`#portyaBody [data-ptylada="${i}"]`).click();document.querySelector(`#portyaBody [data-ptyjut="${i}"]`).click();}else document.getElementById("ptyJutSkip").click();
     o.utan=F.fazis;o.erme=F.erme-e0;return o;});
   ok(!j.kihagyva&&(j.fazis==="jutalom"&&j.lapok>=2&&j.utan==="terkep"),"5. győzelem után jutalom-választó, a választás vissza a térképre",j);
 

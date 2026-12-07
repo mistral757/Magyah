@@ -32,7 +32,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     const b=document.getElementById("heWay1v1");const reg=d.click;d.click=()=>{hivta++;};b.click();d.click=reg;d.onclick=o;
     return {cimek:ws.filter(x=>!x.classList.contains("hide")).map(x=>x.querySelector("b").textContent),
       dynRejtve:document.getElementById("heWayDyn").classList.contains("hide"),hivta};});
-  ok(k.cimek[0]==="Egyedül játszom"&&k.cimek[1]==="Gyere 1v1!"&&k.cimek.length===2,"kezdőlap: 01 Egyedül játszom · 02 Gyere 1v1!",k);
+  ok(k.cimek[0]==="Egyedül játszom"&&k.cimek[1]==="Gyere 1v1!"&&k.cimek[2]==="🗺️ Portya"&&k.cimek.length===3,"kezdőlap: 01 Egyedül játszom · 02 Gyere 1v1! · 03 Portya (1.0.13.3.00-tól)",k);
   ok(k.dynRejtve&&k.hivta===1,"a dinamikus rejtve, a 1v1 a párharc-szobát nyitja",k);
   await p.evaluate(()=>document.getElementById("mpSoloBtn").click());await p.waitForTimeout(700);
   await p.evaluate(()=>{const b=document.getElementById("unlockWelBtn");if(b&&b.offsetParent)b.click();});

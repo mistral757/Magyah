@@ -62,7 +62,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
 
   /* --- 1. a csempe --- */
   const cs=await p.evaluate(()=>{const e=document.getElementById("heWayPortya");return e&&{go:e.querySelector(".heGo").textContent,txt:e.innerText.replace(/\s+/g," ")};});
-  ok(!!cs&&/Portya/.test(cs.txt)&&cs.go==="Indulás →","1. a kezdőlap harmadik csempéje: 🗺️ Portya, „Indulás →\"",cs);
+  ok(!!cs&&/portya/i.test(cs.txt)&&cs.go==="Indulás →","1. a kezdőlap harmadik csempéje: 🗺️ Portya, „Indulás →\"",cs);
   await p.evaluate(()=>document.getElementById("heWayPortya").click());
   await p.waitForLoadState("load");await p.waitForTimeout(2500);
   const st=await p.evaluate(()=>({scP:!document.getElementById("scPortya").classList.contains("hide"),ind:!!document.getElementById("ptyIndulBtn"),ctx:_portyaCtx,key:saveKey()}));
@@ -77,11 +77,11 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   await p.evaluate(()=>{const b=document.getElementById("ptyArcKihagy");if(b)b.click();});   /* 1.0.13.3.06-tól: az arculat-lépés */
   await p.waitForTimeout(1500);
   /* 1.0.13.3.02-től az út egy térkép: 5 sor + boss (A Betonfal vagy A Fekete Pók) */
-  const f=await p.evaluate(()=>({hit:S.futam.hit,n:S.futam.terkep.sorok.length+1,boss:S.futam.terkep.boss.t,bossNev:portyaEllNev(S.futam.terkep.boss),
+  const f=await p.evaluate(()=>({hit:S.futam.hit,n:S.futam.terkep.sorok.length+1,R:PORTYA_SOROK,boss:S.futam.terkep.boss.t,bossNev:portyaEllNev(S.futam.terkep.boss),
     kezdo:slots.filter(s=>s&&s.player).length,cserek:Object.values(BENCH).filter(Boolean).length,
     karrierKepernyo:["scScout","scHub","scWindow","scDraft","scModeSelect","scSim"].filter(id=>{const e=document.getElementById(id);return e&&!e.classList.contains("hide");}),
     scP:!document.getElementById("scPortya").classList.contains("hide"),idx:S.idx}));
-  ok(f.hit===10&&f.n===9&&f.boss==="boss"&&f.kezdo===11&&f.cserek>=5,"2. 10 Hit, a térkép 8 sor + boss (1.0.13.5.01-től), 11 kezdő + cserék",f);
+  ok(f.hit===10&&f.n===f.R+1&&f.boss==="boss"&&f.kezdo===11&&f.cserek>=5,"2. 10 Hit, a térkép 8 sor + boss (1.0.13.5.01-től), 11 kezdő + cserék",f);
   /* 1.0.13.3.08-tól az 1. emelet bossa három közül jön (Lisszabon, Csoda, Fekete Pók) */
   ok(/^(A Lisszaboni Oroszlánok|A Csoda|A Fekete Pók) - .+ \d{4}\/\d{2}$/.test(f.bossNev),"2. a boss neve: „becenév - klub idény\" (az 1. emelet bossai közül)",f.bossNev);
   ok(f.scP&&f.karrierKepernyo.length===0,"2. csak a Portya-képernyő látszik",f.karrierKepernyo);
@@ -110,7 +110,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
       for(const o of ov){const B=[...o.querySelectorAll("button")].filter(x=>x.offsetParent&&!x.disabled&&!/ne mutass|🔕/i.test(x.textContent));
         if(B.length){(B.find(x=>/Rendben|Tovább|Szuper|Kész|Megkaptam|Értem|Bezár/i.test(x.textContent))||B[B.length-1]).click();return;}}});}
   /* győzelem után a jutalom-választó jön: kihagyjuk, hogy a térkép látsszon */
-  await p.evaluate(()=>{const s=document.getElementById("ptyJutSkip");if(s)s.click();});await p.waitForTimeout(300);
+  await p.evaluate(()=>{ptyExtraKihagy();const s=document.getElementById("ptyJutSkip");if(s)s.click();});await p.waitForTimeout(300);   /* 1.0.13.6.00-tól előbb a plusz jutalom */
   const m1=await p.evaluate(()=>({F:{hit:S.futam.hit,erme:S.futam.erme,poz:S.futam.poz,fazis:S.futam.fazis,meccs:S.futam.stat.meccs,u:S.futam.utolso},idx:S.idx,
     bajnoki:(S.fixtures||[]).filter(x=>x&&x.res).length,id:mMeccsId(),msDone:Object.keys((msState().done)||{}).length,
     csip:(document.querySelector(".ptyTN.most small")||{}).textContent}));

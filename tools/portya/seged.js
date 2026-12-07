@@ -17,6 +17,8 @@ module.exports=function(){
         if(A.tip==="esemeny"&&!A.kesz){const O=PORTYA_ESEMENY[A.e].o(A.A);portyaEsemenyValaszt(O.length-1);}
         if(F.fazis==="csomopont")portyaCsomopontVege();continue;}}
     return portyaNode();};
+  /* 1.0.13.6.00 — győzelem után a ládák előtt a plusz jutalom (szerep / skill): a próbák kihagyják */
+  window.ptyExtraKihagy=function(){const F=S.futam;if(F&&F.fazis==="jutalom"&&F.ajanlat&&F.ajanlat.extra&&!F.ajanlat.extra.kesz){portyaExtraValaszt("kihagy");return true;}return false;};
   window.ptyBosshoz=function(){
     for(let k=0;k<20;k++){const N=window.ptyKovMeccs();if(!N)return null;if(N.t==="boss")return N;portyaEredmeny(2,0);}
     return null;};

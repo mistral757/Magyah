@@ -6,7 +6,7 @@
    Amit mér:
      1. körönként 3 lap + az Ikon; a lapok az adatbázis valódi játékosai (CAREER_PLAYERS), a kör posztjára, a legjobb
         idényük klubjával és idényével; a szint a legjobb idény szerint (Ezüst ≤ 80 · Arany 81–87 · Legendás 88+, az Ikon
-        88+); a Portya-Rating = legjobb idény × 0,9 − 3; a legendás és az Ikon mindig skillel jön, a skill a posztnak való;
+        88+); a Portya-Rating = a legjobb idény valódi Ratingje (1.0.13.5.02-től; eddig × 0,9 − 3); a legendás és az Ikon mindig skillel jön, a skill a posztnak való;
      2. az eloszlás (sok kör, nem kedvelt poszt): ~60% Ezüst, ~30% Arany, ~10% Legendás; a garancia: 4 legendás nélküli
         kör után a következőben biztosan van;
      3. a választás: a játékos Ratingje a lapé, a skillje a skill-tárba kerül;
@@ -42,7 +42,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
       if(L.length!==4||L.filter(x=>x.csabito).length!==1||!L[3].csabito)o.rossz.push([kor,"db"]);
       L.forEach(x=>{const ref=CAREER_REF_BY_NAME[x.n];
         if(!ref||ref.refOvr!==x.ref)o.rossz.push([kor,x.n,"nem valódi / ref"]);
-        if(x.r!==Math.round(x.ref*0.9-3))o.rossz.push([kor,x.n,"r"]);
+        if(x.r!==Math.round(x.ref))   /* 1.0.13.5.02-től a valódi Rating (eddig ×0,9 − 3) */o.rossz.push([kor,x.n,"r"]);
         const sz=x.ref>=88?"L":x.ref>=81?"A":"E";if(!x.csabito&&x.sz!==(x.ref>=92?"I":sz)&&!(x.sz==="I"))o.rossz.push([kor,x.n,"szint"]);
         if(x.csabito&&x.ref<85)o.rossz.push([kor,x.n,"ikon gyenge"]);
         if(K.t==="xi"&&x.pos!==K.pos&&!(ref&&ref.pos.indexOf(K.pos)>=0))o.rossz.push([kor,x.n,"poszt",x.pos,K.pos]);
