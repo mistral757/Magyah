@@ -67,7 +67,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   /* --- 3. a csapat és az Edzőtábor --- */
   const c=await p.evaluate(()=>{const F=S.futam;F.fazis="terkep";F.ajanlat=null;
     const el=portyaElerheto(F);if(!el.length)return {nincs:1};const x=el[0];portyaTNode(F,x.sor,x.j).t="tabor";portyaLep(x.sor,x.j);
-    const d=document.querySelector("#portyaBody details.ptyCsapat");
+    const d=document.querySelector("#portyaBody .ptyCsapat details.ptyCsapatTob");   /* 1.0.13.5.01-től a pálya mindig látszik, csak a pad csukható */
     const gy=[...document.querySelectorAll('#portyaBody [data-ptytabor^="gyak:"]')];
     return {nyitva:!!(d&&d.open),pj:document.querySelectorAll("#portyaBody .ptyPalya .ptyPJ").length,pad:document.querySelectorAll("#portyaBody .ptyCsapat .ptyKe.pad").length,
       gyak:gy.length,rating:gy.every(b=>/\d+ → \d+/.test(b.textContent))};});

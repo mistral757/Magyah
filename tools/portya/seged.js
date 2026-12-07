@@ -7,6 +7,7 @@ module.exports=function(){
       if(F.fazis==="meccs")return portyaNode();
       if(F.fazis==="arculat"){portyaArculatKihagy();continue;}   /* 1.0.13.3.06-tól a draft után */
       if(F.fazis==="emeletVege"){portyaUjEmelet();continue;}   /* 1.0.13.3.08-tól: három emelet */
+      if(F.fazis==="fejleszt"){portyaFejlesztNyit(false);continue;}   /* 1.0.13.5.01-től: a Fejlesztőközpont */
       if(F.fazis==="terkep"){const el=portyaElerheto(F);
         const m=el.find(x=>{const t=portyaTNode(F,x.sor,x.j).t;return t==="meccs"||t==="boss";})||el[0];
         portyaLep(m.sor,m.j);continue;}

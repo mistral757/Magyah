@@ -43,11 +43,11 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
         const j=legjobb?L.sort((a,b)=>b[0].r-a[0].r)[0][1]:L.sort((a,b)=>a[0].r-b[0].r)[0][1];portyaDraftValaszt(j);}
       portyaArculatKihagy();const F=S.futam;
       return {nf:F.nf,cel:F.celres,ero:F.keretEro,alap:F.alap,sor0:F.terkep.sorok[0][0].ovr,boss:F.terkep.boss.ovr,
-        elit:[].concat(...F.terkep.sorok).filter(N=>N.t==="elit").map(N=>[N.sor,N.ovr])};};
+        elit:[].concat(...F.terkep.sorok).filter(N=>N.t==="elit").map(N=>[N.sor,N.ovr,portyaSorD(N.sor,F.terkep.sorok.length)])};};
     return {k4:fut(4,true),k9:fut(9,true),gyenge:fut(4,false)};});
   const r1=x=>Math.round(x*10)/10;
   ok(m.k4.cel===3.2&&m.k4.alap===r1(m.k4.ero-3.2)&&m.k4.sor0===r1(m.k4.alap-1.5)&&m.k4.boss===r1(m.k4.alap+0.5),"2. Haladó: alap = keret − 3,2; 1. sor −1,5, boss +0,5",m.k4);
-  ok(m.k4.elit.every(([s2,o])=>o===r1(m.k4.alap+[-1.5,-1,-0.5,0,0][s2]+2)),"2. az elit a sora fölött +2",m.k4.elit);
+  ok(m.k4.elit.every(([s2,o,d])=>o===r1(m.k4.alap+d+2)),"2. az elit a sora fölött +2",m.k4.elit);
   ok(m.k9.ero===m.k4.ero&&Math.abs((m.k9.alap-m.k4.alap)-(m.k4.cel-m.k9.cel))<0.11&&m.k9.cel===-0.1,"3. ugyanaz a keret két fokozaton: az út pontosan a célrés-különbséggel erősebb (Gyilkos: −0,1)",{k4:m.k4.alap,k9:m.k9.alap});
   ok(m.gyenge.ero<m.k4.ero&&Math.abs((m.k4.alap-m.gyenge.alap)-(m.k4.ero-m.gyenge.ero))<0.11,"3. gyengébb draft → ugyanannyival gyengébb út (alkalmazkodik)",{gyenge:m.gyenge,eros:m.k4});
 

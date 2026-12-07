@@ -81,7 +81,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     kezdo:slots.filter(s=>s&&s.player).length,cserek:Object.values(BENCH).filter(Boolean).length,
     karrierKepernyo:["scScout","scHub","scWindow","scDraft","scModeSelect","scSim"].filter(id=>{const e=document.getElementById(id);return e&&!e.classList.contains("hide");}),
     scP:!document.getElementById("scPortya").classList.contains("hide"),idx:S.idx}));
-  ok(f.hit===10&&f.n===6&&f.boss==="boss"&&f.kezdo===11&&f.cserek>=5,"2. 10 Hit, a térkép 5 sor + boss, 11 kezdő + cserék",f);
+  ok(f.hit===10&&f.n===9&&f.boss==="boss"&&f.kezdo===11&&f.cserek>=5,"2. 10 Hit, a térkép 8 sor + boss (1.0.13.5.01-től), 11 kezdő + cserék",f);
   /* 1.0.13.3.08-tól az 1. emelet bossa három közül jön (Lisszabon, Csoda, Fekete Pók) */
   ok(/^(A Lisszaboni Oroszlánok|A Csoda|A Fekete Pók) - .+ \d{4}\/\d{2}$/.test(f.bossNev),"2. a boss neve: „becenév - klub idény\" (az 1. emelet bossai közül)",f.bossNev);
   ok(f.scP&&f.karrierKepernyo.length===0,"2. csak a Portya-képernyő látszik",f.karrierKepernyo);
@@ -138,12 +138,12 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   /* --- 6. a boss-visszavágó, a győzelem, a bukás --- */
   const g=await p.evaluate(()=>{
     const F=S.futam;ptyKovMeccs();const id2=mMeccsId();const B=ptyVegsohoz();   /* 1.0.13.3.08-tól három emelet: a végső bossig */
-    portyaEredmeny(1,1);const vv={i:F.poz.sor,boss:B&&B.t,all:F.allapot,vv:F.utolso.visszavago,hit:F.hit};
+    portyaEredmeny(1,1);const vv={i:F.poz.sor,n:F.terkep.sorok.length,boss:B&&B.t,all:F.allapot,vv:F.utolso.visszavago,hit:F.hit};
     portyaEredmeny(3,0);portyaKepernyo();
     return {vv,id2,all:F.allapot,uj:!!document.getElementById("ptyUjBtn"),haza:!!document.getElementById("ptyHazaBtn"),
       txt:document.getElementById("portyaBody").innerText.replace(/\s+/g," ").slice(0,160)};});
   ok(g.id2!==ms0.id&&/\|f\d+\.\d-\d\.0$/.test(g.id2),"3. a meccsazonosító csomópontonként más",{elso:ms0.id,masodik:g.id2});
-  ok(g.vv.i===6&&g.vv.boss==="boss"&&g.vv.all==="fut"&&g.vv.vv===true,"6. boss elleni döntetlen: visszavágó, nincs léptetés",g.vv);
+  ok(g.vv.i===g.vv.n+1&&g.vv.boss==="boss"&&g.vv.all==="fut"&&g.vv.vv===true,"6. boss elleni döntetlen: visszavágó, nincs léptetés",g.vv);
   ok(g.all==="gyozelem"&&g.uj&&g.haza,"6. a boss legyőzése: győzelem, vége-képernyő",g);
   await p.evaluate(()=>document.getElementById("ptyUjBtn").click());await p.waitForTimeout(1500);
   const u0=await p.evaluate(()=>S.futam.allapot);

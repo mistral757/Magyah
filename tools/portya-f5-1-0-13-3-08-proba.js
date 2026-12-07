@@ -38,22 +38,23 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     ptyBosshoz();F.hit=5;portyaEredmeny(2,0);if(F.fazis==="elenged")portyaElenged("uj");
     o.v1=[F.fazis,F.hit,portyaVan(PORTYA_TROFEA[o.e1[1]])];portyaKepernyo();o.gomb=!!document.getElementById("ptyEmeletBtn");
     const ms=portyaMyMs();document.getElementById("ptyEmeletBtn").click();
-    o.e2=[F.emelet,F.terkep.boss.boss,!!F.terkep.vegso,F.fazis];o.alap2=F.alap;o.elvart2=Math.max(Math.round((o.alap1+0.5)*10)/10,Math.round((ms-F.celres+0.5)*10)/10);
+    o.e2=[F.emelet,F.terkep.boss.boss,!!F.terkep.vegso,F.fazis];o.alap2=F.alap;o.elvart2=Math.round((o.alap1+PORTYA_EMELET_NO)*10)/10;   /* 1.0.13.5.01-től rögzített görbe */
     ptyBosshoz();portyaEredmeny(2,0);if(F.fazis==="elenged")portyaElenged("uj");portyaUjEmelet();
     o.e3=[F.emelet,F.terkep.boss.boss,!!F.terkep.vegso,portyaEllNev(F.terkep.vegso)];
     ptyBosshoz();portyaEredmeny(2,0);if(F.fazis==="elenged")portyaElenged("uj");
-    o.nyilt=JSON.stringify(portyaElerheto(F));o.f3=F.fazis;
+    o.nyilt=JSON.stringify(portyaElerheto(F));o.vsor=F.terkep.sorok.length+1;o.f3=F.fazis;
     const V=ptyVegsohoz();o.V=V&&V.vegso;portyaEredmeny(3,0);o.vege=[F.allapot,F.ujHofok,portyaHofokMax()];
     portyaKepernyo();o.txt=(document.querySelector("#portyaBody .ptyVege")||{}).textContent;return o;});
   ok(e.e1[0]===1&&PORTYA_POOL(e).p1&&!e.e1[2],"1. 1. emelet: boss az 1. körből, nincs végső",e.e1);
   ok(e.v1[0]==="emeletVege"&&e.v1[1]===8&&e.v1[2]&&e.gomb,"1. emelet vége: trófea, +3 ❤️, „Fel a 2. emeletre\"",e.v1);
-  ok(e.e2[0]===2&&e.e2[3]==="terkep"&&e.alap2===e.elvart2&&e.alap2>=r1(e.alap1+0.5),"1. a 2. emelet útja célréssel áll be, legalább +0,5",{a1:e.alap1,a2:e.alap2,elvart:e.elvart2});
-  ok(e.e3[0]===3&&e.e3[2]&&e.e3[3]==="Az Ahanycapat 1954"&&e.f3==="terkep"&&e.nyilt==='[{"sor":6,"j":0}]',"1. 3. emelet: a végső boss („Az Ahanycapat 1954\") a 3. boss után nyílik",e);
+  ok(e.e2[0]===2&&e.e2[3]==="terkep"&&e.alap2===e.elvart2,"1. a 2. emelet útja a draftkori alaptól rögzítetten nő (+PORTYA_EMELET_NO, 1.0.13.5.01)",{a1:e.alap1,a2:e.alap2,elvart:e.elvart2});
+  ok(e.e3[0]===3&&e.e3[2]&&e.e3[3]==="Az Ahanycapat 1954"&&e.f3==="terkep"&&e.nyilt===`[{"sor":${e.vsor},"j":0}]`,"1. 3. emelet: a végső boss („Az Ahanycapat 1954\") a 3. boss után nyílik",e);
   ok(e.V&&e.vege[0]==="gyozelem"&&e.vege[1]===1&&e.vege[2]===1&&/Ahanycapat/.test(e.txt)&&/Hőfok/.test(e.txt),"1. a végső boss legyőzve: győzelem, nyílik az 1. Hőfok",e.vege);
 
   /* --- 2. a mechanikák --- */
   const m=await p.evaluate(()=>{portyaUjFutam({osztaly:"beton",mag:31,gyorsKeret:true,hofok:0});const F=S.futam;const _km=portyaKemiaMul;portyaKemiaMul=()=>1;
-    const B=F.terkep.boss;B.stilus=null;F.fazis="meccs";F.poz={sor:5,j:0};F.ereklyek=[];F.buff=[];F.meccsTerv=null;
+    F.emelet=3;   /* 1.0.13.5.01-től a teljes erejű mechanika a 3. emeleten él (az 1–2. emeleten enyhébb, lásd a 6. pontot) */
+    const B=F.terkep.boss;B.stilus=null;F.fazis="meccs";F.poz={sor:F.terkep.sorok.length,j:0};F.ereklyek=[];F.buff=[];F.meccsTerv=null;
     const st=k=>{B.boss=k;_ptyF2={tag:null};};const own=(min,gf,ga)=>Math.round(portyaPercMul("own",min,gf,ga)*1000)/1000,opp=(min,gf,ga)=>Math.round(portyaPercMul("opp",min,gf,ga)*1000)/1000;
     const o={};
     st("lisszabon");o.lisz=[opp(10,0,0),opp(15,1,0)];
@@ -107,7 +108,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     portyaUjFutam({osztaly:"beton",mag:5,gyorsKeret:true,hofok:0});o.cel0=S.futam.celres;
     localStorage.setItem("portyaHofok30_0","4");_ptyHofok=null;
     portyaUjFutam({osztaly:"beton",mag:5,gyorsKeret:true,hofok:4});o.cel4=S.futam.celres;o.hit4=S.futam.hitMax;
-    portyaUjFutam({osztaly:"beton",mag:5,gyorsKeret:true,hofok:2});const F=S.futam;const B=ptyBosshoz();B.stilus=null;_ptyF2={tag:null};
+    portyaUjFutam({osztaly:"beton",mag:5,gyorsKeret:true,hofok:2});const F=S.futam;F.emelet=3;const B=ptyBosshoz();B.stilus=null;_ptyF2={tag:null};
     const _km=portyaKemiaMul;portyaKemiaMul=()=>1;F.ereklyek=[];F.buff=[];portyaPercMul("own",45,0,0);o.f2=Math.round(portyaPercMul("opp",50,0,0)/((PORTYA_BOSS[B.boss].opp||(()=>1))(50,0,0,{gfMin:null,on:true}))*100)/100;portyaKemiaMul=_km;
     S.futam=null;portyaKepernyo();o.valaszto2=document.querySelectorAll("#portyaBody [data-ptyhofok]").length;return o;});
   ok(h.valaszto===2&&h.valaszto2===5,"5. a Hőfok-választó a nyitott fokokkal (0–1, majd 0–4)",h);
