@@ -104,7 +104,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     /* képesség */
     document.querySelector('[data-ptyall="kep"]').click();const A=F.ajanlat;o.kep=A.kep.slice();
     o.kepJo=A.kep.every(k=>{const t=STYLE_TRAITS.bombazok.find(x=>x.key===k);return t&&!Object.keys(t.lv[0].fx).some(x=>PORTYA_KEP_TILT.indexOf(x)>=0);});
-    const lv0=styleTraitLevelIn(S.style,A.kep[0]);document.querySelector(`[data-ptykep="${A.kep[0]}"]`).click();o.kepLv=[lv0,styleTraitLevelIn(S.style,o.kep[0])];o.kesz1=!!A.kesz;
+    const lv0=styleTraitLevelIn(S.style,A.kep[0]);document.querySelector(`[data-ptykepnyit="${A.kep[0]}"]`).click();   /* 1.0.13.7.01-től: előbb kinyílik a részlet */
+    document.querySelector(`[data-ptykep="${A.kep[0]}"]`).click();o.kepLv=[lv0,styleTraitLevelIn(S.style,o.kep[0])];o.kesz1=!!A.kesz;
     /* események */
     F.ajanlat=portyaCsomopontAjanlat(F,N);portyaKepernyo();document.querySelector('[data-ptyall="esem"]').click();const B=F.ajanlat;
     o.esem=B.esem.lista.map(x=>x.k);o.esemTipus=o.esem.every(k=>PORTYA_ATIG[k]);

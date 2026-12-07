@@ -44,11 +44,11 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     const n=document.querySelector("#portyaBody .ptyTN.elr");const id=n.dataset.ptynode;n.click();
     o.fazis1=S.futam.fazis;o.kij=!!document.querySelector(`#portyaBody .ptyTN.kij[data-ptynode="${id}"] .ptyTNjel`);
     const det=document.getElementById("ptyLepBtn"),map=document.querySelector("#portyaBody .ptyTerkep");
-    o.felette=!!(det&&map&&(det.compareDocumentPosition(map)&Node.DOCUMENT_POSITION_FOLLOWING));
-    o.ugras=Math.abs(window.scrollY-y0);
+    /* 1.0.13.7.01 (🐞 jmxdt2xwzgftt): a részlet a térkép ALATT, a #ptyReszlet dobozban, és a lap simán odagördül */
+    o.alatta=!!(det&&map&&(det.compareDocumentPosition(map)&Node.DOCUMENT_POSITION_PRECEDING))&&!!det.closest("#ptyReszlet");
     document.querySelector(`#portyaBody [data-ptynode="${id}"]`).click();o.fazis2=S.futam.fazis;o.poz=S.futam.poz;
     o.lepes=(document.querySelector("#portyaBody .ptyLepes li.most")||{}).textContent;return o;});
-  ok(t.fazis1==="terkep"&&t.kij&&t.felette&&t.ugras<5,"2. az első koppintás kijelöl: jel a csomóponton, részletek a térkép fölött, nincs ugrás",t);
+  ok(t.fazis1==="terkep"&&t.kij&&t.alatta,"2. az első koppintás kijelöl: jel a csomóponton, a részletek a térkép alatt (1.0.13.7.01-től odagördül)",t);
   ok(t.fazis2==="meccs"&&t.poz.sor===0,"2. a második koppintás ugyanarra a csomópontra elindít",t);
   ok(/Térkép/.test(t.lepes||""),"4. a térképen a lépés-sáv a Térképnél",t.lepes);
 

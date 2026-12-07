@@ -91,16 +91,19 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
 
   /* --- 4. összeolvasztás --- */
   const o4=await p.evaluate(()=>{const F=S.futam;F.fazis="terkep";F.ereklyek=[];
-    ["kesztyu","cipo","hajra","keverogep","faklya","granit","gyuru","legmez"].forEach(k=>portyaEreklyeKap(k,"terkep"));
+    /* 1.0.13.7.01-től 10 hely: a régi nyolcas listát más ereklyékből álló töltelék egészíti ki */
+    const alap8=["kesztyu","cipo","hajra","keverogep","faklya","granit","gyuru","legmez"];
+    const tolt=Object.keys(PORTYA_EREKLYE).filter(k=>["A","B"].indexOf(PORTYA_EREKLYE[k].r)<0&&!/^tr_/.test(k)&&alap8.indexOf(k)<0&&k!=="bemondo").slice(0,PORTYA_EREKLYE_MAX-8);
+    alap8.concat(tolt).forEach(k=>portyaEreklyeKap(k,"terkep"));
     portyaEreklyeKap("bemondo","terkep");portyaKepernyo();const o={f:F.fazis};
     document.querySelector('#portyaBody [data-ptyolv="kesztyu"]').click();document.querySelector('#portyaBody [data-ptyolv="cipo"]').click();
     o.tilt=!!document.querySelector('#portyaBody [data-ptyolv="hajra"]:disabled');o.gomb=!document.getElementById("ptyOlvBtn").disabled;
     document.getElementById("ptyOlvBtn").click();
     o.uj=F.ereklyek.slice();o.db=F.ereklyek.length;o.fazis=F.fazis;
-    o.ritka=F.ereklyek.filter(k=>["kesztyu","cipo","hajra","keverogep","faklya","granit","gyuru","legmez","bemondo"].indexOf(k)<0).map(k=>PORTYA_EREKLYE[k].r);
+    o.ritka=F.ereklyek.filter(k=>alap8.concat(tolt,["bemondo"]).indexOf(k)<0).map(k=>PORTYA_EREKLYE[k].r);
     return o;});
   ok(o4.f==="elenged"&&o4.tilt&&o4.gomb,"4. a 9. ereklyénél: két Közönséges kijelölve, más ritkaság tiltva",o4);
-  ok(o4.db===8&&o4.uj.indexOf("kesztyu")<0&&o4.uj.indexOf("cipo")<0&&o4.uj.indexOf("bemondo")>=0&&o4.ritka.join()==="R"&&o4.fazis==="terkep","4. összeolvasztva: egy Ritka lett belőlük, az új is befért (8)",o4);
+  ok(o4.db===10&&o4.uj.indexOf("kesztyu")<0&&o4.uj.indexOf("cipo")<0&&o4.uj.indexOf("bemondo")>=0&&o4.ritka.join()==="R"&&o4.fazis==="terkep","4. összeolvasztva: egy Ritka lett belőlük, az új is befért (a plafonig, 1.0.13.7.01-től 10)",o4);
 
   /* --- 5. Hőfok --- */
   await p.evaluate(()=>{S.futam=null;portyaKepernyo();});
