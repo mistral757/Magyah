@@ -25,3 +25,22 @@ A „Vidi hangulatú" kifejezést a hangulatos, meleg (tábortüzes) összefogla
 gondoltál, szólj, és hozzáigazítom.
 
 Próba: `tools/portya-sikeres-1-0-13-8-00-proba.js` (SHOT=1-gyel képeket is ment).
+
+## 1.0.13.8.01 — a 3D jelenetek jegyzetei (C csomag)
+
+- **🐞 jmxdtz7q02e7w — az ellenfél a valódi keretéből.** A jelenetek az ellenfél szereplőit eddig kitalált
+  szerep-nevekből rajzolták („<csapat> védője 2", „<csapat> kapusa"). Most, ha az ellenfélnek van valódi kerete
+  (`SQUADS`, „Klub (idény)" — karrier, kupák, Portya), a szerep a keret posztban illő játékosára fordul
+  (`evaEllValodi`, `EVA_SZEREP_POSZT`): kapusa → kapus; védője 1…7 → középső, szélső védők, aztán a védekező
+  középpályások; csatára → csatárok; játékosa → középpályások; rúgója → pontrúgó. A mi támadó jelenetünkben is
+  (a kapus és a védők a valódiak). Egy jeleneten belül senki nem áll be kétszer, az ellenfél gólszerzője sem.
+  Valódi keret nélkül a régi szereplők maradnak. 2D-ben is így (a szereplők ugyanonnan jönnek).
+- **🐞 jmxdtcgq74rjj — a Sebészi passz saját 3D felvezetése** (`KAM_FORGATO.sebesz`): négyes védősor egy vonalban,
+  a passzoló (a skill gazdája) felnéz, a passz a két középső védő között vágja ketté a sort, a csatár átlósan a
+  résen fut be, a belső védők utánafordulnak. A passz útját vékony, izzó cián „vágás" rajzolja ki (`F.szike`).
+- **🐞 jmxdt9njl82ik — a kapus a labda felé vetődik.** Gólnál eddig a gólok fele (és minden középre tartó) rossz
+  felé vetődéssel ment. Most a gólok ~90%-ában a labda felé: fele részben nem éri el (rövid a vetődés), fele
+  részben jó helyre, de lekési; középre tartó lövésnél arra dől, de nem ér le. ~10% marad rossz felé (és az öngól).
+  A kapufánál is a labda felé vetődik. (Mérve 300 gólon: 92% a labda felé.)
+
+Próba: `tools/jelenet3d-jegyzetek-1-0-13-8-01-proba.js`.

@@ -10145,7 +10145,7 @@ html.fxLive[data-theme="reflektor"] .heTitle{animation:refTitle 1.15s cubic-bezi
    Forma: 1.0.MAJOR.MINOR.PATCH, a PATCH kétjegyű (00, 01 …). Az „1" az első
    kiadás, a „0", hogy még a kiadás előtt járunk. A régi sorozat (3.9.368-ig)
    a 1.0.4.8.02-nek felel meg (lásd ott a megfeleltetést). */
-const APP_VERSION="1.0.13.8.00";
+const APP_VERSION="1.0.13.8.01";
 /* ================= 🔊 HANG ÉS ZENE (3.9.163) =================
    KIMONDOTT KÉRÉS: „Nagyon tetszik a hangmintánk. Mindent csinálj, amit a
    folytatásnak írtál, és írj még kis apróságokat a meccseseményekhez is. És az
@@ -70769,8 +70769,44 @@ function evaEllenfelCimke(nyers){
   try{if(_evaDuel&&_evaDuel.oppName)return n;}catch(e){}
   try{return sbCleanClub(teamLabel(n))||n;}catch(e){return n;}}
 /* egy játékos az archoz: a sajátunké a karrier-adatokból (kor, nemzetiség) */
+/* 🎥 1.0.13.8.01 — KIMONDOTT KÉRÉS (🐞 jegyzet jmxdtz7q02e7w): „Animációknál az ellenfél játékosok is mindig a konkrét
+   csapatból legyenek megfelelő poszt szerint kivéve, beillesztve az animációba, akkor is amikor a mi csapatunk támadó
+   jelenete van"
+   A jelenetek (2D és 3D) az ellenfél szereplőit eddig kitalált szerep-nevekből rajzolták („<csapat> védője 2",
+   „<csapat> kapusa" …) — ezért mindig ismeretlen arcok álltak a pályán. Most, ha az ellenfélnek van valódi kerete
+   (SQUADS, a „Klub (idény)" név szerint — a karrier, a kupák és a Portya ellenfelei), a szerep-név a keret
+   posztban illő játékosára fordul: kapusa → a kapus; védője, védője 2 … → a védők (középső, aztán szélső, aztán a
+   védekező középpályások); csatára → a csatárok; játékosa → a középpályások; rúgója → a pontrúgó (középpályás). Az
+   esemény főszereplője (pl. az ellenfél gólszerzője) nem kerül be még egyszer. A jelenet maga nem változik — csak az,
+   hogy kik állnak benne. */
+const EVA_SZEREP_POSZT={kapusa:["KP"],"védője":["KV","JV","BV","VKP","KKP"],"csatára":["CS","ÁÉ","JSZ","BSZ","TKP"],
+  "játékosa":["KKP","TKP","VKP","JSZ","BSZ","ÁÉ"],"rúgója":["TKP","KKP","JSZ","BSZ","VKP","CS"]};
+let _evaEllKiz=null,_evaKeretCache={k:null,L:null},_evaEllKioszt={};   /* jelenetenként: szerep-név → játékos (nincs klón) */
+function evaEllKeret(oppNev){
+  const k=String(oppNev||"");if(_evaKeretCache.k===k)return _evaKeretCache.L;
+  let sq=null;try{sq=findSquadByOppName(k);}catch(e){}
+  const L=sq&&Array.isArray(sq.players)&&sq.players.length?sq.players:null;
+  _evaKeretCache={k,L};return L;}
+function evaEllValodi(n){
+  try{const opp=evaEllenfelNev();if(!opp||n.indexOf(opp+" ")!==0)return null;
+    const m=n.slice(opp.length+1).match(/^(kapusa|védője|csatára|játékosa|rúgója)(?: (\d+))?$/);if(!m)return null;
+    const L=evaEllKeret(opp);if(!L)return null;
+    const kulcs=opp+"|"+n;if(_evaEllKioszt[kulcs])return _evaEllKioszt[kulcs];
+    const P=EVA_SZEREP_POSZT[m[1]],kiz=_evaEllKiz,kp=m[1]==="kapusa";
+    const foglalt=new Set(Object.values(_evaEllKioszt).map(p=>p.n));
+    const rang=p=>{const i=P.indexOf((p.pos||[])[0]);return i<0?99:i;};
+    /* a poszthoz illők elöl, aztán (ha elfogynak) a többi mezőnyjátékos — a kapus csak kapus lehet */
+    const C=L.filter(p=>p&&p.n&&p.n!==kiz&&(kp?rang(p)<99:(p.pos||[])[0]!=="KP"))
+      .sort((a,b)=>rang(a)-rang(b)||(b.ovr||0)-(a.ovr||0));
+    if(!C.length)return null;
+    let i=((+m[2]||1)-1)%C.length;
+    for(let t=0;t<C.length&&foglalt.has(C[i].n)&&!kp;t++)i=(i+1)%C.length;
+    if(!kp&&foglalt.has(C[i].n))return null;
+    return (_evaEllKioszt[kulcs]=C[i]);}catch(e){return null;}}
 function evaJatekos(nev,side){
   const n=String(nev||"");
+  if(side!=="us"&&n){const v=evaEllValodi(n);
+    if(v){const e=(typeof careerPool!=="undefined"&&careerPool&&careerPool[v.n])||null;return {n:v.n,nat:v.nat||(e&&e.nat)||"",age:(e&&e.age)||27};}}
   if(side==="us"&&n){
     const e=(typeof careerPool!=="undefined"&&careerPool&&careerPool[n])||null;
     let p=null;try{p=(slots.find(s=>s.player&&s.player.n===n)||{}).player||null;}catch(err){}
@@ -72741,6 +72777,7 @@ function evaGolPasszVan(ev){
 /* ---- A JELENET KONTEXTUSA: ki kicsoda, milyen mezben ---- */
 function evaGvOldal(c){return (kamMag(c.ev,"gvOldal")%2)?1:-1;}   /* 🛡️ 1.0.12.19.01 — a gólvonal-jelenet csel-oldala */
 function evaKontextus(ev){
+  _evaEllKiz=ev&&ev.side!=="us"&&ev.p?String(ev.p):null;_evaEllKioszt={};   /* 🎥 1.0.13.8.01 — a főszereplő nem kerül be még egyszer; új kiosztás */
   const mi=(()=>{try{return kitForNow();}catch(e){return identKitOrDefault("home");}})();
   const oppNev=evaEllenfelNev();
   const ok=evaEllenfelKit(oppNev,mi);
@@ -73112,7 +73149,7 @@ function kamArchetipus(sk,ev,c){
     blokk:()=>ev.t==="golvonal"?"kapusCsel":"vedekezes",letamadas:()=>"letamadasKozep",serules:()=>"utkozes",var:()=>"var",
     loves:()=>v(["passz","csel","tavoli"]),kidolgozas:()=>"kidolgozas",
     skElastico:()=>"csel",skSzel:()=>"beadas",skBolt:()=>"vagta",skAgyu:()=>"tavoli",skSzitalos:()=>"tavoli",skSzabad:()=>"szabad",
-    skHos:()=>"csel",skSor:()=>"csel",skTorghelle:()=>"vedekezes",skSebesz:()=>"kiugratas",skBeadas:()=>"tokeletes",
+    skHos:()=>"csel",skSor:()=>"csel",skTorghelle:()=>"vedekezes",skSebesz:()=>"sebesz",skBeadas:()=>"tokeletes",
     skCsuka:()=>"beadasSarok",skQueen:()=>"beadas",skJeg:()=>"tizi",skSzocske:()=>"tizi",skRepter:()=>"beadas",
     skOllo:()=>"szoglet",skZsak:()=>"beadas",evOngol:()=>"beadas",evPotya:()=>"tavoli",evCsere:()=>"csere",
     skSortuz:()=>"sortuz",skPhalanx:()=>"phalanx",skSzaguld:()=>"szaguld",skTank:()=>"tank",skEgyens:()=>"egyensuly",
@@ -73265,6 +73302,24 @@ const KAM_FORGATO={
       v1:[[0,33,Y(-6)],[1,39,Y(-5)]],v2:[[0,33,Y(3)],[1,38.5,Y(2.5)]],kap:[[0,51.5,0],[.7,49.5,0],[1,48,Y(-.5)]]},
     labda:[[0,22.8,Y(6),.11],[.18,23.2,Y(5.8),.11],[.52,36,Y(-1.6),.11],[1,44.8,Y(-1),.11]],
     vagas:[{ig:.4,n:"fo",f:["pa","lo","L"]},{ig:1,n:"mogul",f:["lo","kap","L"]}],hang:[[.18,"aRugas"]]}),
+  /* 🔪 1.0.13.8.01 — KIMONDOTT KÉRÉS (🐞 jegyzet jmxdtcgq74rjj): „Sebészi passz skillnek nincs animációja" — a 3D eddig a
+     sima kiugratást játszotta. Most saját felvezetés (a rajzolt Sebészi passz gondolata): a négyes védősor egy
+     vonalban lép ki, a passzoló (a skill gazdája) a középpályán felnéz, és egy szikevékony, izzó passz vágja ketté a
+     sort a két középső védő között; a csatár átlósan a résen át fut be, a két belső védő utánafordul — késve. A
+     passz útját a 3D egy vékony, világító „vágás" rajzolja ki (F.szike). */
+  sebesz:(Y)=>({ms:2100,
+    sz:{pa:[[0,20,Y(4)],[.3,24,Y(3)],[.4,25,Y(2.6),-10],[1,26.5,Y(2)]],
+      lo:[[0,33,Y(-9)],[.38,34.6,Y(-6)],[.56,37,Y(-1.6)],[1,44,Y(-.8)]],
+      v1:[[0,36,Y(-9)],[.35,37,Y(-9)],[.62,37.6,Y(-8),-20],[1,38.6,Y(-6.4)]],
+      v2:[[0,36,Y(-3)],[.35,37,Y(-3)],[.58,37.2,Y(-2.4),-30],[1,39.6,Y(-2.1)]],
+      v3:[[0,36,Y(3)],[.35,37,Y(3)],[.58,37.2,Y(2.4),30],[1,39.4,Y(1.7)]],
+      v4:[[0,36,Y(9)],[.35,37,Y(9)],[1,38.4,Y(6.6)]],
+      t2:[[0,27,Y(-15)],[1,33,Y(-12.5)]],
+      kap:[[0,51.5,0],[.7,51,Y(-.3)],[1,50,Y(-.6)]]},
+    labda:[[0,20.9,Y(4),.11],[.3,24.9,Y(3),.11],[.4,25.8,Y(2.5),.11],[.62,37.3,Y(0),.11],[.8,41,Y(-.7),.11],[1,44.9,Y(-.8),.11]],
+    szike:{t0:.4,t1:.8},
+    vagas:[{ig:.4,n:"fo",f:["pa","L","v2","v3"]},{ig:.78,n:"magas",f:["L","v2","v3","lo"]},{ig:1,n:"mogul",f:["lo","L","kap"]}],
+    hang:[[.4,"aRugas"]]}),
   kiugratas:(Y)=>({ms:1700,
     sz:{pa:[[0,24,Y(2)],[.35,26,Y(1)],[1,27,Y(.5)]],lo:[[0,31,Y(-7)],[.45,35,Y(-5)],[1,42,Y(-2.5)]],
       v1:[[0,36,Y(-4)],[1,39,Y(-4.5)]],v2:[[0,36,Y(4)],[1,38.5,Y(2)]],v3:[[0,30,Y(4)],[1,28,Y(2.5)]],kap:[[0,51.5,0],[1,50.5,Y(-.8)]]},
@@ -73497,7 +73552,7 @@ function kamForgatokonyv(c,ev,sk){
   Object.keys(F.sz).forEach(k=>{const r=R[k]||tars(k)||R.lo;sz[k]={fig:r.fig,kit:r.kit,ut:F.sz[k]};});
   /* a vágások: a mag választ a nézetpár és egy tükrös alternatíva között (ugyanaz az esemény mindig ugyanúgy) */
   return {arch,ms:F.ms,sz,labda:F.labda,vagas:F.vagas,hang:F.hang||[],tukor,Y,bead:F.bead||null,libiko:F.libiko?Object.assign({},F.libiko,{tuk:tukor}):null,
-    lanc:F.lanc?Object.assign({},F.lanc,{k:1}):null};}
+    lanc:F.lanc?Object.assign({},F.lanc,{k:1}):null,szike:F.szike?Object.assign({},F.szike):null};}
 /* ================= 🎬 A TELJES 3D JELENET: A KIMENETEL (1.0.11.14.00) =================
    KIMONDOTT KÉRÉS: „Nagyon elütnek a régi animációk a mostani izgalmas
    újaktól. Próbáljuk már meg azt, hogy legyen mindegyik mostani fő régi
@@ -73597,6 +73652,7 @@ function kamKimenetel(F,c,ev,sk){
   F.hang=(F.hang||[]).map(h=>[sc(h[0]),h[1]]);
   if(F.libiko)F.libiko.sz=F.libiko.sz.map(p=>[sc(p[0]),p[1]]);   /* ⚖️ 1.0.12.12.00 */
   if(F.lanc){F.lanc.t=sc(F.lanc.t);F.lanc.k=k;}   /* 🔗 1.0.12.13.00 */
+  if(F.szike)F.szike={t0:sc(F.szike.t0),t1:sc(F.szike.t1)};   /* 🔪 1.0.13.8.01 */
   if(F.bead)F.bead=Object.assign({},F.bead,{t:sc(F.bead.t)});   /* 🎯 1.0.13.1.00 — a tökéletes beadás pillanata */
   F.ms=ms;F.kim=kim;F.teljes=true;F.elo3d=true;
   const R=kamSzereplok(c);
@@ -73732,9 +73788,10 @@ function kamKimenetel(F,c,ev,sk){
     if(F.skill&&F.skill.fx==="lebeg")F.hang.push([tR+.01,"aLebeg"]);
     F.lovesT=tR;F.meresT=tR;
     const kap=F.sz.kap,kV=kamUt(kap.ut,k);
-    const vetod=(y,z,jo)=>{const r=(y<kV[2]?-1:1)*(Math.abs(y-kV[2])<1?25:80);
+    const vetod=(y,z,jo,kes)=>{const r=(y<kV[2]?-1:1)*(Math.abs(y-kV[2])<1?25:80);
       kap.irany={ax:"y",t:tR};   /* 🧤 1.0.13.1.00 — a vetődés a +y / −y felé dől, bárhonnan nézi a kamera */
-      kap.ut=kap.ut.concat([[tR,kV[1],kV[2]],[jo?tG:tG+.02,51.7,y,r,Math.min(.9,z*.45)],[1,51.7,y,r*1.1,0]]);
+      const tV=jo?tG:Math.min(.985,tG+(kes||.02));   /* 🧤 1.0.13.8.01 — a lekésett vetődés később ér oda */
+      kap.ut=kap.ut.concat([[tR,kV[1],kV[2]],[tV,51.7,y,r,Math.min(.9,z*.45)],[1,51.7,y,r*1.1,0]]);
       F.hang.push([tR+.02,"aVetodes"]);};
     const iv=(a,b,h,n)=>kamIv(tR,tG,a,b,h,n||5).slice(1);
     const magas=F.arch==="szabad"?2.6:(F.arch==="tavoli"||F.arch==="tavoliSolo")?.6:fejes?.2:.35;
@@ -73749,8 +73806,17 @@ function kamKimenetel(F,c,ev,sk){
     else if(kim==="gol"||kim==="ongol"){
       const G=[52.75,Yg,Zg];
       labda(iv(S,G,ogol?.6:magas));labda([[Math.min(1,tG+.08),54.1,Yg*.95,Math.max(.2,Zg-.35)],[1,54.2,Yg*.95,.2]]);
-      const rossz=ogol||(kamMag(ev,"kapus")%2)===0||Math.abs(Yg)<.8;
-      vetod(rossz?-sg*2.1:Yg*.62,Zg,false);
+      /* 🧤 1.0.13.8.01 — KIMONDOTT KÉRÉS (🐞 jegyzet jmxdt9njl82ik): „Menőbbek lennének az animációk, ha a kapusok
+         alapvetően 90%ban mindig arra vetődnének, amerre a labda repül, csak gólnál nem érnék el, vagy lekésnének róla"
+         Eddig a gólok fele (és minden középre tartó gól) rossz felé vetődéssel ment. Most az esemény magjából a gólok
+         90%-ában a kapus a labda felé vetődik: fele részben nem éri el (rövid a vetődés, a keze alatt / fölött megy
+         be), fele részben jó helyre, de lekési (a labda már a hálóban, mire odaér); középre tartó lövésnél arra dől,
+         de nem ér le. A maradék 10% (és az öngól) a régi „rossz felé" vetődés. */
+      const km=kamMag(ev,"kapus")>>>0,rossz=ogol||(km%10)===0,kozep=Math.abs(Yg)<.8,kesik=((km>>>4)%2)===0;
+      if(rossz)vetod(-sg*2.1,Zg,false);
+      else if(kozep)vetod(Yg*.4+sg*.45,Math.max(.3,Zg*.7),false,.05);
+      else if(kesik)vetod(Yg*.92,Zg,false,.07);
+      else vetod(Yg*.64,Math.max(.25,Zg*.72),false,.02);
       F.halo={t:tG,y:Yg,z:Zg};F.hang.push([tG,"aHalo"]);F.racs={t:tG,fajta:"gol"};F.csucs=tG;F.villan=tG;
       F.donto={t:tG,id:ev.t==="golKapott"?"golKapott":"gol"};}
     else if(kim==="vedes"||kim==="fog"){
@@ -73763,7 +73829,7 @@ function kamKimenetel(F,c,ev,sk){
     else if(kim==="kapufa"){
       const fa=Math.abs(Yg)>=1.6||Zg<1.9;const P=fa?[52.5,sg*3.6,Zg]:[52.5,Yg,2.42];
       labda(iv(S,P,magas));labda([[T(fG+.3),46,sg*5.5,.4],[1,43.5,sg*7,.11]]);
-      vetod(Yg*.5,Zg,false);
+      vetod(Yg*.78,Zg,false);   /* 🧤 1.0.13.8.01 — a kapufánál is a labda felé */
       F.kapufa={t:tG};F.hang.push([tG,"aKapufa"]);F.csucs=tG;F.racs={t:tG,fajta:"kapufa"};
       F.donto={t:tG,id:"kapufa"};}
     else if(kim==="melle"){
@@ -74197,6 +74263,13 @@ function kamFelvetel(cv,c,ev,fajta,kesz,opt){
       const pts=[];for(let i=0;i<=28;i++){const w=C.t0+.05+(C.t1-C.t0-.05)*i/28;if(w<u-.002)continue;const q=P(kamLabdaUt(F.labda,w));if(q)pts.push([q[0],q[1]-Math.max(2,K.F*.34/q[2])]);}
       if(pts.length>1){g.save();g.globalAlpha=.85*a;g.strokeStyle="#ffe066";g.lineWidth=Math.max(1.5,W/150);g.setLineDash([W/70,W/90]);g.lineCap="round";
         g.shadowColor="#ffd400";g.shadowBlur=W/80;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(q=>g.lineTo(q[0],q[1]));g.stroke();g.restore();}}
+    /* 🔪 1.0.13.8.01 — a Sebészi passz vágása: a passz útja vékony, izzó vonalként rajzolódik ki a labda mögött, a
+       befutásig világít, aztán elhalványul */
+    if(F.szike&&u>=F.szike.t0&&u<=F.szike.t1+.12){const C=F.szike,a=u>C.t1?Math.max(0,1-(u-C.t1)/.12):1;
+      const pts=[];for(let i=0;i<=24;i++){const w=C.t0+(C.t1-C.t0)*i/24;if(w>u)break;const q=P(kamLabdaUt(F.labda,w));if(q)pts.push([q[0],q[1]-Math.max(2,K.F*.34/q[2])]);}
+      if(pts.length>1){g.save();g.lineCap="round";g.shadowColor="#7fd8ff";g.shadowBlur=W/45;
+        g.globalAlpha=.55*a;g.strokeStyle="#7fd8ff";g.lineWidth=Math.max(3,W/70);g.beginPath();g.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(q=>g.lineTo(q[0],q[1]));g.stroke();
+        g.globalAlpha=.95*a;g.strokeStyle="#ffffff";g.lineWidth=Math.max(1,W/260);g.beginPath();g.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(q=>g.lineTo(q[0],q[1]));g.stroke();g.restore();}}
     /* 🔗 1.0.12.13.00 — a szinergia-lánc csíkja: a labda útja a két stílus színében (az első mozdulat, aztán a második) */
     if(F.lanc&&u<=(F.lanc.k||1)+.02){const q=P(L);if(q){lancNyom.push([q[0],q[1]-Math.max(2,K.F*.34/q[2]),u<F.lanc.t?F.lanc.sz1:F.lanc.sz2]);if(lancNyom.length>40)lancNyom.shift();}}
     else if(lancNyom.length)lancNyom.shift();
