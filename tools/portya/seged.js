@@ -1,0 +1,19 @@
+/* 🗺️ 1.0.13.3.02 — a Portya-próbák közös segédje: a lapba injektálva (addInitScript) a térképes futamot a következő
+   meccs-csomópontig (vagy a bossig) viszi. A nem-meccs csomópontokat a legsemlegesebb úton zárja le. */
+module.exports=function(){
+  window.ptyKovMeccs=function(){
+    const F=S.futam;
+    for(let k=0;k<80&&F.allapot==="fut";k++){
+      if(F.fazis==="meccs")return portyaNode();
+      if(F.fazis==="terkep"){const el=portyaElerheto(F);
+        const m=el.find(x=>{const t=portyaTNode(F,x.sor,x.j).t;return t==="meccs"||t==="boss";})||el[0];
+        portyaLep(m.sor,m.j);continue;}
+      if(F.fazis==="jutalom"){portyaJutalomValaszt(-1);continue;}
+      if(F.fazis==="elenged"){portyaElenged("uj");continue;}
+      if(F.fazis==="csomopont"){const A=F.ajanlat;
+        if(A.tip==="esemeny"&&!A.kesz){const O=PORTYA_ESEMENY[A.e].o(A.A);portyaEsemenyValaszt(O.length-1);}
+        if(F.fazis==="csomopont")portyaCsomopontVege();continue;}}
+    return portyaNode();};
+  window.ptyBosshoz=function(){
+    for(let k=0;k<20;k++){const N=window.ptyKovMeccs();if(!N)return null;if(N.t==="boss")return N;portyaEredmeny(2,0);}
+    return null;};};

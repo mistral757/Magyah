@@ -84,12 +84,14 @@ const KEP=process.env.KEP||"";
     return {all:F.allapot,xi:xi.length,helyen:xi.filter(s=>s.player.pos.indexOf(s.pos)>=0).length,
       pad:Object.values(BENCH).filter(Boolean).length,padValasztott:F.draft.valasztott.slice(11).filter(n=>Object.values(BENCH).some(x=>x&&x.n===n)).length,
       kap:slots[captainIdx]&&slots[captainIdx].player&&slots[captainIdx].player.ovr===best,
-      alap:F.alap,ut:F.ut.map(N=>[N.t,N.ovr]),ero:F.keretEro,hit:F.hit,
-      meccsBtn:!!document.getElementById("ptyMeccsBtn")};});
+      alap:F.alap,ut:F.terkep.sorok[0].map(N=>[N.t,N.ovr]).concat([[F.terkep.boss.t,F.terkep.boss.ovr]]),ero:F.keretEro,hit:F.hit,
+      meccsBtn:document.querySelectorAll("#portyaBody .ptyTN.elr").length>0};});
   ok(v.all==="fut"&&v.xi===11&&v.helyen===11&&v.meccsBtn,"5. a draft végén 11 kezdő a posztján, indulhat az út",v);
   ok(v.pad===7&&v.padValasztott===3,"5. 7 csere: a 3 választott és a kiegészítők",v);
   ok(v.kap,"5. a kapitány a kezdők legjobbja");
-  ok(v.alap===74&&v.ut.length===5&&v.ut[4][0]==="boss"&&v.ut[4][1]===74&&v.ut[0][1]===70&&v.hit===6,"5. az út rögzített alapon (74 − 4 … boss 74), a Hit a csábítók után 6",v.ut);
+  /* 1.0.13.3.02-től: térkép; az 1. sor 74 − 4 = 70, a boss 74 − 2,5 = 71,5 */
+  const bossOvr=v.ut[v.ut.length-1];
+  ok(v.alap===74&&bossOvr[0]==="boss"&&bossOvr[1]===71.5&&v.ut[0][1]===70&&v.hit===6,"5. az út rögzített alapon (1. sor 70, boss 71,5), a Hit a csábítók után 6",v.ut);
 
   /* --- 6. az osztály hatása és a fejléc --- */
   const h=await p.evaluate(()=>{const MS=buildMatchSnapshot();
@@ -97,7 +99,7 @@ const KEP=process.env.KEP||"";
       sub:document.getElementById("hdrTeamSub").textContent,badge:document.getElementById("oppRatingBadge").textContent,
       chip:document.querySelector("#portyaBody .ptyFej .ptyChip").textContent};});
   ok(h.own===0.94&&h.opp===0.84,"6. a Beton szorzói a meccs-pillanatképben",h);
-  ok(/Beton/.test(h.sub)&&/1\. meccs/.test(h.badge)&&/Beton/.test(h.chip),"6. a fejléc, a jelvény és a csip az osztályt / a következő meccset mutatja",h);
+  ok(/Beton/.test(h.sub)&&/térkép/.test(h.badge)&&/Beton/.test(h.chip),"6. a fejléc, a jelvény és a csip az osztályt / a térképet mutatja",h);
   if(KEP)await p.screenshot({path:path.join(KEP,"ut.png")});
 
   /* --- 7. determinizmus --- */
