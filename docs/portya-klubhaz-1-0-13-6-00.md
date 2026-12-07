@@ -111,3 +111,25 @@ Bot-mérés: Haladó, okos meccsterv, 20-20 futam. A „fejlesztés nélkül" bo
 - a Klubház három ágát;
 - a taktika-plafont;
 - a fejlődést.
+
+## 1.0.13.6.01 — két jegyzet
+
+- **🔭 Előnézet a térképen.** KIMONDOTT KÉRÉS (🐞 jegyzet jmxdii6u5ghnv): „A labirintus nézetnél ha rányomok bármelyik
+  későbbi, még szürke ikonra, akkor jelezze ki, ott mi várható potenciálisan. Legyen ott a neve, hogy az mi, és hogy mi a
+  pro és contra ha arra mész."
+  - A szürke csomópontra koppintva a térkép fölött ugyanaz a részlet jön, mint az elérhetőnél: típus, név, erő, átok, játékstílus, boss-felderítés.
+  - Mellé ➕/➖ sor jár (`PORTYA_PROKONTRA`):
+    - a csomópont fajtájának haszna és ára;
+    - a meccserő-különbség;
+    - hogy a mostani taktikád jó vagy rossz az ellenfél stílusa ellen.
+  - Nincs „Ide megyek" gomb, a futam nem lép. Még egy koppintás bezárja.
+  - Az elérhető csomópontok a régi módon működnek.
+- **🟨 A 3D lap-jelenet.** KIMONDOTT KÉRÉS (🐞 jegyzet jmxdiaiv9ei27): „Sargalapos animáció nem jó. A bírónak harmadik
+  keze lett és a szabálytalanságot elszenvedő játékos arcára áll rá." Csak a 3D jelenet változott (`kamKimenetel` „lap" ága és a lap rajza); a 2D nem.
+  - **Harmadik kéz:** a figura képén már ott a két kar, a külön rajzolt felemelt kar volt a harmadik. A lapot most a bíró saját keze tartja a teste mellett, vállmagasság fölé emelve; csak az ujjak látszanak a lap alján.
+  - **Az arcára lépett:** a sértett eddig a vétkes mellett feküdt, a bíró pedig pont oda állt.
+    - A sértett most feltápászkodik, és a kettejük mögé, odébb lép.
+    - A bíró a vétkes kamera felőli oldalára áll, így a lapja sem takarja el az arcokat.
+    - Mérve a lap pillanatában: a bíró 7–10 m-re van a sértettől.
+
+Próba: `tools/portya-elonezet-sargalap-1-0-13-6-01-proba.js`.
