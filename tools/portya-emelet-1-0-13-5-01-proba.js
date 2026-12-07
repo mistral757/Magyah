@@ -96,7 +96,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
       if(T.sorok.slice(0,-1).some(r=>r.some(N=>N.t==="tabor")))tabor++;}
     o.rossz=rossz;o.tabor=tabor;
     const R=portyaTerkepGen(7,70);o.regi=R.sorok.length;o.regiBoss=R.boss.sor;
-    o.sorD=[0,1,2,3,4,5,6,7].map(r=>portyaSorD(r,8));
+    o.sorD=[...Array(PORTYA_SOROK).keys()].map(r=>portyaSorD(r,PORTYA_SOROK));o.R=PORTYA_SOROK;
     portyaUjFutam({osztaly:"beton",mag:2718,gyorsKeret:true});const F=S.futam;
     o.n=F.terkep.sorok.length;o.boss=F.terkep.boss.sor;o.emelet=F.emelet;
     o.ovr=F.terkep.sorok.map((r,i)=>r.filter(N=>N.t!=="elit").map(N=>Math.round((N.ovr-F.alap)*100)/100)[0]);
@@ -115,7 +115,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     return o;});
   ok(t.rossz===0&&t.tabor===1000,"1. 1000 mag: minden emelet-térkép érvényes, 8 sor, és az út közben van Edzőtábor",{rossz:t.rossz,tabor:t.tabor});
   ok(t.regi===5&&t.regiBoss===5,"1. az emelet nélküli (régi) hívás 5 sor + boss marad",t);
-  ok(t.n===8&&t.boss===8&&t.emelet===1&&t.sorD[0]===-1.5&&t.sorD[7]===1.5&&t.sorD.every((x,i)=>i===0||x>t.sorD[i-1]),"1. emeletes futam: 8 sor, a boss a 8. sorban; a sorok ereje −1,5-től +1,5-ig egyenletesen nő",{n:t.n,sorD:t.sorD});
+  ok(t.n===t.R&&t.boss===t.R&&t.emelet===1&&t.sorD[0]===-1.5&&t.sorD[t.R-1]===1.5&&t.sorD.every((x,i)=>i===0||x>t.sorD[i-1]),"1. emeletes futam: PORTYA_SOROK sor (1.0.13.6.00-tól 10, a Klubházzal), a boss utána; a sorok ereje −1,5-től +1,5-ig egyenletesen nő",{n:t.n,sorD:t.sorD});
   ok(t.meccsBossig.atl>=t.meccsRegi+2.5&&t.meccsBossig.min>=4&&t.most==="boss","1. a bossig jóval több meccs: a legtöbb-meccses út átlagosan 2,5-del hosszabb, mint az 5 soros térképen, és legalább 4",{uj:t.meccsBossig,regi:t.meccsRegi,most:t.most});
   ok(t.regiFut[0]===5&&t.regiFut[1]==="boss","1. a régi, 5 soros térkép útja is a bossig visz",t.regiFut);
 

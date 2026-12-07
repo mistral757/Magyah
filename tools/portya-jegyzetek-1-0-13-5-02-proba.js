@@ -62,7 +62,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   ok(r.jelolt[2]>0&&r.jelolt[0]>=r.atl-4&&r.jelolt[1]<=r.atl+2&&r.pad.every(x=>x>=r.atl-17),"2. a felkínált játékosok és a padkiegészítők a kezdők átlagához mérnek",{atl:r.atl,jelolt:r.jelolt,pad:r.pad});
 
   /* --- 3. ládák --- */
-  const l=await p.evaluate(()=>{const F=S.futam;F.fazis="terkep";F.ajanlat=null;ptyKovMeccs();portyaEredmeny(3,0);portyaKepernyo();
+  const l=await p.evaluate(()=>{const F=S.futam;F.fazis="terkep";F.ajanlat=null;ptyKovMeccs();portyaEredmeny(3,0);ptyExtraKihagy();portyaKepernyo();
     const o={fazis:F.fazis};const A=F.ajanlat;
     const gombok=[...document.querySelectorAll("#portyaBody [data-ptylada]")];
     o.db=gombok.length;o.lapok=A.lapok.map(x=>x.t);
