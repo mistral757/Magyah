@@ -105,13 +105,22 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
     const nav=await kezdolaprol();
     if(nav!=="kozvetlen")throw new Error("a Folytatás nem töltött be közvetlenül: "+nav);};
   /* a csere a 3. vödör után — a FELÜLETRŐL: az élő cserepult (megállít, csere, „Mehet") */
-  const csere=()=>p.evaluate(A=>{
-    if(!(MATCH_CTL&&MATCH_CTL.canSub()))return false;
-    MATCH_CTL.open();                       /* ⏸ a meccs megáll, a pult nyílik */
-    const be=HTS.ctx&&HTS.ctx.bench().find(x=>x.n===A.be);
-    if(!be)return false;
-    HTS.plan.push({k:A.kozep,in:be});htsCommit();   /* „Mehet" — a meccs folytatódik */
-    return true;},alap);
+  /* 1.0.13.3.01: a pult csak járó órán nyílik (MATCH_CTL.open: `if(!iv)return`) — ha épp egy
+     jelenet állította meg az órát, a próba kivárja (a mag a mentésből jön, így egy verzióváltás
+     más eseménysort hoz, és a csere pillanata jelenetre eshet) */
+  const csere=async()=>{
+    for(let k=0;k<200;k++){
+      const r=await p.evaluate(A=>{
+        if(!(MATCH_CTL&&MATCH_CTL.canSub()))return false;
+        if(!MATCH_CTL.canPause())return "var";   /* jelenet alatt áll az óra */
+        MATCH_CTL.open();                       /* ⏸ a meccs megáll, a pult nyílik */
+        const be=HTS.ctx&&HTS.ctx.bench().find(x=>x.n===A.be);
+        if(!be)return false;
+        HTS.plan.push({k:A.kozep,in:be});htsCommit();   /* „Mehet" — a meccs folytatódik */
+        return true;},alap);
+      if(r!=="var")return r;
+      await p.waitForTimeout(25);}
+    return false;};
   /* a lánc visszatartása: „frissítés a lefújás után, még a továbblépés előtt" */
   const lancFog=()=>p.evaluate(()=>{window.__lanc=0;utoLancIndit=function(){window.__lanc++;};});
   const kozvetites=s=>s.filter(t=>!/^⏯|^▶/.test(t));
