@@ -150,7 +150,7 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
   ok(Object.values(r.karr).every(Boolean),"karrier: a mentésbe kerül, mezőnként ráül a globálisra",r.karr);
   ok(r.ujKarr.haj,"egy másik karrierben csak a globális él",r.ujKarr);
   console.log("=== 3. a szerkesztő ===");
-  ok(r.ed.nyitva&&r.ed.sorok===17&&r.ed.reteg==="global","megnyílik, 16 vonás + az arcvonás-pörgetés sora (3.9.315), beállításokból globális",r.ed);
+  ok(r.ed.nyitva&&r.ed.sorok===18&&r.ed.reteg==="global","megnyílik, 16 vonás + az arcvonás-pörgetés sora (3.9.315) + az arcszőrzet-szint (1.0.13.8.02), beállításokból globális",r.ed);
   ok(r.ed.lep&&r.ed.arc,"a léptetés változtat (az előnézet is), az arcforma is",r.ed);
   ok(r.ed.eredeti&&r.ed.megse,"az „Eredeti” kiürít, a Mégse nem ment",r.ed);
   ok(r.ed.ment&&r.ed.torles,"a Mentés pontosan a vázlatot írja; a törlés visszaadja a generált arcot",r.ed);

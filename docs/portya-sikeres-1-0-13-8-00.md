@@ -44,3 +44,20 @@ Próba: `tools/portya-sikeres-1-0-13-8-00-proba.js` (SHOT=1-gyel képeket is men
   A kapufánál is a labda felé vetődik. (Mérve 300 gólon: 92% a labda felé.)
 
 Próba: `tools/jelenet3d-jegyzetek-1-0-13-8-01-proba.js`.
+
+## 1.0.13.8.02 — kinézet (D csomag)
+
+KIMONDOTT KÉRÉS (🐞 jegyzet jmxdtqectjgv0): „Arcszőrzet szint lehessen külön beállítani a játékos kinézet
+customizációnál. Plusz szutykos stylist módban amikor az ellenfél játékosait meccs előtt customizálod, lehessen a
+nevüket is customizálni"
+
+- **🧔 Arcszőrzet-szint** — új sor a kinézet-szerkesztőben (az „Arcszőrzet" alatt): a fajta szerint / alig /
+  halvány / közepes / dús / teljes. A fajtától független sűrűség: a borosta, a rövid és a körszakáll fedése, az
+  állszakáll, a bajusz, a kecskeszakáll és a pamacs átlátszósága követi. Szint nélkül a régi kép
+  (`FACE_MOD_MEZOK.szakallSzint`, 0–1).
+- **✏️ Az ellenfél játékosainak neve** — a meccs előtti „Az ellenfél játékosai" listában (stylist-mód, mez-ablak →
+  „Ezúttal a játékosokat is beállítom") minden játékos mellett ✏️: a megszokott név-ablak (teljes és rövid név).
+  Stylist-módban a közös névlistán szereplő játékos neve a közös listára megy, a többié a saját gépeden; a mentés
+  után a lista frissül.
+
+Próba: `tools/kinezet-szakall-nev-1-0-13-8-02-proba.js`; igazítva: `kinezet-3-9-281` (+1 sor a szerkesztőben).
