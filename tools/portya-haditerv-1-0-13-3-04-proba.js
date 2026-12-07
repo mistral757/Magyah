@@ -51,6 +51,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
 
   /* --- 2–3. a mátrix és a szorzók --- */
   const m=await p.evaluate(()=>{const K=Object.keys(TACTICS),o={};
+    const _km=portyaKemiaMul;portyaKemiaMul=()=>1;   /* 1.0.13.3.05-től a kémia is szoroz — itt kivéve, a vizsgált hatás tisztán */
     o.sor=K.map(a=>{const r=K.filter(b=>b!==a).map(b=>portyaParharc(a,b));return [a,r.filter(x=>x>0).length,r.filter(x=>x<0).length,r.filter(x=>x===0).length];});
     o.anti=K.every(a=>K.every(b=>portyaParharc(a,b)===-portyaParharc(b,a)));
     for(let k=0;k<20&&portyaDraftFut();k++)document.querySelector('#portyaBody [data-ptylap="0"]').click();
@@ -63,7 +64,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     S.tactics.active=rossz;o.rossz=[portyaPercMul("own",10,0,0),portyaPercMul("opp",10,0,0)].map(x=>Math.round(x*1000)/1000);
     const semleges=Object.keys(TACTICS).find(k=>portyaParharc(k,N.stilus)===0);S.tactics.active=semleges;
     T.hozz="tamado";o.tamado=[portyaPercMul("own",10,0,0),portyaPercMul("opp",10,0,0)];T.hozz="ovatos";o.ovatos=[portyaPercMul("own",10,0,0),portyaPercMul("opp",10,0,0)];
-    T.hozz="kiegy";S.tactics.active=F.terv.taktika;S.tactics.levels[jo]=60;
+    T.hozz="kiegy";S.tactics.active=F.terv.taktika;S.tactics.levels[jo]=60;portyaKemiaMul=_km;
     return o;});
   ok(m.sor.every(x=>x[1]===2&&x[2]===2&&x[3]===1)&&m.anti,"2. minden stílus 2 ellen jó, 2 ellen rossz, 1 ellen semleges; antiszimmetrikus",m.sor);
   ok(m.stil,"3. minden meccs-csomópontnak és a bossnak van stílusa");
