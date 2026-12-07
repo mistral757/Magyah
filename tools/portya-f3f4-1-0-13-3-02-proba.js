@@ -68,10 +68,11 @@ const KEP=process.env.KEP||"";
       return {elott:o1/n,utan:o2/n,a2:a2/n};};
     const kontroll=(()=>{let o1=0,o2=0,a2=0,n=4000;for(let k=0;k<n;k++)for(let b=0;b<18;b++){const x=pois(1.6/18),y=pois(1.2/18);if(b*5<60)o1+=x;else o2+=x;if(b*5>=45)a2+=y;}return {elott:o1/n,utan:o2/n,a2:a2/n};})();
     const orig=B.boss,origSt=B.stilus;B.stilus=null;   /* 1.0.13.3.04-től: a mechanika a stílus-párosítás nélkül */
+    const _em=F.emelet;F.emelet=3;   /* 1.0.13.5.01-től a teljes erejű mechanika a 3. emeleten (lent enyhébb) */
     B.boss="betonfal";const bf=ar(B,{fix:1});
     B.boss="feketepok";const fp=ar(B,{fix:1});
     B.boss="betonfal";const f2=ar(B,{vezet:1,fix:1});
-    B.boss=orig;B.stilus=origSt;
+    B.boss=orig;B.stilus=origSt;F.emelet=_em;
     /* az elit átkai: közvetlen szorzók */
     const E={sor:1,j:0,t:"elit",ovr:72,nev:"X (1)",id:"t"};F.terkep.sorok[1][0]=Object.assign(F.terkep.sorok[1][0],{});
     const N1=F.terkep.sorok[1][0],regi={t:N1.t,atok:N1.atok,nev:N1.nev,ovr:N1.ovr,stilus:N1.stilus};

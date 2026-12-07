@@ -110,7 +110,7 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
   const t2=await p.evaluate(()=>{
     const xi=slots.filter(s=>s.player).map(s=>({p:s.player}));
     const o={};
-    S.genRoles={};o.nincs=genRoleTaker("pen",xi,null);
+    S.genRoles={pen:""};o.nincs=genRoleTaker("pen",xi,null);
     S.genRoles={pen:"auto"};const a=genRoleTaker("pen",xi,null);
     const best=xi.filter(x=>x.p.pos[0]!=="KP").map(x=>({n:x.p.n,v:genRoleScore(x.p,genRoleDef("pen")).v})).sort((x,y)=>y.v-x.v)[0];
     o.auto=a&&a.n===best.n;
@@ -173,7 +173,7 @@ const ok=(c,t,d)=>{console.log((c?"  ✓ ":"  ✗ ")+t+(d!==undefined?" · "+JSO
   ok(sptMind>=5&&sptK>=0.8*sptMind&&sptB>0,"a pontrúgás-helyzetek (legalább 80%) a kijelölt szöglet-rúgóé vagy a bedobóé, és van bedobás is",{sptMind,sptK,sptB,kor});
   console.log("\n— 4. a pillanatkép —");
   const t4=await p.evaluate(()=>{
-    S.genRoles={};const a=buildMatchSnapshot().defMult;
+    S.genRoles={throw:""};const a=   /* 1.0.13.5.01-től a kulcs nélküli szerep automatikus: a „nincs" kifejezett "" */buildMatchSnapshot().defMult;
     const xi=slots.filter(s=>s.player&&s.pos!=="KP").map(s=>s.player);
     const e=careerPool[xi[0].n];e.attrs.ved=250;e.attrs.passz=250;S.skills[xi[0].n]=[];
     S.genRoles={throw:xi[0].n};const b=buildMatchSnapshot().defMult;
