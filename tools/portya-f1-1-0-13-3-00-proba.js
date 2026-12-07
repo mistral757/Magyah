@@ -74,6 +74,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   await p.evaluate(()=>{const b=document.getElementById("ptyTervKesz");if(b)b.click();});await p.waitForTimeout(400);
   /* 1.0.13.3.01-tól a futam drafttal indul: mindig az első (sima) lapot választjuk */
   await p.evaluate(()=>{for(let k=0;k<20&&portyaDraftFut();k++)document.querySelector('#portyaBody [data-ptylap="0"]').click();});
+  await p.evaluate(()=>{const b=document.getElementById("ptyArcKihagy");if(b)b.click();});   /* 1.0.13.3.06-tól: az arculat-lépés */
   await p.waitForTimeout(1500);
   /* 1.0.13.3.02-től az út egy térkép: 5 sor + boss (A Betonfal vagy A Fekete Pók) */
   const f=await p.evaluate(()=>({hit:S.futam.hit,n:S.futam.terkep.sorok.length+1,boss:S.futam.terkep.boss.t,bossNev:portyaEllNev(S.futam.terkep.boss),
@@ -148,6 +149,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   /* 1.0.13.3.04-től a draft előtt a haditerv jön: az alapbeállítással tovább */
   await p.evaluate(()=>{const b=document.getElementById("ptyTervKesz");if(b)b.click();});await p.waitForTimeout(400);
   await p.evaluate(()=>{for(let k=0;k<20&&portyaDraftFut();k++)document.querySelector('#portyaBody [data-ptylap="0"]').click();});
+  await p.evaluate(()=>{const b=document.getElementById("ptyArcKihagy");if(b)b.click();});   /* 1.0.13.3.06-tól: az arculat-lépés */
   await p.waitForTimeout(800);
   const u=await p.evaluate(()=>({hit:S.futam.hit,i:S.futam.poz.sor,all:S.futam.allapot,meccs:S.futam.stat.meccs}));
   ok(u0==="terv"&&u.hit===10&&u.i===-1&&u.all==="fut"&&u.meccs===0,"6. az „Új portya\" tiszta futamot indít (drafttal)",{u0,u});

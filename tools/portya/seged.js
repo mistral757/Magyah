@@ -5,6 +5,7 @@ module.exports=function(){
     const F=S.futam;
     for(let k=0;k<80&&F.allapot==="fut";k++){
       if(F.fazis==="meccs")return portyaNode();
+      if(F.fazis==="arculat"){portyaArculatKihagy();continue;}   /* 1.0.13.3.06-tól a draft után */
       if(F.fazis==="terkep"){const el=portyaElerheto(F);
         const m=el.find(x=>{const t=portyaTNode(F,x.sor,x.j).t;return t==="meccs"||t==="boss";})||el[0];
         portyaLep(m.sor,m.j);continue;}

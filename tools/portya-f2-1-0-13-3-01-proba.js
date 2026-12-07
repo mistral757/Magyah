@@ -80,6 +80,7 @@ const KEP=process.env.KEP||"";
 
   /* --- 5. a draft vége --- */
   await p.evaluate(()=>{for(let k=0;k<20&&portyaDraftFut();k++)document.querySelector('#portyaBody [data-ptylap="0"]').click();});
+  await p.evaluate(()=>{const b=document.getElementById("ptyArcKihagy");if(b)b.click();});   /* 1.0.13.3.06-tól: az arculat-lépés */
   await p.waitForTimeout(1200);
   const v=await p.evaluate(()=>{const F=S.futam;const xi=slots.filter(s=>s&&s.player);
     const best=Math.max(...xi.map(s=>s.player.ovr));
