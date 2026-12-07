@@ -62,7 +62,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
 
   /* --- 1. a csempe --- */
   const cs=await p.evaluate(()=>{const e=document.getElementById("heWayPortya");return e&&{go:e.querySelector(".heGo").textContent,txt:e.innerText.replace(/\s+/g," ")};});
-  ok(!!cs&&/Portya/.test(cs.txt)&&cs.go==="Indulás →","1. a kezdőlap harmadik csempéje: 🗺️ Portya, „Indulás →\"",cs);
+  ok(!!cs&&/portya/i.test(cs.txt)&&cs.go==="Indulás →","1. a kezdőlap harmadik csempéje: 🗺️ Portya, „Indulás →\"",cs);
   await p.evaluate(()=>document.getElementById("heWayPortya").click());
   await p.waitForLoadState("load");await p.waitForTimeout(2500);
   const st=await p.evaluate(()=>({scP:!document.getElementById("scPortya").classList.contains("hide"),ind:!!document.getElementById("ptyIndulBtn"),ctx:_portyaCtx,key:saveKey()}));

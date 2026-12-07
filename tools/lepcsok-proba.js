@@ -667,7 +667,7 @@ const {spawn}=require('child_process');
   ok("üdvözlő: a karrier csak UTÁNA indul", out.udvozlo.karrier_meg_nem_indult&&out.udvozlo.bezarult);
   ok("üdvözlő: a lépcsőn a hagyományos útra visz", out.udvozlo.ut.length===1&&out.udvozlo.ut[0]==="pyr");
   ok("üdvözlő: másodszor már nem jön elő", out.udvozlo.masodszor_nincs_ablak&&out.udvozlo.masodszor_ut[0]==="pyr");
-  ok("kezdőlap: a lépcsőn nincs útválasztó", out.utvalaszto_0.szakasz_rejtve);
+  ok("kezdőlap: 1.0.13.5.02-től a lépcsőn is látszik az útválasztó (Portya, 1v1)", !out.utvalaszto_0.szakasz_rejtve);
   ok("kezdőlap: a dinamikus mindkét belépőn zárva", out.utvalaszto_0.dyn_tiltva&&out.utvalaszto_0.modelap_dyn_tiltva);
   [1,2,3].forEach(n=>{
     const L=out.lepcsok[n],V=VART[n];
