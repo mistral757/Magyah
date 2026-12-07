@@ -1,7 +1,139 @@
 # 🐞 Fejlesztői jegyzetek
 
-114 jegyzet · a legújabb elöl.
+126 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxdu662kf2nw — Tanítás: rossz helyre visz / nem nyitja ki, amit kéne (menü, csoport, lap) · normál
+
+- **Mikor:** 2026-12-07T22:22:43.772Z · v1.0.13.6.01
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Ereklye összeolvasztás elég érthetetlenül működik. Legyen látványos, érthető, befogadható. Max ereklyeszám legyen 10
+
+---
+
+## jmxdu2pq05c3d — Felület: elcsúszik, egymásra lóg, kilóg a képből, takar · normál
+
+- **Mikor:** 2026-12-07T22:20:02.616Z · v1.0.13.6.01
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Csapatstílus képesség választásnál amikor rányomsz valamelyikre, az csak nyissa le, és magyarázza el, pontosan mi lesz a hatása
+
+---
+
+## jmxdtz7q02e7w — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-07T22:17:19.320Z · v1.0.13.6.01
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Animációknál az ellenfél játékosok is mindig a konkrét csapatból legyenek megfelelő poszt szerint kivéve, beillesztve az animációba, akkor is amikor a mi csapatunk támadó jelenete van
+
+---
+
+## jmxdtqectjgv0 — Új funkció / rendszer · normál
+
+- **Mikor:** 2026-12-07T22:10:28.013Z · v1.0.13.6.01
+- **Hol:** Pálya + Meccs › 🎨 Kinézet — Etyityike Hugó › 🧑‍🎨 Az ellenfél játékosai — Májpocsolya eFCé
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim · ablakok: fedModal („🎨 Kinézet — Etyityike Hugó”), mezModal („🧑‍🎨 Az ellenfél játékosai — Májpocsolya eFCé”)
+
+> Arcszőrzet szint lehessen külön beállítani a játékos kinézet customizációnál. Plusz szutykos stylist módban amikor az ellenfél játékosait meccs előtt customizálod, lehessen a nevüket is customizálni
+
+---
+
+## jmxdtna6f48wy — Tanítás: rossz helyre visz / nem nyitja ki, amit kéne (menü, csoport, lap) · normál
+
+- **Mikor:** 2026-12-07T22:08:02.631Z · v1.0.13.6.01
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Az átigazolási eseményeknél ne valakik helyére jöjjenek az új igazolások, hanem csak simán be a csapatba. És legyen ugyanaz az animációja, mint a sima átigazolási eseménynek. A félkarú rablós játékgépes cucc.
+
+---
+
+## jmxdthftnexd5 — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-07T22:03:30.011Z · v1.0.13.6.01
+- **Hol:** Pálya + Meccs › LABIRINTUS KUPÁJA!
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim · ablakok: championModal („LABIRINTUS KUPÁJA!”)
+
+> Labirintus kupagyőzelem animáció csak a teljes portya legvégén legyen és az legyen a címe, hogy sikeres portya. És odaillő legyen az animáció is. Hangulatos portyázós recap Vidi hangulatú ugyanúgy statokkal.
+
+---
+
+## jmxdtcgq74rjj — Új animáció / jelenet / ünneplés · normál
+
+- **Mikor:** 2026-12-07T21:59:37.903Z · v1.0.13.6.01
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Sebészi passz skillnek nincs animációja
+
+---
+
+## jmxdt9njl82ik — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-07T21:57:26.769Z · v1.0.13.6.01
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Menőbbek lennének az animációk, ha a kapusok alapvetően 90%ban mindig arra vetődnének, amerre a labda repül, csak gólnál nem érnék el, vagy lekésnének róla
+
+---
+
+## jmxdt2xwzgftt — Felület: elcsúszik, egymásra lóg, kilóg a képből, takar · normál
+
+- **Mikor:** 2026-12-07T21:52:13.619Z · v1.0.13.6.01
+- **Hol:** Pálya + Meccs › 🎽 Az ellenfél meze — Királyi Gárdonyi
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim · ablakok: mezModal („🎽 Az ellenfél meze — Királyi Gárdonyi”)
+
+> Portyázók módban a görgetés mindig rossz helyre visz a döntések után. Folyton görgetni kell fel alá. Az ide megyek gomb ne ott felül legyen, hanem alul. És a görgetés igazából elsősorban alulra kell hozzon mindig.
+
+---
+
+## jmxdsv69u2uhi — Nincs értesítés, vagy késve jön (szakasz vége, nyitás, jutalom) · normál
+
+- **Mikor:** 2026-12-07T21:46:11.202Z · v1.0.13.6.01
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Nem kell edzésterv értesítés portyázók módban
+
+---
+
+## jmxdsi6bjkwyg — Tanítás: rossz helyre visz / nem nyitja ki, amit kéne (menü, csoport, lap) · normál
+
+- **Mikor:** 2026-12-07T21:36:04.735Z · v1.0.13.6.01
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> A draft játékosai nekem nagyon egyféléknek tűnnek... Mi lehet az oka?
+
+---
+
+## jmxdshq0q7m80 — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-07T21:35:43.610Z · v1.0.13.6.01
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> A draft animációban vannak kis glitchek.
 
 ---
 
