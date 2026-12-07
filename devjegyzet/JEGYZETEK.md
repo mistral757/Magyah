@@ -1,7 +1,107 @@
 # 🐞 Fejlesztői jegyzetek
 
-98 jegyzet · a legújabb elöl.
+107 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxd0nby9lcdt — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-07T08:36:16.065Z · v1.0.13.3.02
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 960×600 · téma: reflektor · képernyők: scPortya
+
+> A skillek is a portya elején már meg kellene jelenjenek valahogy, kémiák, stb. A csapatstílust is valahogy bele kéne vonni már ilyenkor.
+
+---
+
+## jmxd0lw9ti0tf — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-07T08:35:09.089Z · v1.0.13.3.02
+- **Hol:** Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 960×600 · téma: reflektor · képernyők: scSim
+
+> Béna, hogy az ellenfélnek minden meccsen ugyanúgy néz ki a meze... Legyen már az, ami az adatbázisban a meze az adott csapatnak...
+
+---
+
+## jmxd0k1ks38i7 — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-07T08:33:42.652Z · v1.0.13.3.02
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 960×600 · téma: reflektor · képernyők: scPortya
+
+> Edzőtábornál nem tudom mi alapján döntsek, kit fejlesszek, mert nem látom a csapatomat, nem látom ki hanyas, stb. 
+> Az egész élményből hiányzik az, hogy lássam, mi ez a csapat, ami létrejött. És amúgy nagyon gagyi élmény így, hogy full ismeretlen játékosok vannak. Fun-abb lenne, ha közepesen jó és nagyon jó és legendás játékosok között menne a draftnál a húzás. De az valahogy sokkal izgalmasabb kellene legyen. A draft halál unalmas jelenleg.
+
+---
+
+## jmxd0gmtc7gb9 — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-07T08:31:03.552Z · v1.0.13.3.02
+- **Hol:** Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 960×600 · téma: reflektor · képernyők: scSim
+
+> Egyelőre semmi fun nincs ebben a játékmódban, mert a draft sokkal uncsibb, mint a sima draft, utána semmilyen erőfeszítés nem kell ahhoz, hogy a meccset megnyerd. Nem von be a játékmód egyből, hogy na ez most milyen izgi lesz...
+
+---
+
+## jmxd0fb5p7rzp — Felület: elcsúszik, egymásra lóg, kilóg a képből, takar · normál
+
+- **Mikor:** 2026-12-07T08:30:01.789Z · v1.0.13.3.02
+- **Hol:** Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 960×600 · téma: reflektor · képernyők: scSim
+
+> Az új nagy HUB gomb PC-n fekvő módban eltakarja a meccstempó-állító gombot.
+
+---
+
+## jmxd09s9y2thc — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-07T08:25:44.038Z · v1.0.13.3.02
+- **Hol:** Panel › 🛡️ A klub arculata
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 960×600 · téma: reflektor · képernyők: scWindow
+
+> Nem lehetett csapatnevet választani. A portya elején kéne máris a draft után bedobni a játékos számára az ötletet, hogy készítse el a klub arculatot gyorsan, ha akarja. Ja és itt lehetnének menő presetek, hogy gyorsabban lehessen végezni. VÁlasztasz két főszínt, és annak a segítségével megnézed a 10 presetet, amik elég menők ahhoz, hogy ne akarj részletesen belemenni.
+
+---
+
+## jmxd06amqc2s4 — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-07T08:23:01.202Z · v1.0.13.3.02
+- **Hol:** Pálya + HUB › ☰ Menü › Taktika
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 960×600 · téma: reflektor · képernyők: scPitch, scHub · ablakok: hubTacticsPicker („Taktika”)
+
+> Nem lehetett felállást választani a portya draft elején. És nem volt elmondva, mi történik. Többet kéne beszélni arról, mi után mi jön, mi történik éppen. PErsze nem kell túlbeszélni, de azért lehessen felfogni, mi van.
+
+---
+
+## jmxd05aysar1w — Menü / navigáció: rossz helyre visz, nem nyílik, beragad · normál
+
+- **Mikor:** 2026-12-07T08:22:14.980Z · v1.0.13.3.02
+- **Hol:** Pálya + HUB › ☰ Menü › Taktika
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 960×600 · téma: reflektor · képernyők: scPitch, scHub · ablakok: hubTacticsPicker („Taktika”)
+
+> Fura ez, hogy összerakod a csapatod ebből a draftból és aztán nem igazán hív be magához a menü, ahol a csapatodat tudod kezelni. Nincs taktikánk, mert nincs edzőnk, de ez is fura így. Szerintem azt is valahogy bele kéne tenni a draft mechanikába, hogy milyen taktikával akarsz játszani, mindegyiknek pro és kontrái ott kellene legyenek és valamilyen módon arról is lehetne dönteni, hogy milyen taktika ismertséggel induljon a csapat, ennek is kellene legyen + és - ára attól függően milyen erőset választasz. És itt valahogy máshogy kéne működjön a taktika...
+
+---
+
+## jmxd00f514trt — Felület: nem látszik / nem működik egy gomb, rossz helyen van · normál
+
+- **Mikor:** 2026-12-07T08:18:27.109Z · v1.0.13.3.02
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 960×600 · téma: reflektor · képernyők: scPortya
+
+> Nagyon sokszor kell rányomni a foci ikonra, mire felfogja, hogy azt akarom választani. Fura...
 
 ---
 
