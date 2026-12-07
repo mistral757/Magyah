@@ -1,7 +1,40 @@
 # 🐞 Fejlesztői jegyzetek
 
-111 jegyzet · a legújabb elöl.
+114 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxdjj05obhnb — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-07T17:24:46.860Z · v1.0.13.5.01
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> 1. fordulós hiba, szólj a fejlesztőnek üzenettel a kiállítás után
+
+---
+
+## jmxdii6u5ghnv — Új funkció / rendszer · normál
+
+- **Mikor:** 2026-12-07T16:56:09.245Z · v1.0.13.5.01
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> A labirintus nézetnél ha rányomok bármelyik későbbi, még szürke ikonra, akkor jelezze ki, ott mi várható potenciálisan. Legyen ott a neve, hogy az mi, és hogy mi a pro és contra ha arra mész.
+
+---
+
+## jmxdiaiv9ei27 — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-07T16:50:11.589Z · v1.0.13.5.01
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Sargalapos animáció nem jó. A bírónak harmadik keze lett és a szabálytalanságot elszenvedő játékos arcára áll rá
 
 ---
 
