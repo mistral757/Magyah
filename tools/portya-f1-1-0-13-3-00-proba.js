@@ -70,6 +70,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
 
   /* --- 2. az indulás --- */
   await p.evaluate(()=>document.getElementById("ptyIndulBtn").click());await p.waitForTimeout(1500);
+  /* 1.0.13.3.04-től a draft előtt a haditerv jön: az alapbeállítással tovább */
+  await p.evaluate(()=>{const b=document.getElementById("ptyTervKesz");if(b)b.click();});await p.waitForTimeout(400);
   /* 1.0.13.3.01-tól a futam drafttal indul: mindig az első (sima) lapot választjuk */
   await p.evaluate(()=>{for(let k=0;k<20&&portyaDraftFut();k++)document.querySelector('#portyaBody [data-ptylap="0"]').click();});
   await p.waitForTimeout(1500);
@@ -96,7 +98,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   for(let i=0;i<150;i++){await p.waitForTimeout(400);
     const r=await p.evaluate(()=>({pl:S.playing,scP:!document.getElementById("scPortya").classList.contains("hide")}));
     if(r.scP&&!r.pl){vissza=true;break;}
-    if(r.pl)continue;
+    /* 1.0.13.3.04-től a félidőben az öltözői beszéd vár döntésre */
+    if(r.pl){await p.evaluate(()=>{const b=document.querySelector('#ptyFelido [data-ptyfel="terv"]');if(b)b.click();});continue;}
     /* a jutalom-képesség: az első jelölt; az ablakok: a továbblépő gomb */
     await p.evaluate(()=>{
       const w=document.getElementById("skillAssignWrap"),sc=document.getElementById("scSkill");
@@ -142,10 +145,12 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   ok(g.all==="gyozelem"&&g.uj&&g.haza,"6. a boss legyőzése: győzelem, vége-képernyő",g);
   await p.evaluate(()=>document.getElementById("ptyUjBtn").click());await p.waitForTimeout(1500);
   const u0=await p.evaluate(()=>S.futam.allapot);
+  /* 1.0.13.3.04-től a draft előtt a haditerv jön: az alapbeállítással tovább */
+  await p.evaluate(()=>{const b=document.getElementById("ptyTervKesz");if(b)b.click();});await p.waitForTimeout(400);
   await p.evaluate(()=>{for(let k=0;k<20&&portyaDraftFut();k++)document.querySelector('#portyaBody [data-ptylap="0"]').click();});
   await p.waitForTimeout(800);
   const u=await p.evaluate(()=>({hit:S.futam.hit,i:S.futam.poz.sor,all:S.futam.allapot,meccs:S.futam.stat.meccs}));
-  ok(u0==="draft"&&u.hit===10&&u.i===-1&&u.all==="fut"&&u.meccs===0,"6. az „Új portya\" tiszta futamot indít (drafttal)",{u0,u});
+  ok(u0==="terv"&&u.hit===10&&u.i===-1&&u.all==="fut"&&u.meccs===0,"6. az „Új portya\" tiszta futamot indít (drafttal)",{u0,u});
   const bu=await p.evaluate(()=>{const F=S.futam;ptyKovMeccs();F.hit=2;F.kegyelem=0;portyaEredmeny(0,1);portyaKepernyo();
     return {all:F.allapot,hit:F.hit,uj:!!document.getElementById("ptyUjBtn")};});
   ok(bu.all==="bukas"&&bu.hit===0&&bu.uj,"6. 0 Hit: bukás, vége-képernyő",bu);

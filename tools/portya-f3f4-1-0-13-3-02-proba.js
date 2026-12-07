@@ -66,19 +66,19 @@ const KEP=process.env.KEP||"";
         _ptyF2={tag:null};}
       return {elott:o1/n,utan:o2/n,a2:a2/n};};
     const kontroll=(()=>{let o1=0,o2=0,a2=0,n=4000;for(let k=0;k<n;k++)for(let b=0;b<18;b++){const x=pois(1.6/18),y=pois(1.2/18);if(b*5<60)o1+=x;else o2+=x;if(b*5>=45)a2+=y;}return {elott:o1/n,utan:o2/n,a2:a2/n};})();
-    const orig=B.boss;
+    const orig=B.boss,origSt=B.stilus;B.stilus=null;   /* 1.0.13.3.04-től: a mechanika a stílus-párosítás nélkül */
     B.boss="betonfal";const bf=ar(B,{fix:1});
     B.boss="feketepok";const fp=ar(B,{fix:1});
     B.boss="betonfal";const f2=ar(B,{vezet:1,fix:1});
-    B.boss=orig;
+    B.boss=orig;B.stilus=origSt;
     /* az elit átkai: közvetlen szorzók */
     const E={sor:1,j:0,t:"elit",ovr:72,nev:"X (1)",id:"t"};F.terkep.sorok[1][0]=Object.assign(F.terkep.sorok[1][0],{});
-    const N1=F.terkep.sorok[1][0],regi={t:N1.t,atok:N1.atok,nev:N1.nev,ovr:N1.ovr};
-    Object.assign(N1,{t:"elit",nev:N1.nev||"Real Madrid CF (2001/02)",ovr:72});allit(N1);
+    const N1=F.terkep.sorok[1][0],regi={t:N1.t,atok:N1.atok,nev:N1.nev,ovr:N1.ovr,stilus:N1.stilus};
+    Object.assign(N1,{t:"elit",nev:N1.nev||"Real Madrid CF (2001/02)",ovr:72,stilus:null});allit(N1);   /* 1.0.13.3.04-től: a stílus-párosítás nélkül */
     const at={};
     for(const a of ["sar","villamrajt","faradt","busz"]){N1.atok=a;
       at[a]={own10:portyaPercMul("own",10,0,0),opp10:portyaPercMul("opp",10,0,0),own75:portyaPercMul("own",75,0,0),opp30:portyaPercMul("opp",30,0,0),ownHatrany:portyaPercMul("own",30,0,1)};}
-    Object.assign(N1,regi);F.fazis="terkep";F.poz={sor:-1,j:-1};
+    Object.assign(N1,regi,{stilus:regi.stilus});F.fazis="terkep";F.poz={sor:-1,j:-1};
     return {kontroll,bf,fp,f2,at};});
   const r=(a,b)=>Math.round(a/b*100)/100;
   ok(Math.abs(r(m.bf.elott,m.kontroll.elott)-0.55)<0.06&&Math.abs(r(m.bf.utan,m.kontroll.utan)-1)<0.08,"2. a Betonfal: a 60. percig ~0,55× saját gól, utána ~1×",{elott:r(m.bf.elott,m.kontroll.elott),utan:r(m.bf.utan,m.kontroll.utan)});
@@ -89,7 +89,7 @@ const KEP=process.env.KEP||"";
 
   /* --- 4. ereklyék --- */
   const e=await p.evaluate(()=>{const F=S.futam,o={};
-    const N=ptyKovMeccs();F.ereklyek=[];o.alap=[portyaPercMul("own",30,0,0),portyaPercMul("opp",30,0,0)];
+    const N=ptyKovMeccs();N.stilus=null;F.ereklyek=[];o.alap=[portyaPercMul("own",30,0,0),portyaPercMul("opp",30,0,0)];
     F.ereklyek=["legmez"];o.legmez=[portyaPercMul("own",30,0,0),portyaPercMul("opp",30,0,0)].map(x=>Math.round(x/1*1000)/1000);
     /* 8 hely: 8 ereklye, a 9. az elengedőbe visz */
     F.ereklyek=[];["kesztyu","cipo","bemondo","villamkezd","persely","hajra","keverogep","faklya"].forEach(k=>portyaEreklyeKap(k,"meccs"));

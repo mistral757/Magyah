@@ -41,6 +41,8 @@ const KEP=process.env.KEP||"";
   const o2=await p.evaluate(()=>({on:document.querySelector('#portyaBody .ptyOsztB.on').dataset.ptyoszt,ind:!!document.getElementById("ptyIndulBtn")}));
   ok(o2.on==="beton"&&o2.ind,"1. a Beton kijelölhető, az Indulás megmarad",o2);
   await p.evaluate(()=>document.getElementById("ptyIndulBtn").click());await p.waitForTimeout(1500);
+  /* 1.0.13.3.04-től a draft előtt a haditerv jön: az alapbeállítással tovább */
+  await p.evaluate(()=>{const b=document.getElementById("ptyTervKesz");if(b)b.click();});await p.waitForTimeout(400);
 
   /* --- 2. a draft --- */
   const d=await p.evaluate(()=>{const F=S.futam,D=F.draft,L=D.lapok;
@@ -103,9 +105,9 @@ const KEP=process.env.KEP||"";
   if(KEP)await p.screenshot({path:path.join(KEP,"ut.png")});
 
   /* --- 7. determinizmus --- */
-  const det=await p.evaluate(()=>{portyaUjFutam({osztaly:"villam",mag:4242});const a=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
-    portyaUjFutam({osztaly:"villam",mag:4242});const b=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
-    portyaUjFutam({osztaly:"villam",mag:4243});const c=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
+  const det=await p.evaluate(()=>{portyaUjFutam({osztaly:"villam",mag:4242});portyaTervKesz();const a=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
+    portyaUjFutam({osztaly:"villam",mag:4242});portyaTervKesz();const b=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
+    portyaUjFutam({osztaly:"villam",mag:4243});portyaTervKesz();const c=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
     return {egyezik:JSON.stringify(a)===JSON.stringify(b),mas:JSON.stringify(a)!==JSON.stringify(c)};});
   ok(det.egyezik&&det.mas,"7. ugyanaz a mag → ugyanazok a lapok, más mag → mások",det);
 
