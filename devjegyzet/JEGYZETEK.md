@@ -1,7 +1,54 @@
 # 🐞 Fejlesztői jegyzetek
 
-107 jegyzet · a legújabb elöl.
+111 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxdgmx93kk1a — Nehézség / egyensúly: túl könnyű vagy túl nehéz · normál
+
+- **Mikor:** 2026-12-07T16:03:50.871Z · v1.0.13.3.08
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Könnyed módban portyázok. Első bossz a taktikám miatt egyből szinte verhetetlen... Itt még ez nem kéne, hogy így legyen.
+
+---
+
+## jmxdgbgj5elqg — Felület: nem látszik / nem működik egy gomb, rossz helyen van · normál
+
+- **Mikor:** 2026-12-07T15:54:55.985Z · v1.0.13.3.08
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Kéne a portya minden nézetébe a felállás is latszódjon. Az a lényeg! És nagyon menő lett az a verziója a felállás kinézetnek, amilyen a draft alatt volt a portya módban. Azt örökítsük mindehova.
+
+---
+
+## jmxdg6aq51jp3 — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-07T15:50:55.181Z · v1.0.13.3.08
+- **Hol:** ?
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: —
+
+> Kezdőlapon mentések között legyen ott a portya mentés is, ne csak a karrierek. Azt is lehessen onnan visszatölteni. 
+> A felülről lefelé húzós mozdulattal frissítés a kezdőlapon nagyon agresszív. Gyakorlatilag ha legörgetek és vissza fel akarok görgetni, akkor azt nem lehet megcsinálni frissítés nélkül. Legyen a klasszik minden alkalmazásban ismert kézmozdulatra bekötve a frissítés. 
+> A játékból most nagyon agresszívan nem enged ki a rendszer, alulról ha felhúzom, akkor rögtön visszaugrik teljes kijelzőre. Ezt szüntessük meg. Úgyis ott van a vissza a teljes kijelzőre gomb. 
+> És a két út a kezdőrúgásig kezdőlap szöveg már nem jó, mert három út van
+
+---
+
+## jmxddd1u354cj — Új funkció / rendszer · normál
+
+- **Mikor:** 2026-12-07T14:32:11.403Z · v1.0.13.3.08
+- **Hol:** Pálya + HUB › ☰ Menü › 🎽 Csapatszerepek
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub · ablakok: hubRolesPicker („🎽 Csapatszerepek”)
+
+> A csapatszerepeknél az alapbeállítás legyen az automatikus minden játékmódban. (Csapatstílus szerepekre nem vonatkozik)
 
 ---
 
