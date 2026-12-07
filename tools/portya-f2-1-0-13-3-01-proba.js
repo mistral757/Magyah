@@ -41,6 +41,8 @@ const KEP=process.env.KEP||"";
   const o2=await p.evaluate(()=>({on:document.querySelector('#portyaBody .ptyOsztB.on').dataset.ptyoszt,ind:!!document.getElementById("ptyIndulBtn")}));
   ok(o2.on==="beton"&&o2.ind,"1. a Beton kijelölhető, az Indulás megmarad",o2);
   await p.evaluate(()=>document.getElementById("ptyIndulBtn").click());await p.waitForTimeout(1500);
+  /* 1.0.13.3.04-től a draft előtt a haditerv jön: az alapbeállítással tovább */
+  await p.evaluate(()=>{const b=document.getElementById("ptyTervKesz");if(b)b.click();});await p.waitForTimeout(400);
 
   /* --- 2. a draft --- */
   const d=await p.evaluate(()=>{const F=S.futam,D=F.draft,L=D.lapok;
@@ -78,6 +80,7 @@ const KEP=process.env.KEP||"";
 
   /* --- 5. a draft vége --- */
   await p.evaluate(()=>{for(let k=0;k<20&&portyaDraftFut();k++)document.querySelector('#portyaBody [data-ptylap="0"]').click();});
+  await p.evaluate(()=>{const b=document.getElementById("ptyArcKihagy");if(b)b.click();});   /* 1.0.13.3.06-tól: az arculat-lépés */
   await p.waitForTimeout(1200);
   const v=await p.evaluate(()=>{const F=S.futam;const xi=slots.filter(s=>s&&s.player);
     const best=Math.max(...xi.map(s=>s.player.ovr));
@@ -91,7 +94,10 @@ const KEP=process.env.KEP||"";
   ok(v.kap,"5. a kapitány a kezdők legjobbja");
   /* 1.0.13.3.02-től: térkép; az 1. sor 74 − 4 = 70, a boss 74 − 2,5 = 71,5 */
   const bossOvr=v.ut[v.ut.length-1];
-  ok(v.alap===74&&bossOvr[0]==="boss"&&bossOvr[1]===71.5&&v.ut[0][1]===70&&v.hit===6,"5. az út rögzített alapon (1. sor 70, boss 71,5), a Hit a csábítók után 6",v.ut);
+  /* 1.0.13.3.07-től célréses alap: a keret meccsereje − a fokozat célrése; az 1. sor alap − 1,5, a boss alap + 0,5 */
+  const AL=await p.evaluate(()=>Math.round((S.futam.keretEro-nfCel(S.futam.nf,1))*10)/10);
+  const r1=x=>Math.round(x*10)/10;
+  ok(v.alap===AL&&bossOvr[0]==="boss"&&bossOvr[1]===r1(AL+0.5)&&v.ut[0][1]===r1(AL-1.5)&&v.hit===6,"5. az út a célréses alapon (keret − célrés; 1. sor −1,5, boss +0,5), a Hit a csábítók után 6",{AL,ut:v.ut});
 
   /* --- 6. az osztály hatása és a fejléc --- */
   const h=await p.evaluate(()=>{const MS=buildMatchSnapshot();
@@ -103,9 +109,9 @@ const KEP=process.env.KEP||"";
   if(KEP)await p.screenshot({path:path.join(KEP,"ut.png")});
 
   /* --- 7. determinizmus --- */
-  const det=await p.evaluate(()=>{portyaUjFutam({osztaly:"villam",mag:4242});const a=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
-    portyaUjFutam({osztaly:"villam",mag:4242});const b=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
-    portyaUjFutam({osztaly:"villam",mag:4243});const c=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
+  const det=await p.evaluate(()=>{portyaUjFutam({osztaly:"villam",mag:4242});portyaTervKesz();const a=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
+    portyaUjFutam({osztaly:"villam",mag:4242});portyaTervKesz();const b=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
+    portyaUjFutam({osztaly:"villam",mag:4243});portyaTervKesz();const c=S.futam.draft.lapok.map(x=>x.n+":"+x.r);
     return {egyezik:JSON.stringify(a)===JSON.stringify(b),mas:JSON.stringify(a)!==JSON.stringify(c)};});
   ok(det.egyezik&&det.mas,"7. ugyanaz a mag → ugyanazok a lapok, más mag → mások",det);
 

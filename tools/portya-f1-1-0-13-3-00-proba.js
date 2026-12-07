@@ -70,8 +70,11 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
 
   /* --- 2. az indulás --- */
   await p.evaluate(()=>document.getElementById("ptyIndulBtn").click());await p.waitForTimeout(1500);
+  /* 1.0.13.3.04-től a draft előtt a haditerv jön: az alapbeállítással tovább */
+  await p.evaluate(()=>{const b=document.getElementById("ptyTervKesz");if(b)b.click();});await p.waitForTimeout(400);
   /* 1.0.13.3.01-tól a futam drafttal indul: mindig az első (sima) lapot választjuk */
   await p.evaluate(()=>{for(let k=0;k<20&&portyaDraftFut();k++)document.querySelector('#portyaBody [data-ptylap="0"]').click();});
+  await p.evaluate(()=>{const b=document.getElementById("ptyArcKihagy");if(b)b.click();});   /* 1.0.13.3.06-tól: az arculat-lépés */
   await p.waitForTimeout(1500);
   /* 1.0.13.3.02-től az út egy térkép: 5 sor + boss (A Betonfal vagy A Fekete Pók) */
   const f=await p.evaluate(()=>({hit:S.futam.hit,n:S.futam.terkep.sorok.length+1,boss:S.futam.terkep.boss.t,bossNev:portyaEllNev(S.futam.terkep.boss),
@@ -79,7 +82,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     karrierKepernyo:["scScout","scHub","scWindow","scDraft","scModeSelect","scSim"].filter(id=>{const e=document.getElementById(id);return e&&!e.classList.contains("hide");}),
     scP:!document.getElementById("scPortya").classList.contains("hide"),idx:S.idx}));
   ok(f.hit===10&&f.n===6&&f.boss==="boss"&&f.kezdo===11&&f.cserek>=5,"2. 10 Hit, a térkép 5 sor + boss, 11 kezdő + cserék",f);
-  ok(f.bossNev==="A Betonfal - Nemzetközi Milánóiak 1964/65"||/^A Fekete Pók - .+ 1962\/63$/.test(f.bossNev),"2. a boss neve: „becenév - klub idény\" (A Betonfal vagy A Fekete Pók)",f.bossNev);
+  /* 1.0.13.3.08-tól az 1. emelet bossa három közül jön (Lisszabon, Csoda, Fekete Pók) */
+  ok(/^(A Lisszaboni Oroszlánok|A Csoda|A Fekete Pók) - .+ \d{4}\/\d{2}$/.test(f.bossNev),"2. a boss neve: „becenév - klub idény\" (az 1. emelet bossai közül)",f.bossNev);
   ok(f.scP&&f.karrierKepernyo.length===0,"2. csak a Portya-képernyő látszik",f.karrierKepernyo);
 
   /* --- 3. egy valódi meccs --- */
@@ -96,7 +100,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   for(let i=0;i<150;i++){await p.waitForTimeout(400);
     const r=await p.evaluate(()=>({pl:S.playing,scP:!document.getElementById("scPortya").classList.contains("hide")}));
     if(r.scP&&!r.pl){vissza=true;break;}
-    if(r.pl)continue;
+    /* 1.0.13.3.04-től a félidőben az öltözői beszéd vár döntésre */
+    if(r.pl){await p.evaluate(()=>{const b=document.querySelector('#ptyFelido [data-ptyfel="terv"]');if(b)b.click();});continue;}
     /* a jutalom-képesség: az első jelölt; az ablakok: a továbblépő gomb */
     await p.evaluate(()=>{
       const w=document.getElementById("skillAssignWrap"),sc=document.getElementById("scSkill");
@@ -132,20 +137,23 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
 
   /* --- 6. a boss-visszavágó, a győzelem, a bukás --- */
   const g=await p.evaluate(()=>{
-    const F=S.futam;ptyKovMeccs();const id2=mMeccsId();const B=ptyBosshoz();
+    const F=S.futam;ptyKovMeccs();const id2=mMeccsId();const B=ptyVegsohoz();   /* 1.0.13.3.08-tól három emelet: a végső bossig */
     portyaEredmeny(1,1);const vv={i:F.poz.sor,boss:B&&B.t,all:F.allapot,vv:F.utolso.visszavago,hit:F.hit};
     portyaEredmeny(3,0);portyaKepernyo();
     return {vv,id2,all:F.allapot,uj:!!document.getElementById("ptyUjBtn"),haza:!!document.getElementById("ptyHazaBtn"),
       txt:document.getElementById("portyaBody").innerText.replace(/\s+/g," ").slice(0,160)};});
   ok(g.id2!==ms0.id&&/\|f\d+\.\d-\d\.0$/.test(g.id2),"3. a meccsazonosító csomópontonként más",{elso:ms0.id,masodik:g.id2});
-  ok(g.vv.i===5&&g.vv.boss==="boss"&&g.vv.all==="fut"&&g.vv.vv===true,"6. boss elleni döntetlen: visszavágó, nincs léptetés",g.vv);
+  ok(g.vv.i===6&&g.vv.boss==="boss"&&g.vv.all==="fut"&&g.vv.vv===true,"6. boss elleni döntetlen: visszavágó, nincs léptetés",g.vv);
   ok(g.all==="gyozelem"&&g.uj&&g.haza,"6. a boss legyőzése: győzelem, vége-képernyő",g);
   await p.evaluate(()=>document.getElementById("ptyUjBtn").click());await p.waitForTimeout(1500);
   const u0=await p.evaluate(()=>S.futam.allapot);
+  /* 1.0.13.3.04-től a draft előtt a haditerv jön: az alapbeállítással tovább */
+  await p.evaluate(()=>{const b=document.getElementById("ptyTervKesz");if(b)b.click();});await p.waitForTimeout(400);
   await p.evaluate(()=>{for(let k=0;k<20&&portyaDraftFut();k++)document.querySelector('#portyaBody [data-ptylap="0"]').click();});
+  await p.evaluate(()=>{const b=document.getElementById("ptyArcKihagy");if(b)b.click();});   /* 1.0.13.3.06-tól: az arculat-lépés */
   await p.waitForTimeout(800);
   const u=await p.evaluate(()=>({hit:S.futam.hit,i:S.futam.poz.sor,all:S.futam.allapot,meccs:S.futam.stat.meccs}));
-  ok(u0==="draft"&&u.hit===10&&u.i===-1&&u.all==="fut"&&u.meccs===0,"6. az „Új portya\" tiszta futamot indít (drafttal)",{u0,u});
+  ok(u0==="terv"&&u.hit===10&&u.i===-1&&u.all==="fut"&&u.meccs===0,"6. az „Új portya\" tiszta futamot indít (drafttal)",{u0,u});
   const bu=await p.evaluate(()=>{const F=S.futam;ptyKovMeccs();F.hit=2;F.kegyelem=0;portyaEredmeny(0,1);portyaKepernyo();
     return {all:F.allapot,hit:F.hit,uj:!!document.getElementById("ptyUjBtn")};});
   ok(bu.all==="bukas"&&bu.hit===0&&bu.uj,"6. 0 Hit: bukás, vége-képernyő",bu);

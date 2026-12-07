@@ -56,6 +56,7 @@ const KEP=process.env.KEP||"";
 
   /* --- 2–3. a mechanikák, vödrönkénti szimulációval --- */
   const m=await p.evaluate(()=>{
+    const _km=portyaKemiaMul;portyaKemiaMul=()=>1;   /* 1.0.13.3.05-től a kémia is szoroz — itt kivéve, a vizsgált hatás tisztán */
     const F=S.futam;const pois=l=>{let L=Math.exp(-l),k=0,q=1;do{k++;q*=Math.random();}while(q>L);return k-1;};
     const allit=N=>{F.fazis="meccs";F.poz={sor:N.sor,j:N.j};};
     const B=F.terkep.boss;
@@ -66,19 +67,20 @@ const KEP=process.env.KEP||"";
         _ptyF2={tag:null};}
       return {elott:o1/n,utan:o2/n,a2:a2/n};};
     const kontroll=(()=>{let o1=0,o2=0,a2=0,n=4000;for(let k=0;k<n;k++)for(let b=0;b<18;b++){const x=pois(1.6/18),y=pois(1.2/18);if(b*5<60)o1+=x;else o2+=x;if(b*5>=45)a2+=y;}return {elott:o1/n,utan:o2/n,a2:a2/n};})();
-    const orig=B.boss;
+    const orig=B.boss,origSt=B.stilus;B.stilus=null;   /* 1.0.13.3.04-től: a mechanika a stílus-párosítás nélkül */
     B.boss="betonfal";const bf=ar(B,{fix:1});
     B.boss="feketepok";const fp=ar(B,{fix:1});
     B.boss="betonfal";const f2=ar(B,{vezet:1,fix:1});
-    B.boss=orig;
+    B.boss=orig;B.stilus=origSt;
     /* az elit átkai: közvetlen szorzók */
     const E={sor:1,j:0,t:"elit",ovr:72,nev:"X (1)",id:"t"};F.terkep.sorok[1][0]=Object.assign(F.terkep.sorok[1][0],{});
-    const N1=F.terkep.sorok[1][0],regi={t:N1.t,atok:N1.atok,nev:N1.nev,ovr:N1.ovr};
-    Object.assign(N1,{t:"elit",nev:N1.nev||"Real Madrid CF (2001/02)",ovr:72});allit(N1);
+    const N1=F.terkep.sorok[1][0],regi={t:N1.t,atok:N1.atok,nev:N1.nev,ovr:N1.ovr,stilus:N1.stilus};
+    Object.assign(N1,{t:"elit",nev:N1.nev||"Real Madrid CF (2001/02)",ovr:72,stilus:null});allit(N1);   /* 1.0.13.3.04-től: a stílus-párosítás nélkül */
     const at={};
     for(const a of ["sar","villamrajt","faradt","busz"]){N1.atok=a;
       at[a]={own10:portyaPercMul("own",10,0,0),opp10:portyaPercMul("opp",10,0,0),own75:portyaPercMul("own",75,0,0),opp30:portyaPercMul("opp",30,0,0),ownHatrany:portyaPercMul("own",30,0,1)};}
-    Object.assign(N1,regi);F.fazis="terkep";F.poz={sor:-1,j:-1};
+    Object.assign(N1,regi,{stilus:regi.stilus});F.fazis="terkep";F.poz={sor:-1,j:-1};
+    portyaKemiaMul=_km;
     return {kontroll,bf,fp,f2,at};});
   const r=(a,b)=>Math.round(a/b*100)/100;
   ok(Math.abs(r(m.bf.elott,m.kontroll.elott)-0.55)<0.06&&Math.abs(r(m.bf.utan,m.kontroll.utan)-1)<0.08,"2. a Betonfal: a 60. percig ~0,55× saját gól, utána ~1×",{elott:r(m.bf.elott,m.kontroll.elott),utan:r(m.bf.utan,m.kontroll.utan)});
@@ -89,7 +91,8 @@ const KEP=process.env.KEP||"";
 
   /* --- 4. ereklyék --- */
   const e=await p.evaluate(()=>{const F=S.futam,o={};
-    const N=ptyKovMeccs();F.ereklyek=[];o.alap=[portyaPercMul("own",30,0,0),portyaPercMul("opp",30,0,0)];
+    const _km=portyaKemiaMul;portyaKemiaMul=()=>1;   /* 1.0.13.3.05-től a kémia is szoroz — itt kivéve, a vizsgált hatás tisztán */
+    const N=ptyKovMeccs();N.stilus=null;F.ereklyek=[];o.alap=[portyaPercMul("own",30,0,0),portyaPercMul("opp",30,0,0)];
     F.ereklyek=["legmez"];o.legmez=[portyaPercMul("own",30,0,0),portyaPercMul("opp",30,0,0)].map(x=>Math.round(x/1*1000)/1000);
     /* 8 hely: 8 ereklye, a 9. az elengedőbe visz */
     F.ereklyek=[];["kesztyu","cipo","bemondo","villamkezd","persely","hajra","keverogep","faklya"].forEach(k=>portyaEreklyeKap(k,"meccs"));
@@ -103,7 +106,7 @@ const KEP=process.env.KEP||"";
     const h0=F.hit;portyaEredmeny(0,1);o.pajzs=[h0-F.hit,F.kegyelem,F.utolso.pajzs];
     ptyKovMeccs();F.ereklyek=["lohere"];const h1=F.hit;portyaEredmeny(1,1);o.lohere=h1-F.hit;
     F.hit=10;const Ns=ptyKovMeccs();F.ereklyek=["serleg"];F.kegyelem=0;const h2=F.hit;portyaEredmeny(0,2);o.serleg=h2-F.hit;o.serlegVart=Ns&&Ns.t==="boss"?5:3;
-    F.ereklyek=[];
+    F.ereklyek=[];portyaKemiaMul=_km;
     return o;});
   ok(e.alap[0]===1&&e.alap[1]===1&&e.legmez[0]===1.12&&e.legmez[1]===0.92,"4. a Legendás mez: +12% gólesély, −8% kapott",e);
   ok(e.nyolc===8&&e.fazis9==="elenged"&&e.fuggo==="granit"&&e.meg8===8,"4. a 9. ereklye az elengedő képernyőre visz (8 marad)",e);
@@ -159,7 +162,7 @@ const KEP=process.env.KEP||"";
   ok(!j.kihagyva&&(j.fazis==="jutalom"&&j.lapok>=2&&j.utan==="terkep"),"5. győzelem után jutalom-választó, a választás vissza a térképre",j);
 
   /* --- 7. a boss --- */
-  const bo=await p.evaluate(()=>{const F=S.futam;F.hit=10;F.hitMax=10;const B=ptyBosshoz();if(!B)return {nincs:1};
+  const bo=await p.evaluate(()=>{const F=S.futam;F.hit=10;F.hitMax=10;const B=ptyVegsohoz();if(!B)return {nincs:1};   /* 1.0.13.3.08-tól: a végső boss */
     portyaKepernyo();const feld=(document.querySelector("#portyaBody .ptyFeld")||{}).textContent||"";
     portyaEredmeny(2,0);portyaKepernyo();
     const A=kuPortyaAdat(2,0,B.nev,null,{});
@@ -177,11 +180,13 @@ const KEP=process.env.KEP||"";
     const o={n:0,vege:0,hiba:[],tip:{},esem:{},max8:true};
     for(let n=0;n<45;n++){try{
       portyaUjFutam({osztaly:["bombazok","beton","villam"][n%3],mag:5000+n,gyorsKeret:true});const F=S.futam;let k=0;
-      while(F.allapot==="fut"&&k++<300){
+      while(F.allapot==="fut"&&k++<900){
         if(F.fazis==="terkep"){const el=portyaElerheto(F),x=el[(n+k)%el.length];portyaLep(x.sor,x.j);o.tip[portyaTNode(F,x.sor,x.j).t]=(o.tip[portyaTNode(F,x.sor,x.j).t]||0)+1;continue;}
         if(F.fazis==="meccs"){const [a,c]=sim();portyaEredmeny(a,c);continue;}
         if(F.fazis==="jutalom"){portyaJutalomValaszt(k%F.ajanlat.lapok.length);continue;}
         if(F.fazis==="elenged"){portyaElenged(F.ereklyek[k%8]);continue;}
+        if(F.fazis==="emeletVege"){portyaUjEmelet();continue;}   /* 1.0.13.3.08 */
+        if(F.fazis==="arculat"){portyaArculatKihagy();continue;}
         if(F.fazis==="csomopont"){const A=F.ajanlat;
           if(A.tip==="bolt"){A.ere.forEach((x,i)=>{if(F.fazis==="csomopont"&&F.erme>=x.ar)portyaVesz("e:"+i);});if(F.fazis==="csomopont")portyaCsomopontVege();continue;}
           if(A.tip==="esemeny"&&!A.kesz){o.esem[A.e]=1;const O=PORTYA_ESEMENY[A.e].o(A.A);let i=O.findIndex(z=>!z.kell||F.erme>=z.kell);portyaEsemenyValaszt(i<0?O.length-1:i);continue;}
