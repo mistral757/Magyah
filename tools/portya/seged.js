@@ -6,6 +6,7 @@ module.exports=function(){
     for(let k=0;k<80&&F.allapot==="fut";k++){
       if(F.fazis==="meccs")return portyaNode();
       if(F.fazis==="arculat"){portyaArculatKihagy();continue;}   /* 1.0.13.3.06-tól a draft után */
+      if(F.fazis==="emeletVege"){portyaUjEmelet();continue;}   /* 1.0.13.3.08-tól: három emelet */
       if(F.fazis==="terkep"){const el=portyaElerheto(F);
         const m=el.find(x=>{const t=portyaTNode(F,x.sor,x.j).t;return t==="meccs"||t==="boss";})||el[0];
         portyaLep(m.sor,m.j);continue;}
@@ -17,4 +18,11 @@ module.exports=function(){
     return portyaNode();};
   window.ptyBosshoz=function(){
     for(let k=0;k<20;k++){const N=window.ptyKovMeccs();if(!N)return null;if(N.t==="boss")return N;portyaEredmeny(2,0);}
+    return null;};
+  /* 1.0.13.3.08 — a végső bossig: az emeletek bossait 3:0-val legyőzi, és feljebb lép */
+  window.ptyVegsohoz=function(){
+    for(let k=0;k<12;k++){const N=window.ptyBosshoz();if(!N)return null;if(N.vegso)return N;
+      portyaEredmeny(3,0);const F=S.futam;
+      if(F.fazis==="elenged")portyaElenged("uj");
+      if(F.fazis==="emeletVege")portyaUjEmelet();}
     return null;};};

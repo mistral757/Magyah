@@ -162,7 +162,7 @@ const KEP=process.env.KEP||"";
   ok(!j.kihagyva&&(j.fazis==="jutalom"&&j.lapok>=2&&j.utan==="terkep"),"5. győzelem után jutalom-választó, a választás vissza a térképre",j);
 
   /* --- 7. a boss --- */
-  const bo=await p.evaluate(()=>{const F=S.futam;F.hit=10;F.hitMax=10;const B=ptyBosshoz();if(!B)return {nincs:1};
+  const bo=await p.evaluate(()=>{const F=S.futam;F.hit=10;F.hitMax=10;const B=ptyVegsohoz();if(!B)return {nincs:1};   /* 1.0.13.3.08-tól: a végső boss */
     portyaKepernyo();const feld=(document.querySelector("#portyaBody .ptyFeld")||{}).textContent||"";
     portyaEredmeny(2,0);portyaKepernyo();
     const A=kuPortyaAdat(2,0,B.nev,null,{});
@@ -180,11 +180,13 @@ const KEP=process.env.KEP||"";
     const o={n:0,vege:0,hiba:[],tip:{},esem:{},max8:true};
     for(let n=0;n<45;n++){try{
       portyaUjFutam({osztaly:["bombazok","beton","villam"][n%3],mag:5000+n,gyorsKeret:true});const F=S.futam;let k=0;
-      while(F.allapot==="fut"&&k++<300){
+      while(F.allapot==="fut"&&k++<900){
         if(F.fazis==="terkep"){const el=portyaElerheto(F),x=el[(n+k)%el.length];portyaLep(x.sor,x.j);o.tip[portyaTNode(F,x.sor,x.j).t]=(o.tip[portyaTNode(F,x.sor,x.j).t]||0)+1;continue;}
         if(F.fazis==="meccs"){const [a,c]=sim();portyaEredmeny(a,c);continue;}
         if(F.fazis==="jutalom"){portyaJutalomValaszt(k%F.ajanlat.lapok.length);continue;}
         if(F.fazis==="elenged"){portyaElenged(F.ereklyek[k%8]);continue;}
+        if(F.fazis==="emeletVege"){portyaUjEmelet();continue;}   /* 1.0.13.3.08 */
+        if(F.fazis==="arculat"){portyaArculatKihagy();continue;}
         if(F.fazis==="csomopont"){const A=F.ajanlat;
           if(A.tip==="bolt"){A.ere.forEach((x,i)=>{if(F.fazis==="csomopont"&&F.erme>=x.ar)portyaVesz("e:"+i);});if(F.fazis==="csomopont")portyaCsomopontVege();continue;}
           if(A.tip==="esemeny"&&!A.kesz){o.esem[A.e]=1;const O=PORTYA_ESEMENY[A.e].o(A.A);let i=O.findIndex(z=>!z.kell||F.erme>=z.kell);portyaEsemenyValaszt(i<0?O.length-1:i);continue;}
