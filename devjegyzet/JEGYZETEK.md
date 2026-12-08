@@ -1,7 +1,51 @@
 # 🐞 Fejlesztői jegyzetek
 
-126 jegyzet · a legújabb elöl.
+130 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxehwcp27bfh — Új animáció / jelenet / ünneplés · normál
+
+- **Mikor:** 2026-12-08T09:26:56.582Z · v1.0.13.10.00
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Kezdjük el szépen kidolgozni a csapatstílus szerepeket illő animációkat. Egyelőre mindegyikhez egyet. Nem feltétlenül csak gól-animációk játszanak ugyebár. Mert nem mindegyik a gólt vagy a gólpasszt hozza be a képbe.
+
+---
+
+## jmxehn6p2iki5 — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-08T09:19:48.902Z · v1.0.13.10.00
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Menő most már az ereklye összeolvasztás. Érthető, de az animáció, miután eldöntötted, hogy mit olvasztást össze, az ugyanott legyen, ahol maga az összeolvasztás előtti felület. Ne legyen fent egy külön térben,
+
+---
+
+## jmxehkieo49ge — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-08T09:17:44.112Z · v1.0.13.10.00
+- **Hol:** Pálya + Jutalom-képernyő + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSkill, scSim
+
+> Portyázókban kémia építés egyből teljes párt építsen. A felajánlás gyakorisága rendben, de legyen valamilyen jutalomra valahova máshova is rákötve. Vagy vásárlásba, vagy nem tudom.
+
+---
+
+## jmxef2sxdl5vx — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-08T08:07:58.705Z · v1.0.13.10.00
+- **Hol:** Pálya + Meccs › 🗺️ Portya · 11. meccs — a meccs mérlege
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim · ablakok: mstatModal („🗺️ Portya · 11. meccs — a meccs mérlege”)
+
+> Portyánál magától fejlődjön a stadion mérete meccsről meccsre. A Hit szintje adja azt hogy mennyire van tele a stadion.
 
 ---
 
