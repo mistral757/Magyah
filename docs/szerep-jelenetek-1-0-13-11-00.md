@@ -68,3 +68,21 @@ a felvezetés a szerepé.
 - a forgatókönyvet és a kimenetelt;
 - a jelet és a HUD-nevet;
 - a tényleges 3D lejátszást.
+
+## 1.0.13.11.01 — 🤾 a hosszú bedobásból született gól
+
+KIMONDOTT KÉRÉS: „egy ideje zavar már, hogy nincsen hosszú bedobásból születő gól animáció (és feed szöveg hozzá).
+Nagyon kicsi eséllyel, de legyen."
+
+- **Esély:** a gólpasszos gólok ~1,2%-a (`BEDOBAS_GOL_P`) egy védő hosszú bedobásából születik, ha nincs kijelölt
+  bedobó; a szélső védő előnyben. A kijelölt bedobó régi esélye (1–3%) megmarad.
+- **Feed:**
+  - a gól sora: „<bedobó> HOSSZÚ BEDOBÁSA A KAPU ELÉ — FEJJEL! GÓL! <gólszerző> (<bedobó>)";
+  - utána egy négyváltozatú kommentár-sor (`BEDOBAS_GOL_TXT`).
+  - A régi külön „bedobás"-esemény ilyenkor már nem jön, mert a gól jelenete maga a bedobás.
+- **3D** (`KAM_FORGATO.bedobasGol`, a gól fajtája `bedobasgol`):
+  - a bedobó (a gólpasszadó) hátrál, nekifut, és a feje fölül laposan a kapu elé dobja;
+  - a rövid oldalon egy társ megcsúsztatja, a hosszún a befejező befejel (fejes kimenetel).
+- A rajzolt (2D) jelenet nem változott (CLAUDE.md).
+
+Próba: `tools/bedobas-gol-1-0-13-11-01-proba.js`.
