@@ -1,7 +1,62 @@
 # 🐞 Fejlesztői jegyzetek
 
-131 jegyzet · a legújabb elöl.
+136 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxevzk17a7io — Menü / navigáció: rossz helyre visz, nem nyílik, beragad · normál
+
+- **Mikor:** 2026-12-08T16:01:20.683Z · v1.0.13.13.00
+- **Hol:** Pálya + HUB › ☰ Menü
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> Hiányzik a portyázók menüből a felállás módosítás és kéne felállás presetes menüpont is, hogy lehessen könnyen váltogatni felállásokat.
+
+---
+
+## jmxevmcgm2a3t — Menü / navigáció: rossz helyre visz, nem nyílik, beragad · normál
+
+- **Mikor:** 2026-12-08T15:51:04.342Z · v1.0.13.13.00
+- **Hol:** Pálya + HUB › ☰ Menü
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> Hiányzik a kapitány váltás menüpont a menüből
+
+---
+
+## jmxevlvsal9v8 — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-08T15:50:42.730Z · v1.0.13.13.00
+- **Hol:** Pálya + HUB › ☰ Menü
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> Portyázókban ne legyenek játékosoknak személyiség tulajdonságai hatással semmi másra csak hogy mennyire jó kapitány az akit választasz
+
+---
+
+## jmxevkzfqevv6 — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-08T15:50:00.806Z · v1.0.13.13.00
+- **Hol:** Pálya + HUB
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> Jutalom csapatszerepeknél te valaszthasd ki, ki kapja. Legyen jelezve, ha olyannak adod, akinek már van szerepe, az akkor a korábbit felülírja és HUBban tudod újra kiosztani a felülírt szerepet.
+
+---
+
+## jmxevhxpg2ah9 — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-08T15:47:38.596Z · v1.0.13.13.00
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> A határpontok feladatai az animációk lefutása után jöjjenek. Az animációk mindig 5 perc lemaradásban vannak, így azt be kell várni. Mostani verzióban sokszor lapkijátszás közben fut az animáció a háttérben.
 
 ---
 
