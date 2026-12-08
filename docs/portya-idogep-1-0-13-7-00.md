@@ -16,8 +16,8 @@ KIMONDOTT KÉRÉS: „Kezdhetjük az időgép kupa fejlesztést közben."
 | Fázis | Tartalom |
 |---|---|
 | **I1** ✓ (1.0.13.7.00) | Mód-választó, meccsszám korszakonként, kis mai klub + címer, 6 korszak + döntő a kor kereteivel és bossával, zsákmány-legendák 3 meccses időkölcsönben. |
-| I2 | ⏳ Időhomok: hosszabbítás, véglegesítés. Korszak-szabályok (6). Paradoxon (I-4). |
-| I3 | A döntő a korábbi legjobb portya ellen (I-5), Legenda-album, szinergiák (klubhűség, nemzet, korszak-hármas), az időutazó-narrátor 3D-ben. |
+| **I2** ✓ (1.0.13.9.00) | ⏳ Időhomok: hosszabbítás, véglegesítés. Korszak-szabályok (6). Paradoxon (I-4). |
+| **I3** ✓ (1.0.13.10.00) | A döntő a korábbi legjobb portya ellen (I-5), Legenda-album, szinergiák (klubhűség, nemzet, korszak-hármas), az időutazó-narrátor 3D-ben. |
 
 ## I1 — a működés
 
