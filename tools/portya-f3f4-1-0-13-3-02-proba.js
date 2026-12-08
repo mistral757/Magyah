@@ -96,11 +96,12 @@ const KEP=process.env.KEP||"";
     const N=ptyKovMeccs();N.stilus=null;F.ereklyek=[];o.alap=[portyaPercMul("own",30,0,0),portyaPercMul("opp",30,0,0)];
     F.ereklyek=["legmez"];o.legmez=[portyaPercMul("own",30,0,0),portyaPercMul("opp",30,0,0)].map(x=>Math.round(x/1*1000)/1000);
     /* 8 hely: 8 ereklye, a 9. az elengedőbe visz */
-    F.ereklyek=[];["kesztyu","cipo","bemondo","villamkezd","persely","hajra","keverogep","faklya"].forEach(k=>portyaEreklyeKap(k,"meccs"));
+    F.ereklyek=[];const _t8=["kesztyu","cipo","bemondo","villamkezd","persely","hajra","keverogep","faklya"];   /* 1.0.13.7.01-től 10 hely */
+    _t8.concat(Object.keys(PORTYA_EREKLYE).filter(k=>["A","B"].indexOf(PORTYA_EREKLYE[k].r)<0&&!/^tr_/.test(k)&&_t8.indexOf(k)<0&&k!=="granit"&&k!=="gyuru").slice(0,PORTYA_EREKLYE_MAX-8)).forEach(k=>portyaEreklyeKap(k,"meccs"));
     o.nyolc=F.ereklyek.length;
     portyaEreklyeKap("granit","meccs");o.fazis9=F.fazis;o.fuggo=F.fuggo&&F.fuggo.ereklye;o.meg8=F.ereklyek.length;
     portyaElenged("cipo");o.utan=F.ereklyek.slice();o.vissza=F.fazis;
-    portyaEreklyeKap("gyuru","meccs");portyaElenged("uj");o.uj=F.ereklyek.indexOf("gyuru")<0&&F.ereklyek.length===8;
+    portyaEreklyeKap("gyuru","meccs");portyaElenged("uj");o.uj=F.ereklyek.indexOf("gyuru")<0&&F.ereklyek.length===PORTYA_EREKLYE_MAX;o.max=PORTYA_EREKLYE_MAX;
     /* hamiskártya, pajzs, lóhere, serleg */
     F.ereklyek=[];F.hitMax=10;F.hit=10;portyaEreklyeKap("hamis","meccs");o.hamis=[F.hitMax,F.hit];
     F.ereklyek=[];F.hitMax=10;F.hit=10;F.kegyelem=0;portyaEreklyeKap("kegyerem","meccs");o.pajzs0=F.kegyelem;
@@ -110,8 +111,8 @@ const KEP=process.env.KEP||"";
     F.ereklyek=[];portyaKemiaMul=_km;
     return o;});
   ok(e.alap[0]===1&&e.alap[1]===1&&e.legmez[0]===1.12&&e.legmez[1]===0.92,"4. a Legendás mez: +12% gólesély, −8% kapott",e);
-  ok(e.nyolc===8&&e.fazis9==="elenged"&&e.fuggo==="granit"&&e.meg8===8,"4. a 9. ereklye az elengedő képernyőre visz (8 marad)",e);
-  ok(e.utan.indexOf("cipo")<0&&e.utan.indexOf("granit")>=0&&e.utan.length===8&&e.vissza==="meccs"&&e.uj,"4. az elengedés és az „újat nem kérem\" működik",e);
+  ok(e.nyolc===e.max&&e.fazis9==="elenged"&&e.fuggo==="granit"&&e.meg8===e.max,"4. a tarisznya fölötti ereklye az elengedő képernyőre visz (1.0.13.7.01-től 10 hely)",e);
+  ok(e.utan.indexOf("cipo")<0&&e.utan.indexOf("granit")>=0&&e.utan.length===e.max&&e.vissza==="meccs"&&e.uj,"4. az elengedés és az „újat nem kérem\" működik",e);
   ok(e.hamis[0]===8&&e.hamis[1]===8,"4. a Hamiskártya: −2 Hit-határ",e.hamis);
   ok(e.pajzs0===1&&e.pajzs[0]===0&&e.pajzs[1]===0&&e.pajzs[2]===true,"4. a pajzs elnyel egy vereséget",e.pajzs);
   ok(e.lohere===0&&e.serleg===e.serlegVart,"4. Lóhere: a döntetlen ingyen · Átkozott serleg: a vereség eggyel több (−3, bossnál −5)",{lohere:e.lohere,serleg:e.serleg,vart:e.serlegVart});
@@ -185,7 +186,7 @@ const KEP=process.env.KEP||"";
         if(F.fazis==="terkep"){const el=portyaElerheto(F),x=el[(n+k)%el.length];portyaLep(x.sor,x.j);o.tip[portyaTNode(F,x.sor,x.j).t]=(o.tip[portyaTNode(F,x.sor,x.j).t]||0)+1;continue;}
         if(F.fazis==="meccs"){const [a,c]=sim();portyaEredmeny(a,c);continue;}
         if(F.fazis==="jutalom"){portyaJutalomValaszt(k%F.ajanlat.lapok.length);continue;}
-        if(F.fazis==="elenged"){portyaElenged(F.ereklyek[k%8]);continue;}
+        if(F.fazis==="elenged"){portyaElenged(F.ereklyek[k%PORTYA_EREKLYE_MAX]);continue;}
         if(F.fazis==="emeletVege"){portyaUjEmelet();continue;}   /* 1.0.13.3.08 */
         if(F.fazis==="arculat"){portyaArculatKihagy();continue;}
         if(F.fazis==="csomopont"){const A=F.ajanlat;
@@ -196,9 +197,9 @@ const KEP=process.env.KEP||"";
           portyaCsomopontVege();continue;}
         o.hiba.push("fázis: "+F.fazis);break;}
       o.n++;if(F.allapot==="gyozelem"||F.allapot==="bukas")o.vege++;else o.hiba.push(n+": "+F.allapot+"/"+F.fazis);
-      if(F.ereklyek.length>8)o.max8=false;}catch(e){o.hiba.push(String(e.stack||e).slice(0,300));}}
+      if(F.ereklyek.length>PORTYA_EREKLYE_MAX)o.max8=false;}catch(e){o.hiba.push(String(e.stack||e).slice(0,300));}}
     addLine=_al;return o;});
-  ok(bot.n===45&&bot.vege===45&&bot.hiba.length===0&&bot.max8,"8. 45 bot-portya hiba nélkül véget ér, soha nincs 8-nál több ereklye",{vege:bot.vege,hiba:bot.hiba.slice(0,3)});
+  ok(bot.n===45&&bot.vege===45&&bot.hiba.length===0&&bot.max8,"8. 45 bot-portya hiba nélkül véget ér, soha nincs a plafonnál (10) több ereklye",{vege:bot.vege,hiba:bot.hiba.slice(0,3)});
   ok(["meccs","elit","esemeny","bolt","tabor","kincs","boss"].every(t=>bot.tip[t]>0)&&Object.keys(bot.esem).length>=8,"8. minden csomópont-típus és legalább 8 féle esemény előfordult (a meccsek véletlenek, ezért nem mindig mind a 10)",{tip:bot.tip,esem:Object.keys(bot.esem).length});
 
   ok(errs.length===0,"9. nincs oldalhiba",errs.slice(0,5));

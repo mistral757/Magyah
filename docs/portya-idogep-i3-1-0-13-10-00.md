@@ -1,0 +1,45 @@
+# ⏳ Portya — Időgép-kupa, I3: a jövőbeli önmagad, Legenda-album, szinergiák, az időutazó (1.0.13.10.00)
+
+KIMONDOTT KÉRÉS: „Mehet az i2 és i3" — a terv: [kaland-mod-tervek.md](kaland-mod-tervek.md) 4.4–4.6; a döntés: I-5
+([portya-1-0-13-3-00.md](portya-1-0-13-3-00.md)). Előzmények: [I1](portya-idogep-1-0-13-7-00.md),
+[I2](portya-idogep-i2-1-0-13-9-00.md).
+
+## 🪞 A döntő: a jövőbeli önmagad (I-5)
+
+- Minden **megnyert portya** (Labirintus vagy Időgép) végén a győztes kezdő elmentődik (`magyah_portya_legjobb_v1`),
+  ha a kezdő átlaga jobb a korábbi legjobbnál.
+- Ettől kezdve az Időgép döntőjében nem az Idő Bajnoka, hanem **„<klub> (Jövő)"** vár, „A jövőbeli önmagad" néven.
+  - A kezdője a mentett csapat. A nevek a jelenetekben, a gólszerzőknél és a meccs előtti stylist-listában is
+    a valódiak (`findSquadByOppName` → `portyaJovoSquad`).
+  - Az ereje a célréses görbéé (ugyanaz, mint az Idő Bajnokáé), hogy a nehézség ne ugorjon.
+  - A döntő ellenfele a 6. korszak térképével rögzül (`F.jovo`), a futam közben nem változik.
+
+## 📖 Legenda-album
+
+- Akit valaha véglegesítettél (I2, Időhomok), az bekerül az albumba (`magyah_legenda_album_v1`, minden futamon át).
+- A kártyán: a legjobb Rating, a poszt, a klub és idény, a korszak, és hogy hányszor véglegesítetted.
+- A Portya kezdőlapján az Időgép alatt látszik. Ott áll az is, ki vár a döntőben.
+
+## 🔗 Szinergiák (a kezdőben álló legendákkal)
+
+| Szinergia | Feltétel | Gólesély |
+|---|---|---|
+| 🤝 Klubhűség | két legenda egy klubból (más idényből is), vagy egy legenda a saját klubodból | +4% |
+| 🌍 Nemzet | 3+ azonos nemzetiségű a kezdőben, köztük legenda | +3% |
+| 🕰️ Korszak-hármas | 3 legenda ugyanabból a korszakból | +5% |
+
+- Együtt legfeljebb +12%.
+- A sáv mutatja, mi él, és ha semmi, mit érdemes keresni.
+
+## 🎩 Az időutazó — 3D
+
+- Minden korszak elején, az első lépés előtt, a térkép fölött megjelenik az időutazó.
+  - **3D-ben:** a középkörben kinyílik az időkapu (a földön lüktető gyűrűk és egy fényoszlop, a korszak színében), és
+    ő kilép belőle (`KAM_FORGATO.idoutazo`, `F.portal`).
+  - A tanácsa: a kor szabálya, a kor legendája és a tippje. Az utolsó korszakban a jövőbeli önmagad.
+- Az „Értem — indulunk" után eltűnik (`F.narr`).
+- Kikapcsolt kamerákkal állókép jelenik meg.
+
+## Próba
+
+`tools/portya-idogep-i3-1-0-13-10-00-proba.js`.

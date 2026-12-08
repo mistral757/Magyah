@@ -133,3 +133,29 @@ Bot-mérés: Haladó, okos meccsterv, 20-20 futam. A „fejlesztés nélkül" bo
     - Mérve a lap pillanatában: a bíró 7–10 m-re van a sértettől.
 
 Próba: `tools/portya-elonezet-sargalap-1-0-13-6-01-proba.js`.
+
+## 1.0.13.7.01 — a Portya felületi jegyzetei (A csomag)
+
+- **🐞 jmxdsv69u2uhi** — a Portyában nem ugranak fel a tanító jelenetek és tanítások (`PORTYA_JSAV_TILT`, `kutTeachKapu`).
+- **🐞 jmxdt2xwzgftt** — a térkép-csomópont részlete a térkép **alatt** (`#ptyReszlet`), és a lap simán odagördül
+  (`portyaGorget`); a döntések után a lap a következő tennivalóhoz gördül.
+- **🐞 jmxdu2pq05c3d** — a Klubház képesség-lapja koppintásra kinyílik: leírás, mind a 3 szint (megvan / ezt nyitod),
+  a mért feltétel; csak a „✓ Ezt nyitom meg" nyitja meg.
+- **🐞 jmxdu662kf2nw** — legfeljebb **10** ereklye (`PORTYA_EREKLYE_MAX`). A tele tarisznya képernyője:
+  A) 🔥 összeolvasztás (ritkasági létra, ritkaság szerinti csoportok, „kohó": [1.] + [2.] → [? eggyel ritkább]),
+  B) 🗑️ elengedés. Az olvasztás után a következő képernyő tetején egy jelenet: a két ereklye összerepül, villanás,
+  előugrik az új (`portyaOlvKeszHtml`).
+- **🐞 jmxdtna6f48wy** — a Klubház átigazolási eseményeiben az érkező (Álomigazolás, Ikon, Robbanó tehetség) a
+  **keretbe** jön (üres, illő padhely, különben a tartalék-keret), senki nem megy el érte; a Cserebeajánlás és az
+  Elvágyódás természeténél fogva csere marad. A pörgetés a karrier **félkarú rablója** (`kasSvg`, ugyanaz a menet:
+  besétál → rántás → pörgés → a tárcsák az esemény jelén állnak meg → JACKPOT); az esemény lapja addig rejtve.
+- **🐞 jmxdsi6bjkwyg** — „a draft játékosai egyfélék": 40 draft mérése szerint néhány legendás csapat (Milan, Bayern,
+  Inter, Real) a pool-arányának 2–3-szorosával jött, mert minden kör Ikon-lapja egy ~30 fős, 92+-os körből húz.
+  Most a húzás klub szerint súlyoz (egy körben ugyanaz a klub csak végszükségben; a draftban már látott klubok
+  súlya 1/(1+1,5·n)). Draftonként (56 lap) az eltérő klubok száma 38 → 44, egy klub legfeljebb 5,6 → 4,1 lap.
+- **🐞 jmxdshq0q7m80** — a lapfordítás finomhibái: a „both" kitöltés miatt a zárolt Ikon lap teljes fényerővel
+  látszott; a záró kulcskocka „none" volt (az utolsó képkockán ugrott); minden újrarajzolás újrafordította a lapsort.
+  Most „backwards" kitöltés, egyforma perspektívájú kulcskockák, és ugyanaz a lapsor másodszor nem fordul (`.csend`).
+
+Próba: `tools/portya-jegyzetek-1-0-13-7-01-proba.js`; igazítva: `portya-jegyzetek-1-0-13-3-03` (a részlet alul),
+`portya-klubhaz-1-0-13-6-00` (előbb kinyílik a lap), `portya-f3f4`, `portya-f5` (10 ereklye), `portya-draft` (friss lapsor).

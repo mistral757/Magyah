@@ -100,7 +100,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   /* --- 5–6. újrakeverés, újratöltés, felület --- */
   await p.evaluate(()=>{portyaUjFutam({osztaly:"beton",mag:31});portyaTervKesz();portyaDraftValaszt(0);portyaDraftValaszt(0);portyaKepernyo();});
   await p.waitForTimeout(1500);
-  const u=await p.evaluate(()=>{const F=S.futam,o={};const nev=()=>F.draft.lapok.map(x=>x.n).join("|");
+  const u=await p.evaluate(()=>{_ptyLapSig=null;portyaKepernyo();   /* 1.0.13.7.01: egy már felfordított lapsor másodszor nem fordul — itt egy friss kiosztást nézünk */
+    const F=S.futam,o={};const nev=()=>F.draft.lapok.map(x=>x.n).join("|");
     const L=[...document.querySelectorAll("#portyaBody .ptyLap.kartya")];o.kesl=L.map(x=>parseFloat(x.style.animationDelay));
     o.anim=getComputedStyle(L[0]).animationName;
     o.kiemelt=!!document.querySelector("#portyaBody .ptyPalya .ptyPJ.most");o.kemSav=!!document.querySelector("#portyaBody .ptyKem");
