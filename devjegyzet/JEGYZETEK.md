@@ -1,7 +1,19 @@
 # 🐞 Fejlesztői jegyzetek
 
-130 jegyzet · a legújabb elöl.
+131 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxepujpj51au — Felület: elcsúszik, egymásra lóg, kilóg a képből, takar · normál
+
+- **Mikor:** 2026-12-08T13:09:29.287Z · v1.0.13.12.00
+- **Hol:** HUB
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scHub
+
+> Hiányzik a HUB tetejéről a felállás. Ott is látszódjon mindig.
+> És a portya draft után legyen erős implikáció arra, hogy érdemes bemenni a HUBba szerkesztgetni a csapatot.
 
 ---
 
