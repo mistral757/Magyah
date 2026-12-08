@@ -89,6 +89,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   /* --- belépés a Portyába --- */
   await p.evaluate(()=>document.getElementById("heWayPortya").click());
   await p.waitForLoadState("load");await p.waitForTimeout(2500);
+  await p.evaluate(()=>{portyaMenetMul=()=>1;});   /* 1.0.13.12.00: a menet szándéka (taktikai pakli) itt nem számít — a próba a bossokat / átkokat / ereklyéket méri */
 
   /* --- 1. a térkép --- */
   const t=await p.evaluate(()=>{const o={};
@@ -169,6 +170,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   ok(f.palya===11,"5. a Fejlesztőközpontban is látszik a felállás",f.palya);
   await p.goto(`http://127.0.0.1:${PORT}/index.html`,{waitUntil:"load"});await p.waitForTimeout(1200);
   await p.evaluate(()=>document.getElementById("heWayPortya").click());await p.waitForLoadState("load");await p.waitForTimeout(2500);
+  await p.evaluate(()=>{portyaMenetMul=()=>1;});   /* 1.0.13.12.00: a menet szándéka (taktikai pakli) itt nem számít — a próba a bossokat / átkokat / ereklyéket méri */
   const f2=await p.evaluate(()=>{const F=S.futam;return {fazis:F&&F.fazis,edzes:F&&F.edzes&&[F.edzes.csapat,F.edzes.takt,F.edzes.skill],
     lathato:!!document.querySelector('#portyaBody [data-ptyfejl="csapat"]')};});
   ok(f2.fazis==="fejleszt"&&f2.edzes&&f2.edzes.join()==="1,1,1"&&f2.lathato,"4. újratöltés után a Fejlesztőközpontban folytatódik, az edzések megmaradtak",f2);
@@ -200,11 +202,13 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   /* a kezdőlapra vissza: a sor ott van, és a Folytatás a Portyába visz */
   await p.evaluate(()=>{try{saveGameNow();}catch(e){}});
   await p.goto(`http://127.0.0.1:${PORT}/index.html`,{waitUntil:"load"});await p.waitForTimeout(2500);
+  await p.evaluate(()=>{portyaMenetMul=()=>1;});   /* 1.0.13.12.00: a menet szándéka (taktikai pakli) itt nem számít — a próba a bossokat / átkokat / ereklyéket méri */
   const hm=await p.evaluate(()=>{try{mpDrawRoomChips([]);}catch(e){}const b=document.querySelector('#mpHomeRooms [data-portya]');
     return {gomb:!!b,szoveg:(b&&b.closest(".mpRoomRow")||{}).textContent};});
   ok(hm.gomb,"6. a kezdőlapon megjelenik a Portya-sor",hm);
   if(hm.gomb){await p.evaluate(()=>document.querySelector('#mpHomeRooms [data-portya]').click());
     await p.waitForLoadState("load");await p.waitForTimeout(2500);
+  await p.evaluate(()=>{portyaMenetMul=()=>1;});   /* 1.0.13.12.00: a menet szándéka (taktikai pakli) itt nem számít — a próba a bossokat / átkokat / ereklyéket méri */
     const be2=await p.evaluate(()=>({portya:!document.getElementById("scPortya").classList.contains("hide"),fut:!!(S.futam&&S.futam.allapot==="fut")}));
     ok(be2.portya&&be2.fut,"6. a „▶ Folytatás\" visszatölti a Portyát",be2);}
 

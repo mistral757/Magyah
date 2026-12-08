@@ -33,7 +33,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   await p.waitForLoadState("load");await p.waitForTimeout(2500);
 
   /* --- 1. indítás --- */
-  const s1=await p.evaluate(()=>{S.futam=null;portyaKepernyo();const o={gomb:!!document.getElementById("ptyIdoBtn"),chip:[...document.querySelectorAll("[data-ptyidom]")].map(x=>x.dataset.ptyidom)};
+  const s1=await p.evaluate(()=>{PORTYA_IDOGEP_LATHATO=true;   /* 1.0.13.10.01-től rejtve: a próba bekapcsolja */
+    S.futam=null;portyaKepernyo();const o={gomb:!!document.getElementById("ptyIdoBtn"),chip:[...document.querySelectorAll("[data-ptyidom]")].map(x=>x.dataset.ptyidom)};
     document.querySelector('[data-ptyidom="3"]').click();document.getElementById("ptyIdoBtn").click();const F=S.futam;
     o.tipus=F.tipus;o.allapot=F.allapot;o.m=F.idoMeccs;o.klubok=F.klubAjanlat.map(x=>x.klub+" "+x.szezon);
     o.mai=F.klubAjanlat.every(x=>portyaSzezonEv(portyaSquad(x.klub,x.szezon))>=2020);o.gombok=document.querySelectorAll("[data-ptyidoklub]").length;return o;});

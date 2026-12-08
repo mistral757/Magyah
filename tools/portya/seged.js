@@ -28,4 +28,7 @@ module.exports=function(){
       portyaEredmeny(3,0);const F=S.futam;
       if(F.fazis==="elenged")portyaElenged("uj");
       if(F.fazis==="emeletVege")portyaUjEmelet();}
-    return null;};};
+    return null;};
+  /* 1.0.13.12.00 — a taktikai pakli menet-képernyője (#ptyMenet): a régi próbák meccsei ne akadjanak meg rajta —
+     „Lap nélkül megyek". A pakli próbája kikapcsolja (window.PTY_MENET_KEZI=true). */
+  setInterval(()=>{try{if(window.PTY_MENET_KEZI)return;const b=document.getElementById("ptyMenetOk");if(b)b.click();}catch(e){}},150);};

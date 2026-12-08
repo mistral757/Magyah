@@ -55,7 +55,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     "1. a következő Időgép döntője a jövőbeli önmagad: a mentett kezdő, valódi nevekkel; az erő a célréses görbéé",t1);
 
   /* --- 2. Legenda-album --- */
-  const t2=await p.evaluate(()=>{const o={};S.futam=null;localStorage.removeItem("magyah_legenda_album_v1");portyaKepernyo();
+  const t2=await p.evaluate(()=>{PORTYA_IDOGEP_LATHATO=true;const o={};S.futam=null;localStorage.removeItem("magyah_legenda_album_v1");portyaKepernyo();
     o.ures=/Legenda-album: még üres/.test(document.getElementById("portyaBody").textContent);
     o.jovo=/jövőbeli önmagad vár/.test(document.getElementById("portyaBody").textContent);
     portyaAlbumBe(null,{n:"George Best",r:92,pos:"JSZ",klub:"Manchester United",szezon:"1967/68",korszak:"60"});
