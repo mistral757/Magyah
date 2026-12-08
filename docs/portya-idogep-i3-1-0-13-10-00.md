@@ -43,3 +43,28 @@ KIMONDOTT KÉRÉS: „Mehet az i2 és i3" — a terv: [kaland-mod-tervek.md](kal
 ## Próba
 
 `tools/portya-idogep-i3-1-0-13-10-00-proba.js`.
+
+## 1.0.13.10.01 — az Időgép rejtve, a portya lezárása, három jegyzet
+
+- **⏳ Az Időgép rejtve.** KIMONDOTT KÉRÉS: „vedd ki egyelőre a játékból az időutazó mód választásának lehetőségét.
+  Elég gagyi." A Portya kezdőképernyőjén nincs Időgép-indítás (`PORTYA_IDOGEP_LATHATO = false`). A kód (I1–I3) és egy
+  már futó Időgép-portya megmarad; a próbák bekapcsolják.
+- **🔒 A portya lezárása.** KIMONDOTT KÉRÉS: „amikor egy portyát befejezel a végén legyen olyan opció, hogy lezárod, és
+  akkor eltűnik a mentett portyák listájáról a kezdőlapon…"
+  - A véget ért portya (győzelem, bukás, feladás) végén: **🔒 Lezárom a portyát**. Törli a Portya mentését, és a
+    kezdőlapra visz.
+  - Ott nincs Portya-sor, a csempe „Indulás →", innen indul az új.
+  - A kezdőlap listájában a véget ért portya sorában is van 🔒 Lezárás.
+- **🐞 jmxehn6p2iki5 — az olvasztás jelenete helyben.** A két ereklye összerepülése, a villanás és az új ereklye a
+  kohó blokkjában játszódik le, ahol az olvasztást választottad. A többi gomb ilyenkor le van zárva, és a „Tovább" visz
+  a térképre. A felső külön doboz megszűnt.
+- **🐞 jmxehkieo49ge — kémia.**
+  - A Portyában a kémia-építés egy lépése rögtön kész pár: párkémia, passzkémia, gyilkos páros és szárny is
+    (`portyaKemLep`). A karrierben marad a fázisonkénti építés.
+  - Máshonnan is jön kész pár: **🤝 Kémia-tréning** a Fejlesztőközpontban (50 🪙-tól), és **🤝 Kémia-láda** a győzelmi
+    ládák között (a győzelmek ~35%-ánál, az érme helyett).
+- **🐞 jmxef2sxdl5vx — a stadion nő.** A 3D stadion férőhelye minden lejátszott meccs után +2200 (3000-ről, legfeljebb
+  80 000; a lelátó szintjei is ebből épülnek). A telítettsége a Hit aránya. A térképen is látszik
+  („🏟️ 7400 · 80% tele").
+
+Próba: `tools/portya-lezar-jegyzetek-1-0-13-10-01-proba.js`.
