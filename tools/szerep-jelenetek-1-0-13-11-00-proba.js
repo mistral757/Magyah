@@ -61,9 +61,11 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
       const R=J.szerep,ok2=!!R&&!!J.sz[R.k]&&R.ic===ROLE_DEFS[k].ic&&!!R.szin&&J.skill&&J.skill.nev===(ROLE_DEFS[k].ic+" "+ROLE_DEFS[k].n).toUpperCase();
       const nan=Object.values(J.sz).some(s=>s.ut.some(pt=>pt.some(x=>typeof x==="number"&&!isFinite(x))))||J.labda.some(pt=>pt.some(x=>!isFinite(x)));
       o.jel[k]={arch,ok:ok2,fx:R&&R.fx,k:R&&R.k,nan,kim:J.kim};}catch(er){o.hiba.push(k+": "+String(er).slice(0,160));}});
+    o.mag={};Object.keys(KAM_SZEREP).forEach(k=>{if(KAM_SZEREP[k].mag)o.mag[KAM_SZEREP[k].r]=1;});
     window.roleOf=eredeti;return o;});
-  const K=Object.keys(t.kiv);
-  ok(K.length===24&&K.every(k=>t.kiv[k]===k),"1. mind a 24 szerep a saját helyzetében kiválasztódik",K.filter(k=>t.kiv[k]!==k).map(k=>[k,t.kiv[k]]));
+  const K=Object.keys(t.kiv);const KAM2=t.mag;
+  ok(K.length===24&&K.every(k=>t.kiv[k]===k||(t.kiv[k]===k+"2"&&KAM2[k])),   /* 1.0.13.11.02: ahol a mag választ, a második jelenet is jöhet */
+    "1. mind a 24 szerep a saját helyzetében kiválasztódik",K.filter(k=>t.kiv[k]!==k).map(k=>[k,t.kiv[k]]));
   ok(Object.values(t.nem).every(x=>x===null),"1. a feltétel nélkül nem jön (Nyitó a 2. gólnál, Befejező a 30. percben, Peace kapott gól nélkül, nem a gazda)",t.nem);
   const J=Object.keys(t.jel);
   ok(t.hiba.length===0&&J.length===24&&J.every(k=>t.jel[k].arch==="szr_"+k&&t.jel[k].ok&&!t.jel[k].nan),"2. mind a 24-nek saját 3D felvezetése, a szerep jelével és HUD-nevével; a pályák épek",{hiba:t.hiba,rossz:J.filter(k=>!(t.jel[k].arch==="szr_"+k&&t.jel[k].ok&&!t.jel[k].nan)).map(k=>[k,t.jel[k]])});

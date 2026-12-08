@@ -86,3 +86,50 @@ Nagyon kicsi eséllyel, de legyen."
 - A rajzolt (2D) jelenet nem változott (CLAUDE.md).
 
 Próba: `tools/bedobas-gol-1-0-13-11-01-proba.js`.
+
+## 1.0.13.11.02 — a második jelenet mind a 24 szerephez
+
+KIMONDOTT KÉRÉS: „jöhet az összes többi csapatstílus szerep" — a választás: „Második jelenet mindegyikhez".
+
+Minden szerep kapott egy második 3D felvezetést (`KAM_SZEREP.<szerep>2`, a gazda szerepe `r`). Kétféle van.
+
+**Új helyzetben jön (14 szerep):**
+
+| Szerep | Második jelenet — mikor | Mi történik |
+|---|---|---|
+| 🧱 Fal | szöglet utáni tisztázás | a védők fala a kapu előtt, ő fejel ki |
+| 🕳️ Árok | gólvonal-mentés | a kapus lent, ő visszafut a vonalra |
+| ⚔️ Kereszttűz | gólpassz | beadás a szélről (ív) |
+| 🔁 Box-to-box | szerelés/blokk | a saját térfelére visszasprintel, és szerel |
+| ⚖️ Egyensúly | szerelés/blokk | elmetszi a passzt |
+| 🏹 Legolas | gólpassz | végigfut a szélen, visszagurít |
+| 💨 Robben berobban | lövés | befelé húz és lő (a kimenetel a lövésé) |
+| 🧭 Stabil kezdés | kidolgozás az 1. félidőben | rondó hármasban, aztán a kiugratás |
+| 🧠 Agy | kidolgozás | megfordul és két vonalat vág ketté |
+| 🐁 Mérgezett egér | letámadás | cikázva csap le a labdásra |
+| 🪓 A Mészáros | a saját lapja | becsúszás, a sértett repül |
+| 🕊️ Peace on you! | a saját lapja | meglöki az ellenfelet |
+| 🎖️ A Vezér | egy társ kiállítása | odaáll a kiállított mellé, elvezeti |
+| 🛡️ A Testőr | az ellenfél lapja a mi emberünkön | a mi mezünkben (v2) a vétkes és a sértett közé lép |
+
+**A mag választ (10 szerep):** ugyanabban a helyzetben két felvezetés közül a meccs-esemény magja dönt, így ugyanaz az
+esemény mindig ugyanazt kapja.
+
+| Szerep | A második változat |
+|---|---|
+| Nyitó | távoli lövés |
+| Befejező | a hosszú oldalon tolja be |
+| Tálaló | sarokkal tálal |
+| Lát a pályán | átlós oldalváltás |
+| Aurafarmer | a védők megdermednek |
+| Irányító | csapda a partvonalnál |
+| Lesi Puskás | a védő vállán indul |
+| Falka | sarokba szorítás a szélen |
+| Szolgáló | az alapvonalról visszagurít |
+| Örökös | szóló két védőn át, a sztár tapsol |
+
+**Javítás:** a Kereszttűz és a Legolas gólpassza eddig a gólszerzős (vagy védő-) jelenetet kapta, rossz szereplőn a
+jellel; most a passzadós második jelenetet.
+
+Próba: `tools/szerep-jelenetek2-1-0-13-11-02-proba.js`; igazítva: `szerep-jelenetek-1-0-13-11-00` (a mag a második
+jelenetet is választhatja).
