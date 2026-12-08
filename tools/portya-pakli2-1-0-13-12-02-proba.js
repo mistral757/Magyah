@@ -124,7 +124,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     const A=portyaMenetAll();A.kez=["csapda","busz","szelso","turelem","hidegfej","oltozo"];A.sz[1]="roham";A.valt[1]=null;
     portyaMenetAuto(1,0,0);return {auto:portyaMenetJatszott(1).slice(),e:A.e};});
   const src=fs.readFileSync(path.join(ROOT,"index.html"),"utf8");
-  ok(t5.auto.length>=1&&t5.auto.indexOf("csapda")>=0&&t5.e>=0,"5. automata: a gép választ (Roham ellen a Kontra-csapda benne), a ⚡-on belül",t5);
+  ok(t5.auto.length>=1&&(t5.auto.indexOf("csapda")>=0||t5.auto.indexOf("hidegfej")>=0)&&t5.e>=0,"5. automata: a gép választ (Roham ellen Kontra-csapda vagy Hideg fej — 1.0.13.13.00-tól a lapok erőnlét-ára is számít), a ⚡-on belül",t5);
   ok(/d\.k==="ptyM"\)\{try\{portyaMenetAlkalmaz\(d\.m,d\.lapok,d\.gf,d\.ga\)/.test(src)&&/\{k:"ptyM",m,lapok:l,gf,ga\}/.test(src),"5. a döntés (az állással) a visszajátszás naplójába megy, és onnan visszaáll");
   ok(errs.length===0,"5. nincs oldalhiba",errs.slice(0,5));
   console.log(hiba?`✗ ${hiba} hiba`:"✓ minden rendben");

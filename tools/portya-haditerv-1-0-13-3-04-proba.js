@@ -33,6 +33,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   await p.goto(`http://127.0.0.1:${PORT}/index.html`,{waitUntil:"load"});await p.waitForTimeout(1200);
   await p.evaluate(()=>document.getElementById("heWayPortya").click());
   await p.waitForLoadState("load");await p.waitForTimeout(2500);
+  await p.evaluate(()=>{portyaMenetMul=()=>1;});   /* 1.0.13.13.00: a menet szándéka (taktikai pakli) itt nem számít — a próba a párosítást és a hozzáállást méri */
 
   /* --- 1. a haditerv --- */
   await p.evaluate(()=>document.querySelector('#portyaBody [data-ptyoszt="villam"]').click());

@@ -155,7 +155,7 @@ const KEP=process.env.KEP||"";
       o.kincs=!!F.ajanlat.kesz&&(F.erme>e0||F.ereklyek.length>r0||/csatlakozik/.test(F.ajanlat.kesz.txt));
       if(F.fazis==="elenged")portyaElenged("uj");document.getElementById("ptyTovabbBtn").click();}
     return o;});
-  ok(cs2.terkep==="terkep"&&cs2.tabor[0]===8&&cs2.tabor[1],"5. az Edzőtábor: pihenés +3 ❤️",cs2);
+  ok(cs2.terkep==="terkep"&&cs2.tabor[0]===7&&cs2.tabor[1],"5. az Edzőtábor: pihenés +2 ❤️ (1.0.13.13.00-tól a Labirintusban, mellé +40 🔋)",cs2);
   ok(cs2.esemenyKesz!==false&&cs2.kincs!==false,"5. az Esemény döntése és a Kincs nyitása lezárul",cs2);
   /* győzelem után a jutalom-választó a felületen */
   const j=await p.evaluate(()=>{portyaUjFutam({osztaly:"bombazok",mag:606,gyorsKeret:true});const F=S.futam;const N=ptyKovMeccs();if(!N||N.t==="boss")return {kihagyva:1};
