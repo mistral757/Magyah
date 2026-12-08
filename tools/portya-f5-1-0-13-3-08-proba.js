@@ -30,6 +30,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   await p.goto(`http://127.0.0.1:${PORT}/index.html`,{waitUntil:"load"});await p.waitForTimeout(1200);
   await p.evaluate(()=>document.getElementById("heWayPortya").click());
   await p.waitForLoadState("load");await p.waitForTimeout(2500);
+  await p.evaluate(()=>{portyaMenetMul=()=>1;});   /* 1.0.13.12.00: a menet szándéka (taktikai pakli) itt nem számít — a próba a bossokat / átkokat / ereklyéket méri */
   const r1=x=>Math.round(x*10)/10;
 
   /* --- 1. az emeletek --- */

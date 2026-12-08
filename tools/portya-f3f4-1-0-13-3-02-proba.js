@@ -37,6 +37,7 @@ const KEP=process.env.KEP||"";
   await p.goto(`http://127.0.0.1:${PORT}/index.html`,{waitUntil:"load"});await p.waitForTimeout(1200);
   await p.evaluate(()=>document.getElementById("heWayPortya").click());
   await p.waitForLoadState("load");await p.waitForTimeout(2500);
+  await p.evaluate(()=>{portyaMenetMul=()=>1;});   /* 1.0.13.12.00: a menet szándéka (taktikai pakli) itt nem számít — a próba a bossokat / átkokat / ereklyéket méri */
   await p.evaluate(()=>portyaUjFutam({osztaly:"beton",mag:31337,gyorsKeret:true}));await p.waitForTimeout(500);
 
   /* --- 1. a generátor --- */
@@ -134,6 +135,7 @@ const KEP=process.env.KEP||"";
   const elotte=await p.evaluate(()=>({aj:JSON.stringify(S.futam.ajanlat),poz:S.futam.poz,erme:S.futam.erme,ere:S.futam.ereklyek.slice()}));
   await p.evaluate(()=>goHomeScreen());await p.waitForLoadState("load");await p.waitForTimeout(2000);
   await p.evaluate(()=>document.getElementById("heWayPortya").click());await p.waitForLoadState("load");await p.waitForTimeout(2500);
+  await p.evaluate(()=>{portyaMenetMul=()=>1;});   /* 1.0.13.12.00: a menet szándéka (taktikai pakli) itt nem számít — a próba a bossokat / átkokat / ereklyéket méri */
   const utana=await p.evaluate(()=>({aj:JSON.stringify(S.futam.ajanlat),poz:S.futam.poz,erme:S.futam.erme,ere:S.futam.ereklyek.slice(),
     bolt:!!document.querySelector('#portyaBody [data-ptybolt]'),elad:!!document.querySelector('#portyaBody [data-ptybolt="e:0"]:disabled')}));
   ok(utana.bolt&&utana.elad&&utana.aj===elotte.aj&&JSON.stringify(utana.poz)===JSON.stringify(elotte.poz)&&utana.erme===elotte.erme&&JSON.stringify(utana.ere)===JSON.stringify(elotte.ere),
