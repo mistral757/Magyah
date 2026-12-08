@@ -10195,7 +10195,7 @@ html.fxLive[data-theme="reflektor"] .heTitle{animation:refTitle 1.15s cubic-bezi
    Forma: 1.0.MAJOR.MINOR.PATCH, a PATCH kétjegyű (00, 01 …). Az „1" az első
    kiadás, a „0", hogy még a kiadás előtt járunk. A régi sorozat (3.9.368-ig)
    a 1.0.4.8.02-nek felel meg (lásd ott a megfeleltetést). */
-const APP_VERSION="1.0.13.13.00";
+const APP_VERSION="1.0.13.13.01";
 /* ================= 🔊 HANG ÉS ZENE (3.9.163) =================
    KIMONDOTT KÉRÉS: „Nagyon tetszik a hangmintánk. Mindent csinálj, amit a
    folytatásnak írtál, és írj még kis apróságokat a meccseseményekhez is. És az
@@ -22230,9 +22230,22 @@ const TRAIT_BAND={
    mentésből érkezett játékos bármelyik mezője hiányozhat — ilyenkor a lista
    közepét adjuk vissza, mert az a "nem tudunk róla semmit" legőszintébb
    fordítása. */
-function karI(p){return (p&&p.karI!=null)?p.karI:Math.floor(KAR_LEVELS.length/2);}
-function kapI(p){return (p&&p.kapI!=null)?p.kapI:Math.floor(KAP_LEVELS.length/2);}
-function verI(p){return (p&&p.verI!=null)?p.verI:Math.floor(VER_LEVELS.length/2);}
+/* 🐞 1.0.13.13.01 — KIMONDOTT KÉRÉS (🐞 jegyzet jmxevlvsal9v8): „Portyázókban ne legyenek játékosoknak személyiség
+   tulajdonságai hatással semmi másra csak hogy mennyire jó kapitány az akit választasz" — a Portyában (futamMod) a
+   három jellemérték mindenkinél a skála közepe (semleges: nincs öltözői, kémia-, beilleszkedési, lap- vagy morál-hatás),
+   KIVÉVE a kapitányt (slots[captainIdx] — a moraleTargetIfCaptain is így számol egy jelöltet) és a kapitányság
+   értékelését: a captainSuitability, a captainBreakdownTxt, a captainReason és a kijelzett jellemsor (traitLine) a
+   jelölt SAJÁT valódi jellemét látja (trKapValos, név szerint) — a csapattársaké közben is semleges marad. A kijelzés (karTxt…) is ezt mutatja,
+   ezért a Portyában a jellemeket a kapitány-ajánlóban kell nézni. */
+const _trKapN=new Map();
+function trPortyaSemleges(p){
+  if(!p||(p.n&&_trKapN.get(p.n)))return false;
+  try{if(!futamMod())return false;const c=slots[captainIdx]&&slots[captainIdx].player;if(c&&p.n&&c.n===p.n)return false;}catch(e){return false;}
+  return true;}
+function karI(p){return (p&&p.karI!=null&&!trPortyaSemleges(p))?p.karI:Math.floor(KAR_LEVELS.length/2);}
+function kapI(p){return (p&&p.kapI!=null&&!trPortyaSemleges(p))?p.kapI:Math.floor(KAP_LEVELS.length/2);}
+function verI(p){return (p&&p.verI!=null&&!trPortyaSemleges(p))?p.verI:Math.floor(VER_LEVELS.length/2);}
+function trKapValos(n,fn){if(!n)return fn();_trKapN.set(n,(_trKapN.get(n)||0)+1);try{return fn();}finally{const v=_trKapN.get(n)-1;if(v>0)_trKapN.set(n,v);else _trKapN.delete(n);}}
 /* 0..1-re normált érték — minden képlet ezen dolgozik, tehát a szintek száma
    sosem szivárog be egy szorzóba. */
 function karN(p){return karI(p)/(KAR_LEVELS.length-1);}
@@ -23420,7 +23433,8 @@ function rollTraits(rnd){
 (function assignTraits(){
   SQUADS.forEach(sq=>sq.players.forEach(p=>{Object.assign(p,rollTraits());}));
 })();
-function traitLine(p){return `Karizma: ${karTxt(p)} · Kapcsolódás: ${kapTxt(p)} · Vérmérséklet: ${verTxt(p)}`;}
+function traitLine(p,...r){return trKapValos(p&&p.n,()=>traitLine0(p,...r));}   /* 🐞 1.0.13.13.01 — a kijelzés a valódi jellem */
+function traitLine0(p){return `Karizma: ${karTxt(p)} · Kapcsolódás: ${kapTxt(p)} · Vérmérséklet: ${verTxt(p)}`;}
 /* ---- MIT CSINÁL EZ A JELLEM? (3.9.56) ----
    BEJELENTETT KÉRÉS: „Mindenhol legyenek tisztázva ezek szerepei, mértéke."
    Eddig a három szint ott állt a lapon, és a felhasználónak magának kellett
@@ -57443,7 +57457,8 @@ function shortName(n){
   if(SHORTNAME_DISAMBIG[n])return SHORTNAME_DISAMBIG[n];
   return baseShortName(n);}
 let pendingCaptainIdx=-1;
-function captainReason(p){
+function captainReason(p){return trKapValos(p&&p.n,()=>captainReason0(p));}   /* 🐞 1.0.13.13.01 */
+function captainReason0(p){
   const bits=[];
   if(trKarVezer(p))bits.push(`erős karizma (${karTxt(p)})`);
   else if(karI(p)>=TRAIT_BAND.karVezer-1)bits.push(`vállalható karizma (${karTxt(p)})`);
@@ -62255,7 +62270,8 @@ function bondCaptainTerm(p,band){
   if(v==null)return 0;
   const t=Math.max(-1,Math.min(1,(v-b.mid)/b.half));
   return t*(b.w/2);}
-function captainSuitability(p,band){
+function captainSuitability(p,band){return trKapValos(p&&p.n,()=>captainSuitability0(p,band));}   /* 🐞 1.0.13.13.01 */
+function captainSuitability0(p,band){
   if(!p)return -999;
   /* A HÁROM JELLEMTAG, NORMÁLT SKÁLÁN. A számok pontosan a régi súlyokat
      adják vissza (karizma 0-40, kapcsolódás ±7,5, vérmérséklet 0-−8), csak
@@ -62286,7 +62302,8 @@ function captainSuitability(p,band){
      vérmérséklet   0 … −8    — csak büntet, sosem jutalmaz
    Vagyis: a JELLEM (karizma + kapcsolódás + vérmérséklet) a lehetséges
    pontok bő kétharmada — a többi a rutin és az öltözői helyzet. */
-function captainBreakdownTxt(jp,p){
+function captainBreakdownTxt(jp,p){return trKapValos((jp&&jp.n)||(p&&p.n),()=>captainBreakdownTxt0(jp,p));}   /* 🐞 1.0.13.13.01 */
+function captainBreakdownTxt0(jp,p){
   const t=[];
   const kar=Math.round(karN(jp)*40);
   t.push(`karizma +${kar}`);
@@ -97071,7 +97088,7 @@ function playMatchMotor(){
       const _mm=min/30+1;
       if(!S.auto&&!_ugras&&!(_mElo&&_mElo.cel>_mElo.t+1)){
         clearInterval(iv);iv=null;sbClockPause();
-        portyaMenetMutat(_mm,gf,ga,()=>{sbClockResume();iv=setInterval(tickFn,tickMs);});
+        portyaAnimUtan(()=>{if(MATCH_CTL==null)return;portyaMenetMutat(_mm,gf,ga,()=>{sbClockResume();iv=setInterval(tickFn,tickMs);});});   /* 🐞 1.0.13.13.01 — az animáció után */
         return;}
       if(S.auto||_ugras)try{portyaMenetAuto(_mm,gf,ga);}catch(e){}}
     /* 🗺️📋 1.0.13.3.04 — A PORTYA FÉLIDEI ÖLTÖZŐJE: a beszéd (a naplóba írva), utána a megszokott csereszünet */
@@ -97082,7 +97099,7 @@ function playMatchMotor(){
         if(subHalftimeStopOn())openHalftimeSubs(halftimeCtx(),()=>{sbClockResume();iv=setInterval(tickFn,tickMs);updateLiveSubBar();
           try{updateStrengthBar();}catch(e){}},{half:true,min:45});
         else{sbClockResume();iv=setInterval(tickFn,tickMs);}};
-      portyaFelidoMutat(gf,ga,tovabb);
+      portyaAnimUtan(()=>{if(MATCH_CTL==null)return;portyaFelidoMutat(gf,ga,tovabb);});   /* 🐞 1.0.13.13.01 — az animáció után */
       return;}
     if(min===45&&subHalftimeStopOn()&&!S.auto&&!DUEL&&!_ugras&&!(_mElo&&_mElo.cel>_mElo.t+1)){
       try{if(_mElo&&_mElo.cel)mDontesAlk(_mElo.t+1);}catch(e){}
@@ -97172,7 +97189,7 @@ function playMatchMotor(){
     animSzunet:()=>{if(!iv)return false;clearInterval(iv);iv=null;try{sbClockPause();}catch(e){}return true;},
     animFolytat:()=>{if(iv||MATCH_CTL==null)return;
       try{const hp=$("htSubPanel");if(hp&&!hp.classList.contains("hide"))return;}catch(e){}
-      try{if(document.getElementById("ptyFelido")||document.getElementById("ptyMenet"))return;}catch(e){}   /* 🗺️📋 1.0.13.3.04 — nyitott öltözői beszéd · 🃏 menet */
+      try{if(document.getElementById("ptyFelido")||document.getElementById("ptyMenet")||_ptyAnimVar)return;}catch(e){}   /* 🗺️📋 1.0.13.3.04 — nyitott öltözői beszéd · 🃏 menet · 🐞 1.0.13.13.01 — a döntés az animációra vár */
       try{sbClockResume();}catch(e){}iv=setInterval(tickFn,tickMs);},
     subsLeft:()=>HALFTIME_SUB_MAX-halfSubs.used.length,
     /* ---- ⏭ 1.0.9.4.00 — SZIMULÁCIÓ A MECCS VÉGÉIG ----
@@ -126892,19 +126909,34 @@ function portyaStilusBe(){
 function portyaSzerepZart(){const F=S.futam;if(!F||!S.style)return [];return (ROLE_KEYS_OF[S.style.key]||[]).filter(k=>(F.szerepek||[]).indexOf(k)<0);}
 function portyaSzerepSzint(){try{return styleTraitLevelIn(S.style,"szerepek");}catch(e){return 0;}}
 function portyaExtraLehet(){return !!(S.style&&S.futam);}
-function portyaSzerepNyit(key){
+function portyaSzerepNyit(key,kiN){
   const F=S.futam;if(!S.style||(ROLE_KEYS_OF[S.style.key]||[]).indexOf(key)<0||F.szerepek.indexOf(key)>=0)return null;
   F.szerepek.push(key);
-  let ki=null;try{const L=roleCandidates(key);if(L&&L.length){ki=L[0].n;roleAssign(key,ki);}}catch(e){}
+  let ki=null;try{if(kiN){ki=kiN;roleAssign(key,ki);}else{const L=roleCandidates(key);if(L&&L.length){ki=L[0].n;roleAssign(key,ki);}}}catch(e){}
   const D=ROLE_DEFS[key]||{};
   try{addLine(`🎽 <b>Új csapatstílus-szerep: ${D.ic||""} ${esc(D.n||key)}</b>${ki?` — ${esc(shortName(ki))} kapja (a 🎽 Szerepek menüben átírható)`:""}. ${esc(D.d||"")}`,"m mvp");}catch(e){}
   return ki;}
+/* 🐞 1.0.13.13.01 — KIMONDOTT KÉRÉS (🐞 jegyzet jmxevkzfqevv6): „Jutalom csapatszerepeknél te valaszthasd ki, ki kapja.
+   Legyen jelezve, ha olyannak adod, akinek már van szerepe, az akkor a korábbit felülírja és HUBban tudod újra kiosztani
+   a felülírt szerepet." — a szerep kiválasztása után a jelöltek listája (roleCandidates, a legjobb elöl); akinek már van
+   szerepe, annál ⚠️ jelzés: a régi szerepe gazdátlan lesz, a 🎽 Szerepek menüben újra kiosztható. */
+function portyaSzerepJeloltek(key){try{return (roleCandidates(key)||[]).slice(0,8);}catch(e){return [];}}
+function portyaSzerepeOf(n){try{const M=roleState().map;return Object.keys(M).filter(k=>M[k]===n);}catch(e){return [];}}
+function portyaSzerepJeloltHtml(F,key){
+  const D=ROLE_DEFS[key]||{},L=portyaSzerepJeloltek(key);
+  return `<div class="ptyDrK">🎽 ${D.ic||""} ${esc(D.n||key)} — ki kapja?</div><p class="ptyKulcsar">${esc(D.d||"")}</p><div class="ptyOszt">`
+    +(L.length?L.map((p,i)=>{const sl=slots.find(x=>x&&x.player&&x.player.n===p.n),reg=portyaSzerepeOf(p.n);
+      return `<button type="button" class="ptyOsztB" data-ptyextra="szerepki:${i}"><b>${i===0?"⭐ ":""}${esc(shortName(p.n))} · ${esc(sl?sl.pos:(p.pos&&p.pos[0])||"")} · ${portyaR(p)}</b>`
+        +`<span>${i===0?"A rendszer ajánlata. ":""}${reg.length?`⚠️ Már szerepe van: ${reg.map(k=>esc((ROLE_DEFS[k]||{}).n||k)).join(", ")} — ez felülíródik; a régit a HUB 🎽 Szerepek menüjében újra kioszthatod.`:"Még nincs szerepe."}</span></button>`;}).join("")
+      :`<p class="ptyKulcsar">Most nincs a szerepre alkalmas játékos — a szerep kinyílik, és a 🎽 Szerepek menüben később kioszthatod.</p><button type="button" class="ptyOsztB" data-ptyextra="szerepki:-1"><b>Kinyitom gazda nélkül</b></button>`)
+    +`</div><div class="ptyGombok"><button type="button" class="btn-s" data-ptyextra="vissza">← Másik jutalom</button></div>`;}
 function portyaExtraHtml(F){
+  if(F.ajanlat&&F.ajanlat.extra&&F.ajanlat.extra.jelolt)return portyaSzerepJeloltHtml(F,F.ajanlat.extra.jelolt);   /* 🐞 1.0.13.13.01 */
   const zart=portyaSzerepZart(),lv=portyaSzerepSzint(),st=styleByKey(S.style.key)||{};
   let h=`<div class="ptyDrK">🎽 Plusz jutalom — szerep vagy skill?</div>`
     +`<p class="ptyKulcsar">A ládák előtt még egy döntés: ${st.ic||""} <b>${esc(st.n||"")}</b> szerepet nyitsz, vagy pörgetsz egy új skillt.</p><div class="ptyOszt">`;
   if(zart.length)h+=zart.map(k=>{const D=ROLE_DEFS[k]||{};let ki="";try{const L=roleCandidates(k);if(L&&L[0])ki=shortName(L[0].n);}catch(e){}
-    return `<button type="button" class="ptyOsztB" data-ptyextra="szerep:${k}"><b>🎽 Szerep: ${D.ic||""} ${esc(D.n||k)}</b><span>${esc(D.d||"")}${ki?` · ő kapná: <b>${esc(ki)}</b>`:""}</span></button>`;}).join("");
+    return `<button type="button" class="ptyOsztB" data-ptyextra="szerep:${k}"><b>🎽 Szerep: ${D.ic||""} ${esc(D.n||k)}</b><span>${esc(D.d||"")}${ki?` · ajánlott: <b>${esc(ki)}</b> — te választod ki, ki kapja`:""}</span></button>`;}).join("");
   else if(lv<3)h+=`<button type="button" class="ptyOsztB" data-ptyextra="szint"><b>🎽 Erősebb szerepek (${lv} → ${lv+1}. szint)</b><span>Mind a három szereped erősebb lesz.</span></button>`;
   h+=`<button type="button" class="ptyOsztB" data-ptyextra="skill"><b>✨ Skill-pörgetés</b><span>A skill-kerék új képességet ad (vagy egy félkészet visz tovább) — te döntöd el, ki kapja.</span></button></div>`
     +`<div class="ptyGombok"><button type="button" class="btn-s" data-ptyextra="kihagy">Kihagyom</button></div>`;
@@ -126912,7 +126944,12 @@ function portyaExtraHtml(F){
 function portyaExtraValaszt(mit){
   const F=S.futam;if(!futamFut()||F.fazis!=="jutalom"||!F.ajanlat||!F.ajanlat.extra||F.ajanlat.extra.kesz)return;
   const X=F.ajanlat.extra;
-  if(/^szerep:/.test(mit)){const k=mit.slice(7);if(portyaSzerepZart().indexOf(k)<0)return;portyaSzerepNyit(k);X.kesz="szerep";}
+  if(/^szerep:/.test(mit)){const k=mit.slice(7);if(portyaSzerepZart().indexOf(k)<0)return;X.jelolt=k;}   /* 🐞 1.0.13.13.01 — előbb: ki kapja? */
+  else if(/^szerepki:-?\d+$/.test(mit)){const k=X.jelolt;if(!k||portyaSzerepZart().indexOf(k)<0)return;const i=+mit.slice(9),p=i>=0?portyaSzerepJeloltek(k)[i]:null;if(i>=0&&!p)return;
+    const elozo=p?portyaSzerepeOf(p.n):[];portyaSzerepNyit(k,p?p.n:null);if(i<0)try{roleAssign(k,null);}catch(e){}
+    if(elozo.length)try{addLine(`🎽 ${esc(shortName(p.n))} régi szerepe (${elozo.map(x=>esc((ROLE_DEFS[x]||{}).n||x)).join(", ")}) gazdátlan lett — a 🎽 Szerepek menüben újra kioszthatod.`,"m ev");}catch(e){}
+    X.jelolt=null;X.kesz="szerep";}
+  else if(mit==="vissza"){X.jelolt=null;}
   else if(mit==="szint"){const lv=portyaSzerepSzint();if(lv>=3||portyaSzerepZart().length)return;
     S.style.traits.szerepek=lv+1;   /* a hatás-lista gyorsítótára a szintek aláírásából magától frissül */
     try{addLine(`🎽 <b>Kiosztott szerepek ${lv+1}. szint</b> — a három szerep erősebb.`,"m mvp");}catch(e){}X.kesz="szint";}
@@ -127120,7 +127157,11 @@ function portyaCsapatHtml(nyitva){
    ömlesztve menüpontok nélkül: taktika, csúszkák, szerepek, arculat, cserék."
    A Portya saját oldalbetöltésben él (_portyaCtx), tehát a karrier HUB-ját ez nem érinti: a body.ptyHub osztály a CSS-ben
    elrejti a többit, a menü öt gombja pedig egy lapos listába költözik (a kezelőik a helyükön maradnak). */
-const PORTYA_HUB_MENU=["hubTacticsBtn","hubDialBtn","hubRolesBtn","hubIdentityBtn","hubHalftimeSubsBtn"];
+/* 🐞 1.0.13.13.01 — KIMONDOTT KÉRÉS (🐞 jegyzet jmxevzk17a7io): „Hiányzik a portyázók menüből a felállás módosítás és
+   kéne felállás presetes menüpont is, hogy lehessen könnyen váltogatni felállásokat." · (🐞 jegyzet jmxevmcgm2a3t):
+   „Hiányzik a kapitány váltás menüpont a menüből" — a lapos menüben a Felállás módosítása, a Felállás- és
+   csere-presetek és a Kapitányváltás is ott van. */
+const PORTYA_HUB_MENU=["hubTacticsBtn","hubFormationBtn","hubPresetBtn","hubCaptainBtn","hubDialBtn","hubRolesBtn","hubIdentityBtn","hubHalftimeSubsBtn"];
 function portyaHubEgyszerusit(){
   const on=typeof futamMod==="function"&&futamMod();
   document.body.classList.toggle("ptyHub",!!on);
@@ -127356,6 +127397,17 @@ function portyaSzandekHuz(N,m,gf,ga){
   const valt=rnd()<(nagy?.35:.2)+(portyaHofokP(F,3)?.15:0)&&Object.values(W2).some(x=>x>0)?huz(W2):null;   /* a csel: a menet felénél átfordul */
   return {sz,valt};}
 function portyaSzandek(N){return [portyaSzandekHuz(N,1,0,0).sz];}   /* (a régi hívóknak: az 1. menet) */
+/* 🐞 1.0.13.13.01 — KIMONDOTT KÉRÉS (🐞 jegyzet jmxevhxpg2ah9): „A határpontok feladatai az animációk lefutása után
+   jöjjenek. Az animációk mindig 5 perc lemaradásban vannak, így azt be kell várni. Mostani verzióban sokszor lapkijátszás
+   közben fut az animáció a háttérben." — a 30./60. perc menet-képernyője és a félidei öltöző előbb megvárja, hogy a
+   jelenetsor kiürüljön (_evaFut, _evaSor, a gólsor várakozása); addig az óra áll, és a jelenet vége sem indítja újra
+   (_ptyAnimVar — lásd MATCH_CTL.animFolytat). Biztonsági plafon: 30 mp. */
+let _ptyAnimVar=false;
+function portyaAnimUtan(fn){
+  const kesz=()=>{try{return !(_evaFut||_evaSor.length||_kozv.var);}catch(e){return true;}};
+  if(kesz()){fn();return;}
+  _ptyAnimVar=true;let n=0;
+  const t=setInterval(()=>{if(kesz()||++n>200){clearInterval(t);_ptyAnimVar=false;try{fn();}catch(e){}}},150);}
 /* a meccs kártya-állapota (a meccs azonosítójához kötve) */
 let _ptyMenet={tag:null};
 function portyaMenetAll(){
