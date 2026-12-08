@@ -11,7 +11,7 @@
      2. a draft végén a klub csapatstílusa az osztály (S.style), a szerepek zárva;
      3. győzelem után a plusz jutalom: szerep-nyitás (a legjobb jelölt kapja, a szerep él) vagy skill-pörgetés (a skill-kerék
         jön, utána vissza a ládákhoz); minden szerep nyitva → a szerepek szintje nő;
-     4. a térkép emeletenként 10 sor, a 4. és a 8. egyetlen 🏛️ Klubház, minden út átmegy rajta (1000 mag);
+     4. a térkép emeletenként 12 sor (1.0.13.12.02-tól; előtte 10), az 5. és a 10. egyetlen 🏛️ Klubház, minden út átmegy rajta (1000 mag);
      5. Klubház: képesség (3 ajánlat, csak Portyában értelmes, egy szint nyílik) · két átigazolási esemény (csak
         játékosokról) · három draft-pörgetés (a hely a sorsé, három különböző hely, a választott az ő helyére áll);
      6. taktika-plafon: az 1. emeleten 99, a 2.-on 125, a 3.-on 150;
@@ -62,7 +62,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   const s3=await p.evaluate(()=>{const F=S.futam;F.fazis="terkep";ptyKovMeccs();portyaEredmeny(3,0);portyaKepernyo();
     const o={fazis:F.fazis,gombok:[...document.querySelectorAll("[data-ptyextra]")].map(x=>x.dataset.ptyextra),ladaElotte:document.querySelectorAll("[data-ptylada]").length};
     document.querySelector('[data-ptyextra^="szerep:"]').click();
-    o.szerepek=F.szerepek.slice();o.map=Object.assign({},roleState().map);o.aktiv=roleStyleActive();o.ladaUtana=document.querySelectorAll("[data-ptylada]").length;
+    o.szerepek=F.szerepek.slice();o.map=Object.assign({},roleState().map);o.aktiv=roleStyleActive();o.lapJut=!!document.querySelector("[data-ptytlap]");ptyLapKihagy();   /* 1.0.13.12.02: a ládák előtt a taktikai lap (kihagyjuk) */
+    o.ladaUtana=document.querySelectorAll("[data-ptylada]").length;
     /* minden szerep nyitva → szint */
     portyaJutalomValaszt(-1);F.szerepek=ROLE_KEYS_OF.bombazok.slice();
     ptyKovMeccs();portyaEredmeny(3,0);portyaKepernyo();
@@ -78,17 +79,18 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   await w(2500);
   const s3c=await p.evaluate(()=>{const wr=document.getElementById("skillAssignWrap");const x=wr&&[...wr.querySelectorAll("*")].find(e=>e.onclick&&e.offsetParent);if(x)x.click();return !!x;});
   await w(1500);
-  const s3d=await p.evaluate(()=>({skill:!document.getElementById("scSkill").classList.contains("hide"),pty:!document.getElementById("scPortya").classList.contains("hide"),lada:document.querySelectorAll("[data-ptylada]").length}));
+  const s3d=await p.evaluate(()=>(ptyLapKihagy(),{skill:!document.getElementById("scSkill").classList.contains("hide"),pty:!document.getElementById("scPortya").classList.contains("hide"),lada:document.querySelectorAll("[data-ptylada]").length}));
   ok(s3b.skill&&!s3b.pty&&s3c&&!s3d.skill&&s3d.pty&&s3d.lada>=2,"3. skill-pörgetés: a skill-kerék, utána vissza a ládákhoz",{s3b,s3c,s3d});
 
   /* --- 4. térkép --- */
   const t4=await p.evaluate(()=>{let rossz=0,nemAt=0;
     for(let m=1;m<=1000;m++){const T=portyaTerkepGen(m,80,1+(m%3));
-      if(!portyaTerkepErvenyes(T)||T.sorok.length!==10)rossz++;
-      if(!(T.sorok[3].length===1&&T.sorok[3][0].t==="allomas"&&T.sorok[7].length===1&&T.sorok[7][0].t==="allomas"))nemAt++;
-      if(T.sorok[2].some(N=>N.ki.join()!=="0")||T.sorok[6].some(N=>N.ki.join()!=="0"))nemAt++;}
+      if(!portyaTerkepErvenyes(T)||T.sorok.length!==PORTYA_SOROK)rossz++;   /* 1.0.13.12.02: 12 sor, a Klubház az 5. és a 10. */
+      const [a,c]=portyaAllomasSorok(PORTYA_SOROK);if(!(T.sorok[a].length===1&&T.sorok[a][0].t==="allomas"&&T.sorok[c].length===1&&T.sorok[c][0].t==="allomas"))nemAt++;
+      if(T.sorok[a-1].some(N=>N.ki.join()!=="0")||T.sorok[c-1].some(N=>N.ki.join()!=="0"))nemAt++;
+      if(T.sorok.slice(0,PORTYA_KEZDO_MECCS).some(r=>r.some(N=>N.t!=="meccs")))nemAt++;}   /* 1.0.13.12.02: az első három sor csupa meccs */
     return {rossz,nemAt};});
-  ok(t4.rossz===0&&t4.nemAt===0,"4. 1000 mag: 10 sor, a 4. és a 8. egyetlen 🏛️ Klubház, minden út átmegy rajta",t4);
+  ok(t4.rossz===0&&t4.nemAt===0,"4. 1000 mag: 12 sor (1.0.13.12.02), az 5. és a 10. egyetlen 🏛️ Klubház, minden út átmegy rajta; az első három sor csupa meccs",t4);
 
   /* --- 5. Klubház --- */
   const k5=await p.evaluate(()=>{const F=S.futam;F.fazis="terkep";F.ajanlat=null;

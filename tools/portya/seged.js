@@ -31,4 +31,8 @@ module.exports=function(){
     return null;};
   /* 1.0.13.12.00 — a taktikai pakli menet-képernyője (#ptyMenet): a régi próbák meccsei ne akadjanak meg rajta —
      „Lap nélkül megyek". A pakli próbája kikapcsolja (window.PTY_MENET_KEZI=true). */
-  setInterval(()=>{try{if(window.PTY_MENET_KEZI)return;const b=document.getElementById("ptyMenetOk");if(b)b.click();}catch(e){}},150);};
+  setInterval(()=>{try{if(window.PTY_MENET_KEZI)return;const b=document.getElementById("ptyMenetOk");if(b)b.click();}catch(e){}},150);
+  /* 1.0.13.12.02 — győzelem után a ládák előtt egy taktikai lap a háromból: a próbák kihagyják (ptyLapKihagy, vagy a
+     jutalom-lépésben a ptyKovMeccs). A pakli próbája kézzel választ (window.PTY_TLAP_KEZI=true). */
+  window.ptyLapKihagy=function(){const F=S.futam;if(F&&F.fazis==="jutalom"&&F.ajanlat&&Array.isArray(F.ajanlat.tlap)&&!F.ajanlat.tlapKesz){portyaLapValaszt(-1);return true;}return false;};
+  const _ex=window.ptyExtraKihagy;window.ptyExtraKihagy=function(){const r=_ex();if(!window.PTY_TLAP_KEZI)window.ptyLapKihagy();return r;};};

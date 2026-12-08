@@ -14,10 +14,10 @@ A választások: „1. 3+ 1 a félidőben egy special. 2. Játékosonként 3. ma
 
 | Fázis | Mi | Állapot |
 |---|---|---|
-| **P1** | 3 menet (0., 30., 60. perc) · az ellenfél szándéka · ⚡ Lendület · 10 lapos kezdőpakli | **ez a verzió** |
-| P2 | Játékosonkénti erőnlét; a lapoknak erőnlét-ára van (a kijelölt játékosok fáradnak) · rotáció · Edzőtábor hármas választás | következik |
-| P3 | Paklitépítés: lap-jutalom győzelem után (1 a 3-ból, kihagyható) · lap eltávolítása / fejlesztése · átoklapok · osztályonkénti kezdőpakli | — |
-| P4 | Boss-ereklyék hátránnyal · Hőfok-módosítók · a lapok 3D jelenete | — |
+| **P1** | 3 menet (0., 30., 60. perc) · az ellenfél szándéka · ⚡ Lendület · 10 lapos kezdőpakli | ✓ ez a verzió; átdolgozva: 1.0.13.12.02 |
+| P2 | Játékosonkénti erőnlét; a lapoknak erőnlét-ára van (a kijelölt játékosok fáradnak) · rotáció · Edzőtábor hármas választás | ✓ 1.0.13.13.00 |
+| P3 | Paklitépítés: lap-jutalom győzelem után (1 a 3-ból, kihagyható) · lap eltávolítása / fejlesztése · átoklapok · osztályonkénti kezdőpakli | ✓ 1.0.13.12.02 (jutalom, átok, kidobás) · 1.0.13.13.00 (fejlesztés, osztálypakli) |
+| P4 | Boss-ereklyék hátránnyal · Hőfok-módosítók · a lapok 3D jelenete | ✓ 1.0.13.13.00 |
 
 ## P1 — ami bekerült
 
