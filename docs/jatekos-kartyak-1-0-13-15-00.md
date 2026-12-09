@@ -1,0 +1,82 @@
+# 🎴 Játékos-kártyák (1.0.13.15.00-tól)
+
+KIMONDOTT KÉRÉS: „Növelné a játék immerziot, ha a draftnál (legyen az portya vagy sima) ténylegesen játékos kártyák
+lennének. Készítsünk kártya modelleket különböző méretű megjelenéshez. A sima draftnál mivel nem tudjuk a játékosok
+értékelését, alapból mindenki karytája szürke és csak felforsitas után kap szint + POT számot. Portyánál a játékos
+ratingja adja a színt, de az arc mindig legyen ott, plusz ami még ráfér a mérettől függően. Lehetne a portya draftnál
+mindig egy pakli nyitás animáció az egyes draft köröknel, mindig felirat a csomagoláson, hogy milyen pozira jön a nyitás,
+aztán egyesével vegiglapozhatók a kártyák (Yu-Gi-Oh szerűen), és kiválasztható, melyiket akarod. A sima draftnál pedig
+lehessen választani, hogy lista nézetben kéred a draft köröket vagy csapatpakli csomagolásosan … A kártyaszínek legyenek
+többszintűek. … fehér és bronz alulra, felülre pedig gyémánt a lila alá, a lila fölé pedig fekete-arany, majd utána a
+piros, végül csillogós UR (Yu-Gi-Oh) hatású. … ezek a kártyák ugye a sima módban a szezonkártya témával valahogy össze
+kéne hogy egyeztetődjenek. És ezek a kártyák minél több helyen megjeleníthetővé kéne váljanak. hUB, felállás, igazolás,
+stb."
+
+A munka három részben készül:
+- **K1:** a kártyamodell és a Portya-draft csomagja;
+- **K2:** a sima draft csomag-nézete;
+- **K3:** a kártyák a játék többi részén, és a szezonkártya-összehangolás.
+
+## K1 — a kártyamodell (`jkKartya`)
+
+### Kilenc szint
+fehér · bronz · ezüst · arany · gyémánt · lila · fekete-arany · piros · **UR**, és a szürke a még fel nem mért lap.
+
+| Szint | Rating (`jkTierR`) | POT (`jkTierPot`) | Szezonkártya (`JK_SZEZON`) |
+|---|---|---|---|
+| Fehér | < 70 | < 1250 | — |
+| Bronz | 70–74 | 1250–1629 | — |
+| Ezüst | 75–79 | 1630–2229 (medián fölött) | Ezüst |
+| Arany | 80–84 | 2230–3039 (P75) | Gold |
+| Gyémánt | 85–87 | 3040–3699 (P90) | Diamond |
+| Lila | 88–90 | 3700–4399 | Stellar |
+| Fekete-arany | 91–93 | 4400–5259 | Mítikus |
+| Piros | 94–97 | 5260–6499 (P99) | Gyilkos, Vadista szandál |
+| UR | 98+ | 6500+ | GODLIKE |
+
+A POT-határok a mért draft-eloszlásra épülnek (medián 1630, P75 2230, P90 3040, P99 5260).
+
+A szintek megjelenése:
+- az arany fölött végigfut a lapon egy fény-sáv;
+- a gyémántnak csiszolt mintája van;
+- a fekete-aranynak aranyszegélye;
+- a pirosnak lángoló fénye;
+- az UR sötét lap holografikus szivárvány-fóliával, csillámokkal és szivárvány-kerettel.
+
+### Négy méret
+A méret az em-alapú skála, egy betűméret állítja:
+
+| Méret | Hol | Mi van rajta |
+|---|---|---|
+| mini | pálya | Rating, poszt, arc, név |
+| kis | listák | + zászló, klub · idény, szint |
+| közép | draft | + skill, jelvények (kémia, ár, kedvelt), szezonkártya |
+| nagy | lapozó, adatlap | ugyanez nagyban |
+
+- **Az arc** mindig rajta van: `faceImgHtml`, a klub mezében, alul elhalványuló portréként.
+- **A hátlap** a klub vagy a csomag színeiben van, aranyszegélyes MAGYAH-jellel.
+- **A felfordulás** (`jkFordul`) a hátlapról az előlapra vált; a lila fölötti lap ilyenkor felvillan (`jkVillan`).
+
+### A csomag (`jkCsomag`)
+Fóliacsomag cakkos szélekkel és mozgó fénnyel. Rajta a márka, az ikon, a cím, a kör és a lapok száma. Bontáskor
+megrázkódik, a teteje leszakad, a teste lecsúszik.
+
+## K1 — a Portya-draft csomagja
+- **A csomag:** minden kör egy lezárt csomag. A felirata a hely és a poszt („Kezdő · Középcsatár”), a kör, és a lapok
+  száma („3 + 1 IKON LAP”). A színe a poszt csoportjáé: kapus sárga, védő kék, középpályás zöld, csatár piros.
+- **A bontás:** koppintásra megy, utána jön a **lapozó**:
+  - egyszerre egy nagy kártya látszik, amely az első megnézéskor a hátlapjáról fordul fel;
+  - lapozni ◀ ▶ gombbal vagy söpréssel lehet, a pöttyök mutatják, mit láttál már;
+  - bármelyik lapnál ott a „✅ Őt választom”;
+  - a végén (vagy a „⏩ Mind egyben” gombbal) jön az **áttekintés**: a kör minden lapja egymás mellett, onnan is
+    választható, és a „🎴 Újra végiglapozom” visszavisz a lapozóba.
+- **A lapok:**
+  - a színük a Rating szintje;
+  - az Ikon 👑 IKON cimkét és az árát („😈 −1 ❤️”) viseli;
+  - jelvény mutatja a kedvelt posztot (az osztály ikonjával) és a kémia-növekményt („🔗 +2”);
+  - rajtuk a klub és az idény, valamint a skill.
+- **Az állapot** csak a képernyőé: újratöltés után a kör csomagja újra lezárva jön. Automatikus játékban és a
+  próbákban rögtön az áttekintés látszik (`PTY_PACK_TESZT` kapcsolja be a próbában).
+
+## Próba
+`tools/kartyak-k1-1-0-13-15-00-proba.js`
