@@ -1,7 +1,52 @@
 # 🐞 Fejlesztői jegyzetek
 
-138 jegyzet · a legújabb elöl.
+142 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxfzxjqs8uyx — Nehézség / egyensúly: túl könnyű vagy túl nehéz · normál
+
+- **Mikor:** 2026-12-09T10:39:31.636Z · v1.0.13.13.00
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Az átigazolási eseményben pörgetett játékos, akit kapunk, mindig legyen scalelve a csapatunk erejéhez. Tehát egy ikon ne 90es legyen amikor minden jatkosom 105+ hanem sokkal inkább mondjuk 110-120as.
+
+---
+
+## jmxfzteb6jm3r — Tanítás: rossz helyre visz / nem nyitja ki, amit kéne (menü, csoport, lap) · normál
+
+- **Mikor:** 2026-12-09T10:36:17.970Z · v1.0.13.13.00
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Fejlesztőklzpontban a döntéseidnél kérjen megerősítést. És mindenhol, ami új funkció és  a döntés előtt nem kérünk jelenleg megerősítést.
+
+---
+
+## jmxfzr0it9fgc — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-09T10:34:26.789Z · v1.0.13.13.00
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Ollora gólnál és reptér gólnál nincs sajátos animáció
+
+---
+
+## jmxfzq119fuaq — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-09T10:33:40.797Z · v1.0.13.13.00
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> A tessék zolika skill gól animációjában hiányzik az előkészítő játékos. 
+> A feedet és magát a skillt is javítsuk aszerint, hogy a tessék zolika skill lényege, hogy aki ezt kapja, az egy nagyon önzetlen játékos, aki mindig próbál találni, különösen 1 embernek, akivel a legjobb az összhang+kémiák kombója.
 
 ---
 
