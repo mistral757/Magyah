@@ -1,6 +1,9 @@
 /* 🗺️ 1.0.13.3.02 — a Portya-próbák közös segédje: a lapba injektálva (addInitScript) a térképes futamot a következő
    meccs-csomópontig (vagy a bossig) viszi. A nem-meccs csomópontokat a legsemlegesebb úton zárja le. */
 module.exports=function(){
+  /* 1.0.13.13.03 — a Portya döntései megerősítést kérnek (askConfirm): a próbák alapból kihagyják; a megerősítés próbája
+     visszakapcsolja (window.PTY_NINCS_MEGEROSITES=false). */
+  window.PTY_NINCS_MEGEROSITES=true;
   window.ptyKovMeccs=function(){
     const F=S.futam;
     for(let k=0;k<80&&F.allapot==="fut";k++){

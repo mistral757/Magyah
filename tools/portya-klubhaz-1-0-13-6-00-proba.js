@@ -55,13 +55,14 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     o.menu=[...document.querySelectorAll("#hubActions button")].filter(x=>x.offsetParent&&!x.classList.contains("hubBackBtn")).map(x=>x.id);
     return o;});
   ok(h1.bal&&h1.roster&&h1.rejtett.length===0&&/Portyára/.test(h1.vissza),"1. a HUB-ban csak a csapategyensúly és a játékoslista; vissza a Portyára",h1);
-  ok(JSON.stringify(h1.menu)===JSON.stringify(["hubTacticsBtn","hubDialBtn","hubRolesBtn","hubIdentityBtn","hubHalftimeSubsBtn"]),"1. a menü lapos: taktika, csúszkák, szerepek, arculat, cserék",h1.menu);
+  ok(JSON.stringify(h1.menu)===JSON.stringify(["hubTacticsBtn","hubFormationBtn","hubPresetBtn","hubCaptainBtn","hubDialBtn","hubRolesBtn","hubIdentityBtn","hubHalftimeSubsBtn"]),"1. a menü lapos: taktika, felállás, presetek, kapitány (1.0.13.13.01), csúszkák, szerepek, arculat, cserék",h1.menu);
   await p.evaluate(()=>{try{hubMidSeasonReturn();}catch(e){}});await w(300);
 
   /* --- 3. plusz jutalom --- */
   const s3=await p.evaluate(()=>{const F=S.futam;F.fazis="terkep";ptyKovMeccs();portyaEredmeny(3,0);portyaKepernyo();
     const o={fazis:F.fazis,gombok:[...document.querySelectorAll("[data-ptyextra]")].map(x=>x.dataset.ptyextra),ladaElotte:document.querySelectorAll("[data-ptylada]").length};
     document.querySelector('[data-ptyextra^="szerep:"]').click();
+    o.jeloltLista=document.querySelectorAll('[data-ptyextra^="szerepki:"]').length;document.querySelector('[data-ptyextra="szerepki:0"]').click();   /* 1.0.13.13.01: te választod ki, ki kapja */
     o.szerepek=F.szerepek.slice();o.map=Object.assign({},roleState().map);o.aktiv=roleStyleActive();o.lapJut=!!document.querySelector("[data-ptytlap]");ptyLapKihagy();   /* 1.0.13.12.02: a ládák előtt a taktikai lap (kihagyjuk) */
     o.ladaUtana=document.querySelectorAll("[data-ptylada]").length;
     /* minden szerep nyitva → szint */
