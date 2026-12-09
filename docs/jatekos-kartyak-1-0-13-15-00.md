@@ -127,3 +127,45 @@ Próba: `tools/kartyak-k2-1-0-13-15-01-proba.js`
   - Felmérve a POT-becslés szintjével és a POT-tal jelenik meg; a szezonkártya itt is felemelheti.
 
 Próba: `tools/kartyak-k3-1-0-13-15-02-proba.js`
+
+## 1.0.13.15.03 — hosszú nevek, HUB-sor kártyája, jegyzet jmxgj4zo52nmk
+
+### Hosszú nevek a lapon
+KIMONDOTT KÉRÉS: „az egyik screenshoton szövegösszecsúszásokat láttam a kártyán. Ezt ellenőrizd majd, ne legyenek a hosszú
+neveknél se parák. Megoldás lehet pl. Hogy csak a "becenév" legyen kiírva ilyenkor"
+- A lapon a rövid név (becenév) áll, teljes név a súgóban (title).
+- **Zsugorítás:** ha a név a mérethez hosszú, a betű zsugorodik, legfeljebb 0,5-re. A hossz a széles betűkkel súlyozott.
+  Mérethatárok: mini 8, kis 10, közép és nagy 12 egység.
+- **Rövidítés:** ha 0,62-n sem férne el, egy tag marad belőle: az első (ha legalább 3 betűs), különben a leghosszabb.
+  Szóköz és kötőjel mentén is darabol, így „Papírzsebkendő Jean” → PAPÍRZSEBKENDŐ, „Vrájt-Filipszilonos” → VRÁJT.
+- **Jellem:** legfeljebb két sor.
+- **Mini lap:** a poszt címkét kap, így a sötét hajon is olvasható.
+- **Próba:** a 40 leghosszabb név mind a négy méretben, teljes tartalommal (160 lap). Nincs levágás, átfedés, kilógás.
+
+### A HUB-sor kártyája
+KIMONDOTT KÉRÉS: „a HUB-ba valahogy nem tudnánk beépíteni ezt? Hogy mondjuk a játékos nevének sávja baloldalon ennek a
+kártyának egy megfelelőre lekicsinyített verziójával induljon?"
+- A keretlista minden sora a játékos **mikro-kártyájával** indul (kb. 40 × 57 px): az arc a mezben, a szint színében
+  és csillogásával, a sarokban a Rating.
+- **A szín** a játékos saját Ratingjéből és szezonkártyájából jön. Egy rossz posztra állított 87-es is gyémánt marad.
+- **A szám a sarokban** ugyanaz, amit a sor jobb széle mutat (a poszthoz igazított Rating).
+
+### 🐞 jmxgj4zo52nmk — Portya: tiszta lap emeletenként, és a jegyzet-típusok
+- KIMONDOTT KÉRÉS: „portya stage-ek között legyen törölve minden piros, sárga és sérülés.”
+  - Az új emeletre (és az Időgép új korszakába) lépve minden sárga lap, eltiltás és sérülés törlődik (`portyaTisztaLap`).
+  - A feed kiírja, mi törlődött.
+- KIMONDOTT KÉRÉS: „Kéne egy játékmechanika hibátípus ide a legördülő menüben … az eddig jegyzetek jellege alapján frissítsd a
+  legördülő menü témapontjait”.
+  - Az eddigi 143 jegyzet alapján új típusok:
+    - Játékmechanika;
+    - Portya / Labirintus;
+    - 3D jelenet: kamera, vágás, tempó (külön a figuráktól);
+    - Meccs-feed / kommentár;
+    - Skill / csapatstílus / szerep / kémia;
+    - Kártya / draft;
+    - Talizmán / ereklye;
+    - Telefon / böngésző.
+  - Ötletnek új: Portya-ötlet, Játékélmény (unalmas, nincs tétje), Játékmechanika átalakítása, HUB / menü.
+  - A leggyakoribbak elöl. A régi kulcsok megmaradtak, így a régi jegyzetek típusa is kiírható.
+
+Próba: `tools/kartyak-nevek-1-0-13-15-03-proba.js`
