@@ -78,5 +78,28 @@ megrázkódik, a teteje leszakad, a teste lecsúszik.
 - **Az állapot** csak a képernyőé: újratöltés után a kör csomagja újra lezárva jön. Automatikus játékban és a
   próbákban rögtön az áttekintés látszik (`PTY_PACK_TESZT` kapcsolja be a próbában).
 
-## Próba
-`tools/kartyak-k1-1-0-13-15-00-proba.js`
+Próba: `tools/kartyak-k1-1-0-13-15-00-proba.js`
+
+## K2 — a sima draft csapatpaklija (1.0.13.15.01)
+- **A nézet:** a draft tetején választható: 📋 Lista vagy 🎴 Csapatpakli. A választás megmarad (`draftNezet30_0`).
+  - Alapból a csapatpakli jön; a gépi próbákban a lista.
+- **Egy draft, két arc:** a két nézet ugyanannak a `renderSquad`-hívásnak két felülete. A felmérési keret, a felmért
+  nevek, az edző tippje és a választás közös. A nézetváltás nem rajzol újra, így a keret nem sorsolódik újra.
+- **A csomag:**
+  - a kipörgetett klub két színében, a klub mezével;
+  - rajta a klub neve, az idény, a kör (vagy a pad-kategória) és a lapok száma.
+- **A lapok:**
+  - Kibontás után egyesével lapozhatók (◀ ▶, söprés, pöttyök; a felmért lap pöttye aranykeretes).
+  - A karrierben a lap **szürke**:
+    - rajta az arc, a név, a poszt, a zászló, a klub · idény · kor;
+    - alatta a jellem (karizma, kapcsolódás, vérmérséklet);
+    - a Rating helyén „?”.
+  - A **👁 Felmérés** megfordítja a lapot:
+    - a POT-becslés szerinti szint (`jkTierPot`) és a POT ott a lapon;
+    - a lila fölötti lap felvillan;
+    - a lista sora is átfordul.
+  - Klasszikus módban a lap rögtön a Rating szintjével jön (vakon szürke).
+  - Jelvények: „👔 az edző tippje”, „már nálad”, „nincs szabad posztja”.
+- **A választás:** az „✅ Őt választom” a lap alatt van, a lista útját járja (posztválasztás a pályán, vagy a pad).
+
+Próba: `tools/kartyak-k2-1-0-13-15-01-proba.js`
