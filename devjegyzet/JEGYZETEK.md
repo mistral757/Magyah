@@ -1,7 +1,19 @@
 # 🐞 Fejlesztői jegyzetek
 
-142 jegyzet · a legújabb elöl.
+143 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxgj4zo52nmk — Egyéb hiba · normál
+
+- **Mikor:** 2026-12-09T19:37:11.573Z · v1.0.13.14.00
+- **Hol:** Pálya + HUB
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> Kéne egy játékmechanika hibátípus ide a legördülő menüben választhatóként. Sőt! Az eddig jegyzetek jellege alapján frissítsd a legördülő menü témapontjait itt a dev jegyzetekben, mert elég ritkán érzem azt, hogy olyat tudok választani, ami tényleg odaillik. Mindegy. 
+> Szóval azt akartam amúgy, hogy portya stage-ek között legyen törölve minden piros, sárga és sérülés.
 
 ---
 
