@@ -44,7 +44,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     while(portyaDraftFut()){const D=S.futam.draft;
       D.lapok.forEach(L=>{if(portyaLapR(L)!==L.ref)o.rossz.push([L.n,portyaLapR(L),L.ref]);});
       const L=D.lapok.map((x,i)=>[x,i]).filter(([x])=>!x.csabito).sort((a,b)=>b[0].ref-a[0].ref)[0];
-      const lapTxt=[...document.querySelectorAll("#portyaBody .ptyLapR")].map(e=>e.textContent);
+      const lapTxt=[...document.querySelectorAll("#portyaBody .ptyLapR,#portyaBody .ptyLap .jkR")   /* 🎴 1.0.13.15.00: a Rating a kártya bal felső sarkában */].map(e=>e.textContent);
       if(!lapTxt.includes(String(L[0].ref)))o.rossz.push(["kijelzo",L[0].n,lapTxt.join(",")]);
       kart.push([L[0].n,L[0].ref]);portyaDraftValaszt(L[1]);portyaKepernyo();}
     const xi=()=>slots.filter(s=>s&&s.player).map(s=>s.player);
