@@ -103,3 +103,27 @@ Próba: `tools/kartyak-k1-1-0-13-15-00-proba.js`
 - **A választás:** az „✅ Őt választom” a lap alatt van, a lista útját járja (posztválasztás a pályán, vagy a pad).
 
 Próba: `tools/kartyak-k2-1-0-13-15-01-proba.js`
+
+## K3 — a kártyák a játék többi részén (1.0.13.15.02)
+- **A szint és a szezonkártya:**
+  - A karrierben a lap színe a mostani Rating szintje (`jkTierR`) és a szezonkártya (`JK_SZEZON`) közül a magasabb.
+    Egy GODLIKE szezonkártyás játékos lapja tehát UR, akkor is, ha a Ratingje lejjebb csúszott.
+  - A lapon ott a szezonkártya jele (🃏 Gold, 🃏 GODLIKE …).
+  - Klasszikus módban a lap színe a Rating szintje (vakon szürke), a Portyában a Portya-Rating szintje.
+- **HUB — a felállás kártyákon:**
+  - A keretlista fölött 📋 Lista · 🎴 Kártyák váltó van. A választás megmarad (`hubNezet30_0`); alapból a lista.
+  - Kártyanézetben a **kezdő 11 a felállás soraiban** áll, mini lapokon, zöld gyepen: elöl a csatárok, hátul a kapus.
+  - Alatta a cserepad és a tartalékok kis lapokon.
+  - Egy lapra koppintva ugyanaz a játékos-adatlap nyílik, mint a listából.
+- **Az adatlap 🎴 gombja:** a játékos nagy lapja a képernyő közepén, felfordulva (a lila fölött felvillan). Rajta:
+  - a Rating, a poszt, a zászló;
+  - a POT (pontos vagy becsült);
+  - a jellem;
+  - a szezonkártya jele.
+
+  Koppintásra bezárul.
+- **Igazolás:** az ajánlat képernyőjén ott a jelölt lapja a klubja színeiben.
+  - Ha még nem mérted fel, a lap szürke (a Rating rejtett, mint a listában).
+  - Felmérve a POT-becslés szintjével és a POT-tal jelenik meg; a szezonkártya itt is felemelheti.
+
+Próba: `tools/kartyak-k3-1-0-13-15-02-proba.js`
