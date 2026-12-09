@@ -1,7 +1,29 @@
 # 🐞 Fejlesztői jegyzetek
 
-136 jegyzet · a legújabb elöl.
+138 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxfz153f3urn — Felület: elcsúszik, egymásra lóg, kilóg a képből, takar · normál
+
+- **Mikor:** 2026-12-09T10:14:19.660Z · v1.0.13.13.00
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> A portya közben megszerzett kémiapárok nem látszanak a felálláson
+
+---
+
+## jmxfytk6o3nlg — Animáció / jelenet / kamera hiba · normál
+
+- **Mikor:** 2026-12-09T10:08:25.968Z · v1.0.13.13.00
+- **Hol:** Pálya + Jutalom-képernyő + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSkill, scSim
+
+> Távoli gólok animációinál lövés közben szokott kameraváltás lenni. Nagyon rossz. És néha túl gyors a labda, nem lehet követni.
 
 ---
 
