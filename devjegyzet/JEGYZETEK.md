@@ -1,7 +1,42 @@
 # 🐞 Fejlesztői jegyzetek
 
-146 jegyzet · a legújabb elöl.
+149 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxhgnufneo7w — Játékmechanika: egy szabály, hatás vagy számítás nem úgy működik, ahogy kéne · normál
+
+- **Mikor:** 2026-12-10T11:15:38.579Z · v1.0.13.15.03
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Ha az ereklyeösszeolvasztas "semmit" eredményezne, azt ne engedje megcsinálni a game. 
+> És legyenek további ereklyék kidolgozva, izgalmasabb mechanikákkal. 
+> És legyen egy új lapfsjta, amit meccs közben lehet kijátszani, és az a funkciója, hogy egy további kartyakijatszasi lehetőséget kapsz azon az adott meccsen a 85. Percben.
+
+---
+
+## jmxhbztun84fs — Játékmechanika: egy szabály, hatás vagy számítás nem úgy működik, ahogy kéne · normál
+
+- **Mikor:** 2026-12-10T09:04:59.615Z · v1.0.13.15.03
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> A Boss alapereje jóval gyengébb mint az alatta lévő meccseken a sima csapatoké. Ez béna.
+
+---
+
+## jmxhbnkrnc4og — Játékmechanika: egy szabály, hatás vagy számítás nem úgy működik, ahogy kéne · normál
+
+- **Mikor:** 2026-12-10T08:55:27.971Z · v1.0.13.15.03
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Amikor portya meccs alatt olyan lapot játszok ki, aminek nem egyértelmű, hogy mi lesz a hatása, kijátszás után azonnal legyen egy jel, ami határozottan felbukkan és jelzi, hogy bejött a pozitív vagy nem, és gyorsan kiierja az effektet is. Akárcsak ilyen piros és zöld overlay szövegként is mehet. És a feedben is legyen ott.
 
 ---
 
