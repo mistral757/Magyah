@@ -41,7 +41,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     for(let kor=0;kor<F.draft.korok.length;kor++){const K=F.draft.korok[kor];F.draft.kor=kor;const L=portyaLapok(F,kor);o.korok++;
       if(L.length!==4||L.filter(x=>x.csabito).length!==1||!L[3].csabito)o.rossz.push([kor,"db"]);
       L.forEach(x=>{const ref=CAREER_REF_BY_NAME[x.n];
-        if(!ref||ref.refOvr!==x.ref)o.rossz.push([kor,x.n,"nem valódi / ref"]);
+        if(!ref||ref.refOvr!==(x.felerositett?x.refEredeti:x.ref))o.rossz.push([kor,x.n,"nem valódi / ref"]);   /* 👑 1.0.13.16.01 — a felerősített Ikon eredetije */
+        if(x.csabito&&x.ref<91)o.rossz.push([kor,x.n,"ikon 91 alatt"]);
         if(x.r!==Math.round(x.ref))   /* 1.0.13.5.02-től a valódi Rating (eddig ×0,9 − 3) */o.rossz.push([kor,x.n,"r"]);
         const sz=x.ref>=88?"L":x.ref>=81?"A":"E";if(!x.csabito&&x.sz!==(x.ref>=92?"I":sz)&&!(x.sz==="I"))o.rossz.push([kor,x.n,"szint"]);
         if(x.csabito&&x.ref<85)o.rossz.push([kor,x.n,"ikon gyenge"]);

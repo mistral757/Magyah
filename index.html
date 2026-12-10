@@ -10400,7 +10400,7 @@ html.fxLive[data-theme="reflektor"] .heTitle{animation:refTitle 1.15s cubic-bezi
    Forma: 1.0.MAJOR.MINOR.PATCH, a PATCH kétjegyű (00, 01 …). Az „1" az első
    kiadás, a „0", hogy még a kiadás előtt járunk. A régi sorozat (3.9.368-ig)
    a 1.0.4.8.02-nek felel meg (lásd ott a megfeleltetést). */
-const APP_VERSION="1.0.13.16.00";
+const APP_VERSION="1.0.13.16.01";
 /* ================= 🔊 HANG ÉS ZENE (3.9.163) =================
    KIMONDOTT KÉRÉS: „Nagyon tetszik a hangmintánk. Mindent csinálj, amit a
    folytatásnak írtál, és írj még kis apróságokat a meccseseményekhez is. És az
@@ -125785,7 +125785,8 @@ function portyaLapok(F,kor){
    a portyaLapKlubSzamol jegyzi (klubLat). */
 function portyaLapKlubSzamol(D,lapok){
   if(!D)return;const o=D.klubLat||(D.klubLat={});
-  (lapok||D.lapok||[]).forEach(L=>{if(L&&L.klub)o[L.klub]=(o[L.klub]||0)+1;});}
+  (lapok||D.lapok||[]).forEach(L=>{if(L&&L.klub)o[L.klub]=(o[L.klub]||0)+1;
+    if(L&&L.csabito){const i=D.ikonLat||(D.ikonLat={});i[L.n]=(i[L.n]||0)+1;}});}   /* 👑 1.0.13.16.01 — a látott Ikonok */
 function portyaLapokFor(F,kodok,rnd,vett,legNelkul,ikonis,szintW,klubLat){
   const O=PORTYA_OSZTALY[F.osztaly];
   const kl=p=>{const E=portyaEredet(p.n);return E?E.club:"";},tiltKlub=new Set();
@@ -125823,11 +125824,31 @@ function portyaLapokFor(F,kodok,rnd,vett,legNelkul,ikonis,szintW,klubLat){
      (végső esetben a poszt legjobbja) — eddig egy kapus-körben a sima legendás lap erősebb lehetett az Ikonnál */
   if(!ikonis)return lapok;
   const maxSima=lapok.reduce((a,x)=>Math.max(a,x.ref),0);
-  let ik=huz("I");
-  if(!ik||ik.refOvr<=maxSima){const X=L.filter(p=>!tilt.has(p.n)&&p.refOvr>maxSima);
-    ik=X.length?valaszt(X):L.filter(p=>!tilt.has(p.n)).sort((a,b)=>b.refOvr-a.refOvr)[0]||ik;}
-  if(ik){tilt.add(ik.n);lapok.push(lap(ik,true));}
+  /* 👑 1.0.13.16.01 — KIMONDOTT KÉRÉS: „Az ikon játékosok mindig ugyanazok a portya draftban. Legyen változatosabb. Az
+     értékelés 91+ legyen, de lehetnek közöttük felerősített játékosok is, akik ismertek."
+     Mérve (40 draft, 560 Ikon-lap): a 92+-os kör csak 30 játékos — Baresi a lapok 13,5%-a, Beckenbauer 13%, Maldini 9%.
+     Mostantól az Ikon két körből jön:
+       · a VALÓDI Ikonok: a poszt 91+ Ratingű játékosai (PORTYA_IKON_MIN);
+       · a FELERŐSÍTETT ismert játékosok: akik legalább PORTYA_IKON_ISMERT_DB keretben szerepelnek az adatbázisban, és a
+         Ratingjük 85–90 — ők 91–93-ra (és mindig a kör sima lapjai fölé) erősítve jönnek, a lapon jelölve.
+     Egy draftban a már látott Ikon súlya erősen csökken (ikonLat), a klub-súlyozás marad. */
+  const iLat=(F.draft&&F.draft.ikonLat)||{};
+  const X=L.filter(p=>!tilt.has(p.n)&&(p.refOvr>=PORTYA_IKON_MIN||(p.refOvr>=PORTYA_IKON_ISMERT_R&&portyaIsmertDb(p.n)>=PORTYA_IKON_ISMERT_DB)));
+  let ik=null,fel=false;
+  if(X.length){
+    const w=X.map(p=>{const c=kl(p);let v=(c&&tiltKlub.has(c))?0.04:1/(1+1.5*((c&&klubLat&&klubLat[c])||0));
+      if(p.refOvr<PORTYA_IKON_MIN)v*=PORTYA_IKON_FEL_SULY;return v/(1+4*(iLat[p.n]||0));});
+    let r=rnd()*w.reduce((a,b)=>a+b,0);for(let i=0;i<X.length&&!ik;i++){if((r-=w[i])<0)ik=X[i];}if(!ik)ik=X[X.length-1];}
+  if(!ik){const Y=L.filter(p=>!tilt.has(p.n)&&p.refOvr>maxSima);
+    ik=Y.length?valaszt(Y):L.filter(p=>!tilt.has(p.n)).sort((a,b)=>b.refOvr-a.refOvr)[0]||null;}
+  if(ik){tilt.add(ik.n);const c=lap(ik,true);
+    const cel=ik.refOvr>=PORTYA_IKON_MIN&&ik.refOvr>maxSima?null:Math.min(95,Math.max(PORTYA_IKON_MIN+Math.floor(rnd()*3),maxSima+1));
+    if(cel&&cel>ik.refOvr){c.refEredeti=ik.refOvr;c.ref=cel;c.r=cel;c.felerositett=1;c.sz=portyaSzintOf(cel);}
+    lapok.push(c);}
   return lapok;}
+const PORTYA_IKON_MIN=91,PORTYA_IKON_ISMERT_R=85,PORTYA_IKON_ISMERT_DB=3,PORTYA_IKON_FEL_SULY=0.15;   /* a felerősítettek súlya (mérve 40 drafton: lásd a docs-ot) */
+let _ptyIsmert=null;
+function portyaIsmertDb(n){if(!_ptyIsmert){_ptyIsmert={};try{ALL_PLAYERS.forEach(x=>{_ptyIsmert[x.n]=(_ptyIsmert[x.n]||0)+1;});}catch(e){}}return _ptyIsmert[n]||0;}
 /* 🃏 1.0.13.3.05 · 1.0.13.6.00 — a lapból játékos: a lap Ratingje (a legjobb idényből) és skillje a játékosé lesz */
 function portyaLapJatekos(F,L){
   const e=careerPool&&careerPool[L.n];if(!e)return null;
@@ -125927,6 +125948,7 @@ function portyaLapKartya(F,L,o){
   const O=PORTYA_OSZTALY[F.osztaly],jelek=[];
   if(kem>0)jelek.push({t:`🔗 +${kem}`,c:"kem"});
   if(L.csabito)jelek.push({t:zar?"🔒 nincs elég hit":"😈 −1 ❤️",c:"ar"});
+  if(L.felerositett)jelek.push({t:`⚡ felerősítve ${L.refEredeti}→${portyaLapR(L)}`,c:"kem"});   /* 👑 1.0.13.16.01 */
   else if(L.kedv&&O)jelek.push({t:`${O.ic} kedvelt`});
   return jkKartya(Object.assign({n:L.n,nat:L.nat,age:L.kor,pos:L.pos,r,tier:jkTierR(r),c1,c2,klub:L.klub,szezon:L.szezon,
     skill:sk?{name:sk.name,desc:sk.desc}:null,cimke:L.csabito?"👑 IKON":null,jelek},o||{}));}
