@@ -1,7 +1,40 @@
 # 🐞 Fejlesztői jegyzetek
 
-143 jegyzet · a legújabb elöl.
+146 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxgphq2gfcrk — Játékmechanika: egy szabály, hatás vagy számítás nem úgy működik, ahogy kéne · normál
+
+- **Mikor:** 2026-12-09T22:35:03.352Z · v1.0.13.15.03
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló · Kezdő út: meccsek
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim
+
+> Karrier módban szinte mindig ugyanazok a csapatok vannak d4, d3, d2ben stb. Nincs benne változatosság. Nézzünk mögé, mi az oka. Legyen olyan változatos az ellenféllista, mint portyázókban. Ne kösse a mezőny összetételét szorosan a csapatok tényleges ratingja. Persze érződjön a felfelé ívelő történet
+
+---
+
+## jmxgpdf0te8q6 — Kényelmi: kevesebb kattintás, gyorsabb út · normál
+
+- **Mikor:** 2026-12-09T22:31:42.413Z · v1.0.13.15.03
+- **Hol:** Pálya + HUB
+- **Állapot:** 1. idény, 0. forduló · Kezdő út: meccsek
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> Csak ehhez az kell, hogy a felállásnak megfelelően legyenek elrendezve
+
+---
+
+## jmxgpcudigyxm — Kényelmi: kevesebb kattintás, gyorsabb út · normál
+
+- **Mikor:** 2026-12-09T22:31:15.654Z · v1.0.13.15.03
+- **Hol:** Pálya + HUB
+- **Állapot:** 1. idény, 0. forduló · Kezdő út: meccsek
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> A HUBban a csapat kártyás nézetében is működjön az, hogy ha egy kártyán hosszan tartom a lenyomást akkor elindul a csere animáció és akkor itt még könnyebben lehet cserlegetni a játékosokat. Nagyon menő lenne!
 
 ---
 
