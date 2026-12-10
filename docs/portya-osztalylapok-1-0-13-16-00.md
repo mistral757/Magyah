@@ -29,3 +29,31 @@ Mindhárom lap fejleszthető („+”: az Edzőtábor, a Fejlesztőközpont és 
 
 ## Próba
 `tools/portya-osztalylapok-1-0-13-16-00-proba.js`
+
+## 1.0.13.16.01 — változatos Ikonok a draftban
+KIMONDOTT KÉRÉS: „Az ikon játékosok mindig ugyanazok a portya draftban. Legyen változatosabb. Az értékelés 91+ legyen, de
+lehetnek közöttük felerősített játékosok is, akik ismertek."
+- **Az ok** (mérve, 40 draft, 560 Ikon-lap): az Ikon a poszt 92+-os játékosai közül jött, ez összesen 30 név. Baresi a
+  lapok 13,5%-a volt, Beckenbauer 13%, Maldini 9%; mindössze 52 különböző Ikon fordult elő.
+- **Mostantól az Ikon két körből jön:**
+  - **Valódi Ikon:** a poszt 91+ Ratingű játékosai (`PORTYA_IKON_MIN`).
+  - **Felerősített ismert játékos:** aki legalább 3 keretben szerepel az adatbázisban (`PORTYA_IKON_ISMERT_DB`), és a
+    Ratingje 85–90, pl. Casillas, Sergio Ramos, Xabi Alonso, Kaká, Piqué. 91–93-ra erősítve jön, és mindig a kör sima
+    lapjai fölé.
+    - A lapon jelölve: „⚡ felerősítve 87→92”.
+    - A játékos a felerősített Ratinggel lép be.
+    - A súlyuk `PORTYA_IKON_FEL_SULY` = 0,15.
+  - Ha egy valódi 91-es mellett ugyanolyan erős sima lap is van a körben, az Ikont egy ponttal megemeljük, hogy ő maradjon a
+    legerősebb.
+- **Egy draftban** a már látott Ikon súlya erősen csökken (`ikonLat`), a klub-súlyozás marad.
+- **Mérve** (40 draft):
+
+  | Mérés | Előtte | Utána |
+  |---|---|---|
+  | Különböző Ikon | 52 | 142 |
+  | A leggyakoribb név aránya | 13,5% | 4,5% |
+  | Felerősített Ikon | — | 51% |
+  | Valódi Ikon | 100% | 49% |
+
+  Minden Ikon 91+, és mindig a kör legerősebb lapja.
+- **Próba:** `tools/portya-ikon-1-0-13-16-01-proba.js`.
