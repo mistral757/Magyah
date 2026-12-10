@@ -97,7 +97,7 @@ const KEP=process.env.KEP||"";
   /* 1.0.13.3.07-től célréses alap: a keret meccsereje − a fokozat célrése; az 1. sor alap − 1,5, a boss alap + 0,5 */
   const AL=await p.evaluate(()=>Math.round((S.futam.keretEro-nfCel(S.futam.nf,1))*10)/10);
   const r1=x=>Math.round(x*10)/10;
-  ok(v.alap===AL&&bossOvr[0]==="boss"&&bossOvr[1]===r1(AL+0.5)&&v.ut[0][1]===r1(AL-1.5)&&v.hit===6,"5. az út a célréses alapon (keret − célrés; 1. sor −1,5, boss +0,5), a Hit a csábítók után 6",{AL,ut:v.ut});
+  ok(v.alap===AL&&bossOvr[0]==="boss"&&bossOvr[1]===r1(AL+2.5)&&v.ut[0][1]===r1(AL-1.5)&&v.hit===6,"5. az út a célréses alapon (keret − célrés; 1. sor −1,5, boss +2,5 — 🐞 1.0.13.15.04), a Hit a csábítók után 6",{AL,ut:v.ut});
 
   /* --- 6. az osztály hatása és a fejléc --- */
   const h=await p.evaluate(()=>{const MS=buildMatchSnapshot();
