@@ -1,7 +1,51 @@
 # 🐞 Fejlesztői jegyzetek
 
-149 jegyzet · a legújabb elöl.
+153 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxhr9icl9swb — Játékmechanika: egy szabály, hatás vagy számítás nem úgy működik, ahogy kéne · normál
+
+- **Mikor:** 2026-12-10T16:12:25.509Z · v1.0.13.16.00
+- **Hol:** Pálya + HUB
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> Nem jó, hogy az összhang a portya módban annyira alacsony szintről indul. 35 körül legyen a kezdő, és ez is gyorsítottan fejlődjön.
+
+---
+
+## jmxhr6ccugkw4 — Játékmechanika: egy szabály, hatás vagy számítás nem úgy működik, ahogy kéne · normál
+
+- **Mikor:** 2026-12-10T16:09:57.774Z · v1.0.13.16.00
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> A stadion mérete nem változik, pedig a terv az volt, hogy minden meccs után teljesítményfüggően nő.
+
+---
+
+## jmxhqza1mkk7l — Játékmechanika: egy szabály, hatás vagy számítás nem úgy működik, ahogy kéne · 🧊 ráér
+
+- **Mikor:** 2026-12-10T16:04:28.186Z · v1.0.13.16.00
+- **Hol:** Pálya + HUB › ☰ Menü › 🎚 Hangsúly-csúszkák
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub · ablakok: hubDialPicker („🎚 Hangsúly-csúszkák”)
+
+> Mivel nem fejlődik a csapatstílus a portya módban, így a csapatstílus csuszkák használhatatlanok. Legyen egy sajátos fejlődése ebben a módban is a csapatstílusnak, ami a szerepek, taktikailleszkedés, eddig gyűjtött képességek, képességgólok stb által akkumulálódik, és minden lejátszott meccsel is automatikusan fejlődik, győzelemmel extrán.
+
+---
+
+## jmxhp50j0hgfc — 3D jelenet: figurák, mozgás, hiányzó vagy rossz animáció · normál
+
+- **Mikor:** 2026-12-10T15:12:56.556Z · v1.0.13.15.03
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scSim · ablakok: kupaUnnep
+
+> Beszűrődött egy kis jogvédett tartalom a portya végi animációba, ahol az összegzőn, az útvonalon a jogvédett nevekkel vannak a csapatok. Meg amúgy is elég gagyi lett az az ábra. Valami fantáziadúsabb legyen, ami ne csak a Bossokkal foglalkozzon, hanem statokat összegezzen a runbol, amik érdekességek
 
 ---
 
