@@ -75,7 +75,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     F.hit=5;F.hitMax=10;o.telt=portyaStadion(F).telt;
     const A=kamStadionAdat({});o.kam=[A.kap,A.telt];o.vart=[portyaStadion(F).kap,.5];
     portyaKepernyo();o.chip=(document.querySelector("#portyaBody .ptyStad")||{}).textContent||"";return o;});
-  ok(t5.no===2200&&t5.telt===.5&&t5.kam.join()===t5.vart.join()&&/50% tele/.test(t5.chip),"5. a stadion meccsenként +2200 férőhely, a Hit tölti meg; a 3D stadion és a térkép is ezt mutatja",t5);
+  ok(t5.no===3500&&   /* 1.0.13.17.00 (🐞 jmxhr6ccugkw4) — teljesítményfüggő: 2:0 győzelem = 600+1700+2×350+500 */
+    t5.telt===.5&&t5.kam.join()===t5.vart.join()&&/50% tele/.test(t5.chip),"5. a stadion a teljesítménnyel nő (2:0 → +3500), a Hit tölti meg; a 3D stadion és a térkép is ezt mutatja",t5);
 
   /* --- 2. lezárás --- */
   const t2=await p.evaluate(()=>{const F=S.futam;F.allapot="bukas";F.vege=Date.now();saveGame();try{saveGameNow();}catch(e){}portyaKepernyo();

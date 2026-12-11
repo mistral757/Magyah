@@ -55,7 +55,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     o.menu=[...document.querySelectorAll("#hubActions button")].filter(x=>x.offsetParent&&!x.classList.contains("hubBackBtn")).map(x=>x.id);
     return o;});
   ok(h1.bal&&h1.roster&&h1.rejtett.length===0&&/Portyára/.test(h1.vissza),"1. a HUB-ban csak a csapategyensúly és a játékoslista; vissza a Portyára",h1);
-  ok(JSON.stringify(h1.menu)===JSON.stringify(["hubTacticsBtn","hubFormationBtn","hubPresetBtn","hubCaptainBtn","hubDialBtn","hubRolesBtn","hubIdentityBtn","hubHalftimeSubsBtn"]),"1. a menü lapos: taktika, felállás, presetek, kapitány (1.0.13.13.01), csúszkák, szerepek, arculat, cserék",h1.menu);
+  ok(JSON.stringify(h1.menu)===JSON.stringify(["hubTacticsBtn","hubFormationBtn","hubPresetBtn","hubCaptainBtn","hubDialBtn","hubRolesBtn","hubIdentityBtn","hubHalftimeSubsBtn","hubEreklyeBtn"]),"1. a menü lapos: taktika, felállás, presetek, kapitány (1.0.13.13.01), csúszkák, szerepek, arculat, cserék, ereklyék (1.0.13.17.00)",h1.menu);
   await p.evaluate(()=>{try{hubMidSeasonReturn();}catch(e){}});await w(300);
 
   /* --- 3. plusz jutalom --- */

@@ -50,7 +50,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
     window._A=A;const akt=portyaRecapAktusok(A);
     return {db:akt.length,feliratok:akt.map(a=>a.felirat.replace(/<[^>]+>/g,"").slice(0,60)),svgOk:akt.every(a=>{try{return a.svg().length>200;}catch(e){return false;}}),
       ut:/animateMotion/.test(akt[1].svg()),tuz:/ptyRcLang/.test(akt[akt.length-1].svg()),hos:A.hosok.map(h=>h.cim),cim:A.c.n,portya:A.portya};});
-  ok(t3.portya&&t3.cim==="Sikeres portya"&&/SIKERES PORTYA/.test(t3.feliratok[0])&&/Az út/.test(t3.feliratok[1])&&t3.ut&&/Tábortűz/.test(t3.feliratok[t3.db-1])&&t3.tuz&&t3.svgOk,
+  ok(t3.portya&&t3.cim==="Sikeres portya"&&/SIKERES PORTYA/.test(t3.feliratok[0])&&/Az út|A krónika/.test(t3.feliratok[1])&&t3.ut&&/Tábortűz/.test(t3.feliratok[t3.db-1])&&t3.tuz&&t3.svgOk,
     "3. a portya saját jelenetsora: lefújás → az út → hősök → tábortűz",t3);
   ok(t3.hos[0]==="A portya gólkirálya"&&t3.hos.length>=2,"3. a hősök között a portya gólkirálya",t3.hos);
 
@@ -59,7 +59,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   await p.evaluate(()=>{window._kesz=0;kupaUnnepIndit(window._A,()=>{window._kesz=1;});});
   const idok=[1500,9400,12000,19000];let el=0;
   for(const t of idok){await p.waitForTimeout(t-el);el=t;if(SH)await p.screenshot({path:`${DIR}/ptyRc_${t}.png`});}
-  await p.waitForTimeout(25500-el);
+  await p.waitForTimeout(31000-el);   /* 1.0.13.17.00 — a krónika és a „számokban” jelenet miatt hosszabb a sor */
   const t4=await p.evaluate(()=>{const m=document.getElementById("championModal");
     return {lat:!!m&&!m.classList.contains("hide"),cls:m&&m.className,cim:document.getElementById("champTitle").textContent,
       cellak:document.querySelectorAll("#champMeta .ptyRc").length,kir:/Gólkirály/.test(document.getElementById("champMeta").textContent),

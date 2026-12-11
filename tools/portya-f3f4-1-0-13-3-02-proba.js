@@ -152,6 +152,7 @@ const KEP=process.env.KEP||"";
       o.esemenyKesz=!!(F.ajanlat&&F.ajanlat.kesz)||F.fazis==="elenged";if(F.fazis==="elenged")portyaElenged("uj");document.getElementById("ptyTovabbBtn").click();}
     /* Kincs */
     if(F.poz.sor<4){tesz("kincs");const e0=F.erme,r0=F.ereklyek.length;document.getElementById("ptyKincsBtn").click();
+      if(F.ajanlat.jatDont)document.querySelector('[data-ptykincs="be"]').click();   /* 1.0.13.17.00 — a Kincs játékosáról döntés */
       o.kincs=!!F.ajanlat.kesz&&(F.erme>e0||F.ereklyek.length>r0||/csatlakozik/.test(F.ajanlat.kesz.txt));
       if(F.fazis==="elenged")portyaElenged("uj");document.getElementById("ptyTovabbBtn").click();}
     return o;});
@@ -195,6 +196,7 @@ const KEP=process.env.KEP||"";
           if(A.tip==="bolt"){A.ere.forEach((x,i)=>{if(F.fazis==="csomopont"&&F.erme>=x.ar)portyaVesz("e:"+i);});if(F.fazis==="csomopont")portyaCsomopontVege();continue;}
           if(A.tip==="esemeny"&&!A.kesz){o.esem[A.e]=1;const O=PORTYA_ESEMENY[A.e].o(A.A);let i=O.findIndex(z=>!z.kell||F.erme>=z.kell);portyaEsemenyValaszt(i<0?O.length-1:i);continue;}
           if(A.tip==="tabor"&&!A.kesz){portyaTaborValaszt(["piheno","gyak:0","csapat"][k%3]);if(!F.ajanlat.kesz)portyaTaborValaszt("csapat");continue;}
+          if(A.tip==="kincs"&&A.jatDont){portyaKincsJat(true);continue;}   /* 1.0.13.17.00 */
           if(A.tip==="kincs"&&!A.kesz){portyaKincsNyit();continue;}
           portyaCsomopontVege();continue;}
         o.hiba.push("fázis: "+F.fazis);break;}
