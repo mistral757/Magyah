@@ -1,7 +1,40 @@
 # 🐞 Fejlesztői jegyzetek
 
-157 jegyzet · a legújabb elöl.
+160 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxj3ierbcuqp — 3D jelenet: figurák, mozgás, hiányzó vagy rossz animáció · normál
+
+- **Mikor:** 2026-12-11T14:43:02.327Z · v1.0.13.17.02
+- **Hol:** Pálya + HUB
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> Hibás néha a kapusátemelős gól animaciója. Néha kifejezetten úgy néz ki, mintha fölé emelné. És amúgy a hálóra is esik felülről, látszólag, de amúgy gól.
+
+---
+
+## jmxj00s07e24o — Menü / navigáció: rossz helyre visz (HUB helyett menü), nem nyílik, beragad · normál
+
+- **Mikor:** 2026-12-11T13:05:20.839Z · v1.0.13.17.02
+- **Hol:** Pálya + HUB
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPitch, scHub
+
+> A hub játékosok kártya nézetében nem frissül a poszt illeszkedés szerinti értékre a kijelzett rating
+
+---
+
+## jmxizrlo9g48 — Portya / Labirintus: draft, pakli, állomás, boss, ereklye, osztály · normál
+
+- **Mikor:** 2026-12-11T12:58:12.729Z · v1.0.13.17.02
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Megerősített ikon kártyáján nem látszik a név.
 
 ---
 
