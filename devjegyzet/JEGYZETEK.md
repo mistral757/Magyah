@@ -1,7 +1,40 @@
 # 🐞 Fejlesztői jegyzetek
 
-153 jegyzet · a legújabb elöl.
+156 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxivhi039fcr — Portya / Labirintus: draft, pakli, állomás, boss, ereklye, osztály · normál
+
+- **Mikor:** 2026-12-11T10:58:22.947Z · v1.0.13.16.16
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Kéne egy ereklyék menüpont a hUBba, de az elérhető lenne a térkép nézetből is. Itt látszódna az ereklyék összhatása
+
+---
+
+## jmxin2i048nqt — Játékmechanika: egy szabály, hatás vagy számítás nem úgy működik, ahogy kéne · normál
+
+- **Mikor:** 2026-12-11T07:02:46.180Z · v1.0.13.16.16
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Portyázókban nincs attribútumfejlődés csak rating. Ez a passzkemia képességet jelentősen rontja. Meg a taktika illeszkedést is. Szóval javítsuk! Legyen attribútumfejlodes és a csapatstílus kémiák épülése legyen gyorsított az alaphoz képest (gyorsabban érjenek össze a kémia létrejötte után)
+
+---
+
+## jmxi2yi2qgu4f — Portya / Labirintus: draft, pakli, állomás, boss, ereklye, osztály · normál
+
+- **Mikor:** 2026-12-10T21:39:47.330Z · v1.0.13.16.16
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Nem lehet nem elfogadni a játékos jutalmat a győztes meccs utáni ládából, hiába 4 ratinggal gyengébb az ajánlat. (Eleve nem kellene hogy ilyen ajánlat legyen egy jutalom ládában szerintem)
 
 ---
 
