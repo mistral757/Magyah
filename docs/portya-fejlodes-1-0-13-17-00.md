@@ -54,11 +54,14 @@ az alaphoz képest (gyorsabban érjenek össze a kémia létrejötte után)"
 
   | Attribútum | Szorzó |
   |---|---|
-  | A poszt fő attribútuma | ×2,2 |
-  | Passz | ×1,6 |
+  | A poszt fő attribútuma | ×0,5 |
+  | Passz | ×1,2 |
   | A többi (a sebesség kivételével) | ×0,6 |
 
-  A specializációs sávon belül marad. A napló és az eredménysor mutatja: 🧬 N attribútumpont.
+  A specializációs sávon belül marad.
+- **Mérve (1.0.13.17.02, Portya-bot, okos játék):** a változások előtt 81% volt a siker. A fő attribútum ×2,2-vel 100%
+  lett, mert a fő attribútum a meccserőbe is beszámít, a Rating-fejlődés tetejére még egyszer. Fő ág nélkül 80%,
+  ×0,5-tel 85%. Ezért lett szelíd a fő ág. A napló és az eredménysor mutatja: 🧬 N attribútumpont.
 - **Kémia-érés:** a kémiák összeérése a Portyában a közös meccs-igény harmada (`portyaEresNeed`, legalább 2).
   Ez a passzkémia felzárkózására, a gyilkos párosra és a szárnyra vonatkozik. A felépítés eddig is azonnali volt.
 
