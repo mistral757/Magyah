@@ -54,7 +54,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   ok(Object.values(t.pakli).every(x=>x.db===12&&x.atok===1&&x.sajat),"1. osztályonként 12 lapos kezdőpakli egy átokkal, a saját lappal",t.pakli);
   ok(Object.values(t.jut).every(([s,m])=>s>10&&m===0)&&t.elit,"1. a lap-jutalom a saját osztálylapot kínálhatja, a másikét nem; az elit fejlesztettet",{jut:t.jut,elit:t.elit});
   ok(t.lakat[0]===.6&&t.lakat[1]===.85&&t.vk[0]===1.45&&t.vk[1]===1.1,"2. a Lakat vezetésnél, a Villámkontra Roham ellen ér többet",t);
-  ok(t.plusz.let===1&&t.plusz.hosszu===.5&&t.plusz.csapda==="{}"&&t.plusz.n==="Szélső-hajrá+"&&t.plusz.eron&&!t.plusz.atok,"3. a „+” lapok erősebbek, az erőnlét-áruk az alaplapé; átok nem fejleszthető",t.plusz);
+  ok(t.plusz.let===1&&t.plusz.hosszu===.5&&t.plusz.csapda==="{}"&&/^.+\+$/.test(t.plusz.n)   /* 1.0.13.18.00 — a „+” lap neve a stílusé */&&t.plusz.eron&&!t.plusz.atok,"3. a „+” lapok erősebbek, az erőnlét-áruk az alaplapé; átok nem fejleszthető",t.plusz);
   ok(t.taborGomb>=5&&t.tabor[0]&&t.tabor[1]&&t.fejlGomb>=5&&t.fejl[0]&&t.fejl[1]===50&&t.fejl[2]===70,"4. Edzőtábor: egy lap ingyen (és kész a tábor); Fejlesztőközpont: 50 🪙, aztán 70",t);
   ok(errs.length===0,"4. nincs oldalhiba",errs.slice(0,5));
   console.log(hiba?`✗ ${hiba} hiba`:"✓ minden rendben");

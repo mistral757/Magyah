@@ -100,7 +100,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   const src=fs.readFileSync(path.join(ROOT,"index.html"),"utf8");
   ok(t4.arany[0]>=10&&t4.arany[1]>=10&&t4.arany[2]===0&&t4.masik===null&&t4.ellen===null&&t4.tizi===null,"4. a kijátszott lap a saját gólok felénél kéri a jelenetét (determinisztikusan); más menetben, ellenfélnél, tizenegyesnél nem",t4);
   ok(t4.kockaRossz===0&&t4.kockaJo>=5,"4. a 🎲-lap jelenete csak, ha bejött",t4);
-  ok(t4.arch.join()==="nagylabda,beadas,kontra"&&/HOSSZÚ LABDA/.test(t4.hud||"")&&t4.kim==="gol"&&t4.naplo.indexOf("elo:beadas")>=0,"4. a lap mozdulata (archetípus), a HUD-on a lap neve, a 3D lejátszás fut",t4);
+  ok(t4.arch.join()==="nagylabda,beadas,kontra"&&/HOSSZÚ LABDA|TÁVOLSÁGI LÖVÉS|DARU-LABDA|VILLÁMGYORS INDÍTÁS|VÁRATLAN AKKORD|UGRÁS A PRÉDÁRA|ÍJ ÉS NYÍL|NEHÉZTÜZÉRSÉG|SHOWTIME/.test(t4.hud||"")   /* 1.0.13.18.00 — a lap neve a stílusé */&&t4.kim==="gol"&&t4.naplo.indexOf("elo:beadas")>=0,"4. a lap mozdulata (archetípus), a HUD-on a lap neve, a 3D lejátszás fut",t4);
   ok(/const lid=portyaLapJelenet\(ev\);if\(lid\)\{_szrSk="lap_"\+lid/.test(src),"4. a lejátszó a lap jelenetét kéri (a skill és a szerep után)");
   ok(errs.length===0,"4. nincs oldalhiba",errs.slice(0,5));
   console.log(hiba?`✗ ${hiba} hiba`:"✓ minden rendben");
