@@ -102,8 +102,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   await p.evaluate(()=>document.getElementById("kickBtn").click());await p.waitForTimeout(700);
   const m1=await p.evaluate(()=>{const w=document.getElementById("ptyMenet");const o={van:!!w,cim:w&&w.querySelector(".ptyDrK").textContent,lapok:w?w.querySelectorAll("[data-ptymlap]").length:0,
       sor:(w.querySelector(".ptySzandekSor")||{}).textContent||""};
-    const B=[...w.querySelectorAll("[data-ptymlap]:not([disabled])")].filter(x=>!x.classList.contains("t-atok"));if(B[0])B[0].click();
-    o.becsles=(document.querySelector("#ptyMenet .ptyEselySz")||{}).textContent||"";o.on=document.querySelectorAll("#ptyMenet .ptyLapK2.on").length;
+    const B=[...w.querySelectorAll("[data-ptymlap]:not([disabled])")].filter(x=>!x.classList.contains("t-atok")&&!x.classList.contains("tilt"));if(B[0])B[0].click();
+    o.becsles=(document.querySelector("#ptyMenet .ptyEselySz")||{}).textContent||"";o.on=document.querySelectorAll("#ptyMenet .ptyKartya.on").length;   /* 1.0.13.18.00 — valódi kártyák */
     document.getElementById("ptyMenetOk").click();o.utana=!document.getElementById("ptyMenet");o.jat=portyaMenetJatszott(1).slice();o.kez=portyaMenetKez().length;return o;});
   ok(m1.van&&/1\. menet/.test(m1.cim)&&m1.lapok===6&&/2\. ❔/.test(m1.sor)&&m1.on===1&&/lap nélkül/.test(m1.becsles)&&m1.utana&&m1.jat.length===1&&m1.kez>=5-0,"5. a kezdőrúgáskor az 1. menet: 6 lap, a jövő menetek ❔, a becslés; a kijátszott lap kikerül a kézből",m1);
   const lattam={2:0,3:0,f:false};let vege=false;
