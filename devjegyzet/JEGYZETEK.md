@@ -1,7 +1,18 @@
 # 🐞 Fejlesztői jegyzetek
 
-156 jegyzet · a legújabb elöl.
+157 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxiw34bm4zvj — Portya / Labirintus: draft, pakli, állomás, boss, ereklye, osztály · normál
+
+- **Mikor:** 2026-12-11T11:15:11.650Z · v1.0.13.16.16
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Itt is legyen egy runok közötti fejlődési rendszer ami csapatstílusonként ad for-okat. Pl bele lehessen nyúlni a kezdő pakliba.
 
 ---
 
