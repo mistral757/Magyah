@@ -1,7 +1,41 @@
 # 🐞 Fejlesztői jegyzetek
 
-160 jegyzet · a legújabb elöl.
+163 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxjistv4hmvf — Elírás, rossz magyar mondat, félrevezető szöveg · normál
+
+- **Mikor:** 2026-12-11T21:51:02.704Z · v1.0.13.18.01
+- **Hol:** Pálya + Meccs › 🗺️ Portya · 15. meccs — a meccs mérlege
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: pixel · képernyők: scPitch, scSim · ablakok: mstatModal („🗺️ Portya · 15. meccs — a meccs mérlege”)
+
+> A legutóbbi fejlesztésekkel bejött egy csomó magyartalan mondat. A karyták szövegeit át kell nézni. Tele van ilyen hibákkal. És ha már itt járunk, akkor mehet egy általános AI-talanítás. Nagyon sok helyen felfedezhető a scrappy AI szövegezés.
+
+---
+
+## jmxjiac7qbr9h — Új tartalom: képesség, kupa, stílus, kihívás, lap · normál
+
+- **Mikor:** 2026-12-11T21:36:40.022Z · v1.0.13.18.01
+- **Hol:** Pálya + Meccs
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: pixel · képernyők: scPitch, scSim
+
+> Kártyagyűjtős felület a profilban. Oda mindig az adott, lezárt karrier vagy portya legjobb 3 játékosa, de minimum UR kártyás játékosa kerül fel. Ugyanabból a játékosból nem lehet két kártya, mindig a legjobb felülírja a kevésbé jót, ha új jön.
+
+---
+
+## jmxjg2q5e1nvw — Portya / Labirintus: draft, pakli, állomás, boss, ereklye, osztály · normál
+
+- **Mikor:** 2026-12-11T20:34:45.602Z · v1.0.13.18.01
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: reflektor · képernyők: scPortya
+
+> Itt a csapatstílus képességekből mindegyiknél válogatni kell, hogy csak a hatásosak, portyában értelmezhetők maradjanak benn. 
+> Ja és bizonyos értesítéseket itt ki kell venni. Pl. Megnyílta a második csapat filozófia, vagy scout fejlesztés elérhető áron
 
 ---
 
