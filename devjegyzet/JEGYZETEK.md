@@ -1,7 +1,30 @@
 # 🐞 Fejlesztői jegyzetek
 
-163 jegyzet · a legújabb elöl.
+165 jegyzet · a legújabb elöl.
 A feldolgozottakat a fő ágon a `tools/devjegyzet/kezelt.json` tartja nyilván.
+
+---
+
+## jmxk4f3hfc3x8 — Portya / Labirintus: draft, pakli, állomás, boss, ereklye, osztály · normál
+
+- **Mikor:** 2026-12-12T07:56:13.539Z · v1.0.13.18.01
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: pixel · képernyők: scPortya
+
+> A skilltanítás szekció tréning-sessiononként frissült skillekkel legyen, így elkerülhető hogy egy már eladott játékosnak akarjunk skillt adni
+
+---
+
+## jmxk4dzv98gy1 — Portya / Labirintus: draft, pakli, állomás, boss, ereklye, osztály · normál
+
+- **Mikor:** 2026-12-12T07:55:22.197Z · v1.0.13.18.01
+- **Hol:** scPortya
+- **Állapot:** 1. idény, 0. forduló
+- **Nézet:** 375×834 · téma: pixel · képernyők: scPortya
+
+> Amikor már csak pluszos kártyák vannak, akkor az összes kártyát felajánlja fejlesztésre a játék, de valójában nem lehet őket fejleszteni. Szerintem hainden kártya +-os már, akkor legyen az, hogy drágábban el lehet kezdeni legendássá alakítani a kártyákat. 
+> Ja és játék közbeni három draftpörgetés eseménynél szintén legyen felscalelve a bedobott játékosok, hogy annak megfelelően legyen hasznuk, hogy a csapatunk már erősebb közben
 
 ---
 
