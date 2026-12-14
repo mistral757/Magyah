@@ -36,7 +36,7 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
           if(R<91)o.rossz.push([I.n,R,"91 alatt"]);
           if(L.some(x=>!x.csabito&&portyaLapR(x)>=R))o.rossz.push([I.n,"nem a legerősebb"]);
           if(I.felerositett){o.fel++;if(!(I.refEredeti>=85)||(I.refEredeti<91&&portyaIsmertDb(I.n)<3)||(I.refEredeti>=91&&!L.some(x=>!x.csabito&&portyaLapR(x)>=I.refEredeti))||CAREER_REF_BY_NAME[I.n].refOvr!==I.refEredeti)o.rossz.push([I.n,"felerősített hibás",I.refEredeti]);
-            const h=portyaLapKartya(F,I,{meret:"kozep"});if(!/felerősítve \d+→\d+/.test(h))o.rossz.push([I.n,"nincs jelölve"]);
+            const h=portyaLapKartya(F,I,{meret:"kozep"});if(!/(felerősítve|⚡) \d+→\d+/.test(h))o.rossz.push([I.n,"nincs jelölve"]);
             if(o.belep.length<3&&F.hitMax>=PORTYA_CSABITO_MIN_HIT){const j=L.indexOf(I);const n=I.n;portyaDraftValaszt(j);
               const p=fullCareerRoster().find(x=>x&&x.n===n);o.belep.push([n,p&&p.ovr,R]);continue;}}
           else o.valodi++;}

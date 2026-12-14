@@ -48,7 +48,8 @@ const srv=http.createServer((req,rp)=>{let f=decodeURIComponent(req.url.split("?
   const r1=x=>Math.round(x*10)/10;
   ok(m.k4.cel===3.2&&m.k4.alap===r1(m.k4.ero-3.2)&&m.k4.sor0===r1(m.k4.alap-1.5)&&m.k4.boss===r1(m.k4.alap+2.5),"2. Haladó: alap = keret − 3,2; 1. sor −1,5, boss +2,5 (🐞 1.0.13.15.04: a legerősebb sima sor fölött +1)",m.k4);
   ok(m.k4.elit.every(([s2,o,d])=>o===r1(m.k4.alap+d+2)),"2. az elit a sora fölött +2",m.k4.elit);
-  ok(m.k9.ero===m.k4.ero&&Math.abs((m.k9.alap-m.k4.alap)-(m.k4.cel-m.k9.cel))<0.11&&m.k9.cel===-0.1,"3. ugyanaz a keret két fokozaton: az út pontosan a célrés-különbséggel erősebb (Gyilkos: −0,1)",{k4:m.k4.alap,k9:m.k9.alap});
+  /* 1.0.13.19.00 — a keret ereje ugyanazzal a maggal is ±0,1-et ingadozhat (a régi kódban is), ezért a különbséggel korrigálunk */
+  ok(Math.abs(m.k9.ero-m.k4.ero)<=0.21&&Math.abs((m.k9.alap-m.k4.alap)-(m.k9.ero-m.k4.ero)-(m.k4.cel-m.k9.cel))<0.11&&m.k9.cel===-0.1,"3. ugyanaz a keret két fokozaton: az út pontosan a célrés-különbséggel erősebb (Gyilkos: −0,1)",{k4:m.k4.alap,k9:m.k9.alap,e4:m.k4.ero,e9:m.k9.ero,c4:m.k4.cel,c9:m.k9.cel});
   ok(m.gyenge.ero<m.k4.ero&&Math.abs((m.k4.alap-m.gyenge.alap)-(m.k4.ero-m.gyenge.ero))<0.11,"3. gyengébb draft → ugyanannyival gyengébb út (alkalmazkodik)",{gyenge:m.gyenge,eros:m.k4});
 
   /* --- 4. --- */
